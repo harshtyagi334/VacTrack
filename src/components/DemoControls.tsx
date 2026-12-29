@@ -18,17 +18,17 @@ export function DemoControls() {
       {isMinimized ? (
         <button
           onClick={() => setIsMinimized(false)}
-          className="bg-[#2E2A5E] text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-white/20 text-xs font-bold hover:bg-[#231f47] transition-all cursor-pointer"
+          className="bg-[#183B56] text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-white/20 text-xs font-bold hover:bg-[#231f47] transition-all cursor-pointer"
         >
-          <Calendar size={14} className="text-[#E05D3F]" />
+          <Calendar size={14} className="text-[#0D9488]" />
           <span>{format(parseISO(currentDate), 'dd MMM yyyy')}</span>
           <ChevronUp size={14} />
         </button>
       ) : (
-        <div className="bg-[#2E2A5E] text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl sm:rounded-full shadow-xl border border-white/15 flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3.5">
+        <div className="bg-[#183B56] text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-2xl sm:rounded-full shadow-xl border border-white/15 flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3.5">
           <div className="flex items-center gap-2">
             <div className="flex flex-col">
-              <span className="text-[9px] uppercase tracking-wider text-[#F2A93B] font-extrabold leading-tight">Simulated Date</span>
+              <span className="text-[9px] uppercase tracking-wider text-[#38BDF8] font-extrabold leading-tight">Simulated Date</span>
               <span className="font-extrabold text-xs sm:text-sm text-white leading-tight">{format(parseISO(currentDate), 'dd MMM yyyy')}</span>
             </div>
             <button
@@ -44,7 +44,7 @@ export function DemoControls() {
           <div className="hidden sm:block w-px h-5 bg-white/20" />
           
           <div className="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto justify-end">
-            <div className="flex items-center gap-1 text-xs font-bold text-[#E05D3F] mr-1">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#0D9488] mr-1">
               <FastForward size={14} />
               <span className="text-[11px] hidden md:inline">Advance:</span>
             </div>

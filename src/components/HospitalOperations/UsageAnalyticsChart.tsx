@@ -90,32 +90,32 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl border-2 border-[#EAE7E1] shadow-xs p-5 sm:p-7 lg:p-8 space-y-6">
+    <div className="bg-white rounded-3xl border-2 border-[#DCEAF0] shadow-xs p-5 sm:p-7 lg:p-8 space-y-6">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-[#F2A93B]/20 text-[#B45309] rounded-xl">
+            <div className="p-2 bg-[#38BDF8]/20 text-[#B45309] rounded-xl">
               <BarChart3 size={20} />
             </div>
-            <h2 className="text-xl font-heading font-extrabold text-[#2E2A5E]">
+            <h2 className="text-xl font-heading font-extrabold text-[#183B56]">
               Vaccine Consumption & Immunization Analytics
             </h2>
           </div>
-          <p className="text-xs text-[#6B6560] mt-1">
+          <p className="text-xs text-[#688091] mt-1">
             Historical batch throughput, daily immunization velocity, and replenishment forecast.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1B7A3D] bg-[#EBF7EE] px-3 py-1.5 rounded-full border border-[#C8E6C9]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#047857] bg-[#ECFDF5] px-3 py-1.5 rounded-full border border-[#A7F3D0]">
             <TrendingUp size={14} /> +14.2% demand vs previous week
           </div>
 
           <button
             onClick={handleQuickAddDose}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#E05D3F] hover:bg-[#c94f33] text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-xs transition-colors cursor-pointer"
             title="Simulate recording 1 additional dose today"
           >
             <Plus size={14} />
@@ -125,7 +125,7 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
       </div>
 
       {quickAddedToast && (
-        <div className="p-3 bg-[#EBF7EE] border border-[#C8E6C9] rounded-xl text-xs font-bold text-[#1B7A3D] flex items-center gap-2 animate-in fade-in">
+        <div className="p-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl text-xs font-bold text-[#047857] flex items-center gap-2 animate-in fade-in">
           <CheckCircle2 size={16} />
           <span>Vaccine dose recorded! Chart dynamically updated to reflect new consumption data.</span>
         </div>
@@ -133,34 +133,34 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
 
       {/* 4 Summary Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] space-y-1">
-          <span className="text-[10px] text-[#6B6560] font-extrabold uppercase tracking-wider block">
+        <div className="p-4 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] space-y-1">
+          <span className="text-[10px] text-[#688091] font-extrabold uppercase tracking-wider block">
             Total Available Stock
           </span>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#2E2A5E]">
+          <div className="text-xl sm:text-2xl font-extrabold text-[#183B56]">
             {stats.totalVaccinesAvailable.toLocaleString()}
           </div>
-          <span className="text-[10px] text-[#1B7A3D] font-bold block">✓ Safe Reserve Level</span>
+          <span className="text-[10px] text-[#047857] font-bold block">✓ Safe Reserve Level</span>
         </div>
 
-        <div className="p-4 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] space-y-1">
-          <span className="text-[10px] text-[#6B6560] font-extrabold uppercase tracking-wider block">
+        <div className="p-4 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] space-y-1">
+          <span className="text-[10px] text-[#688091] font-extrabold uppercase tracking-wider block">
             Total Doses Used
           </span>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#2E2A5E]">
+          <div className="text-xl sm:text-2xl font-extrabold text-[#183B56]">
             {stats.totalDosesUsed.toLocaleString()}
           </div>
-          <span className="text-[10px] text-[#6B6560] font-bold block">All-time recorded</span>
+          <span className="text-[10px] text-[#688091] font-bold block">All-time recorded</span>
         </div>
 
-        <div className="p-4 bg-[#EBF7EE] rounded-2xl border border-[#C8E6C9] space-y-1">
-          <span className="text-[10px] text-[#1B7A3D] font-extrabold uppercase tracking-wider block">
+        <div className="p-4 bg-[#ECFDF5] rounded-2xl border border-[#A7F3D0] space-y-1">
+          <span className="text-[10px] text-[#047857] font-extrabold uppercase tracking-wider block">
             Administered Today
           </span>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#1B7A3D]">
+          <div className="text-xl sm:text-2xl font-extrabold text-[#047857]">
             {stats.dosesAdministeredToday}
           </div>
-          <span className="text-[10px] text-[#1B7A3D] font-bold block">SHA-256 Ledger Verified</span>
+          <span className="text-[10px] text-[#047857] font-bold block">SHA-256 Ledger Verified</span>
         </div>
 
         <div className="p-4 bg-[#FEF3C7] rounded-2xl border border-[#FDE68A] space-y-1">
@@ -175,16 +175,16 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
       </div>
 
       {/* Interactive 7-Day Chart */}
-      <div className="p-4 sm:p-6 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] space-y-4">
+      <div className="p-4 sm:p-6 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 className="text-xs font-extrabold text-[#2E2A5E] uppercase tracking-wider flex items-center gap-1.5">
-            <Activity size={14} className="text-[#E05D3F]" /> Vaccine Usage — Last 7 Days (Doses)
+          <h3 className="text-xs font-extrabold text-[#183B56] uppercase tracking-wider flex items-center gap-1.5">
+            <Activity size={14} className="text-[#0D9488]" /> Vaccine Usage — Last 7 Days (Doses)
           </h3>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-extrabold text-[#2E2A5E] bg-white px-2.5 py-1 rounded-lg border border-[#EAE7E1]">
+            <span className="text-[11px] font-mono font-extrabold text-[#183B56] bg-white px-2.5 py-1 rounded-lg border border-[#DCEAF0]">
               Avg: {avgDosesPerDay} doses/day
             </span>
-            <span className="text-[10px] text-[#6B6560] font-bold">
+            <span className="text-[10px] text-[#688091] font-bold">
               (Total: {totalDoses7Days} doses)
             </span>
           </div>
@@ -195,7 +195,7 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
           <div className="flex items-end gap-2 sm:gap-4">
             
             {/* Simple Y-Axis Scale */}
-            <div className="w-6 sm:w-8 h-44 flex flex-col justify-between items-end pb-7 pr-1 text-[10px] sm:text-[11px] font-mono font-bold text-[#8A847F] select-none shrink-0">
+            <div className="w-6 sm:w-8 h-44 flex flex-col justify-between items-end pb-7 pr-1 text-[10px] sm:text-[11px] font-mono font-bold text-[#8399A8] select-none shrink-0">
               {yTicks.map((tick, i) => (
                 <span key={i} className="leading-none">{tick}</span>
               ))}
@@ -206,7 +206,7 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
               {/* Horizontal Background Gridlines */}
               <div className="absolute inset-x-0 top-0 h-36 flex flex-col justify-between pointer-events-none z-0">
                 {yTicks.map((_, i) => (
-                  <div key={i} className="w-full border-b border-[#EAE7E1] h-0" />
+                  <div key={i} className="w-full border-b border-[#DCEAF0] h-0" />
                 ))}
               </div>
 
@@ -227,10 +227,10 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
                       {/* Dose Number Above Each Bar */}
                       <div className={`h-6 flex items-center justify-center text-[11px] sm:text-xs font-mono font-black transition-transform ${
                         isLatest 
-                          ? 'text-[#E05D3F] scale-110' 
+                          ? 'text-[#0D9488] scale-110' 
                           : isHovered 
-                          ? 'text-[#2E2A5E] scale-110' 
-                          : 'text-[#2E2A5E]'
+                          ? 'text-[#183B56] scale-110' 
+                          : 'text-[#183B56]'
                       }`}>
                         {item.doses}
                       </div>
@@ -241,10 +241,10 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
                           style={{ height: `${heightPercent}%` }}
                           className={`w-full max-w-[42px] rounded-t-lg transition-all duration-300 shadow-xs relative flex flex-col justify-between ${
                             isLatest
-                              ? 'bg-[#E05D3F] ring-2 ring-[#E05D3F]/40 shadow-sm'
+                              ? 'bg-[#0D9488] ring-2 ring-[#0D9488]/40 shadow-sm'
                               : isHovered
-                              ? 'bg-[#2E2A5E] brightness-125'
-                              : 'bg-[#2E2A5E] hover:bg-[#3E3875]'
+                              ? 'bg-[#183B56] brightness-125'
+                              : 'bg-[#183B56] hover:bg-[#3E3875]'
                           }`}
                         >
                           {/* Top highlight cap */}
@@ -258,13 +258,13 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
                       <div className="mt-2 text-center w-full">
                         <span className={`text-[10px] sm:text-xs font-bold block truncate transition-colors ${
                           isLatest 
-                            ? 'text-[#E05D3F] font-black underline underline-offset-2' 
-                            : 'text-[#6B6560] group-hover:text-[#2E2A5E]'
+                            ? 'text-[#0D9488] font-black underline underline-offset-2' 
+                            : 'text-[#688091] group-hover:text-[#183B56]'
                         }`}>
                           {item.day}
                         </span>
                         {isLatest && (
-                          <span className="hidden sm:block text-[9px] font-extrabold text-[#E05D3F] uppercase tracking-tighter">
+                          <span className="hidden sm:block text-[9px] font-extrabold text-[#0D9488] uppercase tracking-tighter">
                             Latest
                           </span>
                         )}
@@ -281,12 +281,12 @@ export function UsageAnalyticsChart({ hospitalId }: UsageAnalyticsChartProps) {
 
         {/* Interactive Hover Tooltip */}
         {hoveredIndex !== null && weeklyData[hoveredIndex] && (
-          <div className="p-3 bg-white rounded-xl border-2 border-[#EAE7E1] text-xs font-bold text-[#2E2A5E] flex items-center justify-between shadow-xs">
+          <div className="p-3 bg-white rounded-xl border-2 border-[#DCEAF0] text-xs font-bold text-[#183B56] flex items-center justify-between shadow-xs">
             <span className="flex items-center gap-2">
-              <span className={`w-3 h-3 rounded-full ${hoveredIndex === 6 ? 'bg-[#E05D3F]' : 'bg-[#2E2A5E]'}`} />
+              <span className={`w-3 h-3 rounded-full ${hoveredIndex === 6 ? 'bg-[#0D9488]' : 'bg-[#183B56]'}`} />
               <span>{weeklyData[hoveredIndex].fullDay}</span>
             </span>
-            <span className="text-[#E05D3F] font-extrabold font-mono text-sm">
+            <span className="text-[#0D9488] font-extrabold font-mono text-sm">
               {weeklyData[hoveredIndex].doses} doses administered
             </span>
           </div>

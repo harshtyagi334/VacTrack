@@ -27,17 +27,17 @@ export function PatientEmergencyCare() {
   const centerPosition: [number, number] = [18.5308, 73.8475]; // Pune center
 
   return (
-    <div className="bg-[#F6F4F1] min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="bg-[#F0F9FF] min-h-screen py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       <div className="max-w-5xl mx-auto space-y-6">
         
         <header className="mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white text-[#E05D3F] mb-2 border border-[#EAE7E1]">
-            <HeartPulse size={13} className="text-[#E05D3F]" /> 24/7 Emergency Medical Network
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-white text-[#0D9488] mb-2 border border-[#DCEAF0]">
+            <HeartPulse size={13} className="text-[#0D9488]" /> 24/7 Emergency Medical Network
           </div>
-          <h1 className="text-3xl font-heading font-extrabold text-[#2E2A5E] flex items-center gap-3">
+          <h1 className="text-3xl font-heading font-extrabold text-[#183B56] flex items-center gap-3">
             Emergency Care & Triage Finder
           </h1>
-          <p className="text-[#6B6560] mt-1 text-sm">
+          <p className="text-[#688091] mt-1 text-sm">
             Locate nearest healthcare facilities with 24/7 emergency response, Rabies PEP, antivenom serums, and trauma care around Pune.
           </p>
         </header>
@@ -63,7 +63,7 @@ export function PatientEmergencyCare() {
 
         {!selectedEmergency ? (
           <div className="space-y-4">
-             <h3 className="font-extrabold text-xl text-[#2E2A5E] mb-4">Select Emergency Situation</h3>
+             <h3 className="font-extrabold text-xl text-[#183B56] mb-4">Select Emergency Situation</h3>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                {[
                  { id: 'animal_bite', label: 'Dog / Animal Bite (Rabies Risk)', desc: 'Immediate wound wash and Post-Exposure Prophylaxis (PEP)' },
@@ -75,15 +75,15 @@ export function PatientEmergencyCare() {
                  <button 
                    key={type.id}
                    onClick={() => setSelectedEmergency(type.id as EmergencyType)}
-                   className="bg-white p-5 rounded-2xl border-2 border-[#EAE7E1] shadow-2xs hover:shadow-md hover:border-[#E05D3F] transition-all flex flex-col justify-between text-left group cursor-pointer gap-2"
+                   className="bg-white p-5 rounded-2xl border-2 border-[#DCEAF0] shadow-2xs hover:shadow-md hover:border-[#0D9488] transition-all flex flex-col justify-between text-left group cursor-pointer gap-2"
                  >
                    <div>
-                     <span className="font-extrabold text-base text-[#2E2A5E] group-hover:text-[#E05D3F] transition-colors">
+                     <span className="font-extrabold text-base text-[#183B56] group-hover:text-[#0D9488] transition-colors">
                        {type.label}
                      </span>
-                     <p className="text-xs text-[#6B6560] mt-1">{type.desc}</p>
+                     <p className="text-xs text-[#688091] mt-1">{type.desc}</p>
                    </div>
-                   <span className="text-xs font-extrabold text-[#E05D3F] flex items-center gap-1 pt-2">
+                   <span className="text-xs font-extrabold text-[#0D9488] flex items-center gap-1 pt-2">
                      Find Facilities →
                    </span>
                  </button>
@@ -94,7 +94,7 @@ export function PatientEmergencyCare() {
           <div className="space-y-6">
             <button 
               onClick={() => setSelectedEmergency(null)}
-              className="text-xs font-extrabold text-[#6B6560] hover:text-[#E05D3F] transition-colors cursor-pointer"
+              className="text-xs font-extrabold text-[#688091] hover:text-[#0D9488] transition-colors cursor-pointer"
             >
               ← Back to categories
             </button>
@@ -120,48 +120,48 @@ export function PatientEmergencyCare() {
               {/* Facility List */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-extrabold text-lg text-[#2E2A5E]">
+                  <h3 className="font-extrabold text-lg text-[#183B56]">
                     Equipped Emergency Facilities ({facilities.length})
                   </h3>
-                  <Link to="/patient/nearby-hospitals" className="text-xs font-extrabold text-[#E05D3F] hover:underline">
+                  <Link to="/patient/nearby-hospitals" className="text-xs font-extrabold text-[#0D9488] hover:underline">
                     View Full Map →
                   </Link>
                 </div>
 
                 {facilities.map(facility => (
-                  <Card key={facility.id} className="bg-white border-2 border-[#EAE7E1] rounded-2xl shadow-2xs overflow-hidden">
+                  <Card key={facility.id} className="bg-white border-2 border-[#DCEAF0] rounded-2xl shadow-2xs overflow-hidden">
                     <CardContent className="p-5 space-y-3">
                        <div className="flex justify-between items-start">
                          <div>
                            <div className="flex items-center gap-1.5 mb-1">
-                             <span className="bg-[#2E2A5E] text-white text-[10px] font-extrabold px-2 py-0.5 rounded">
+                             <span className="bg-[#183B56] text-white text-[10px] font-extrabold px-2 py-0.5 rounded">
                                {facility.distanceKm} km
                              </span>
-                             <span className="bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2 py-0.5 rounded border border-[#C8E6C9]">
+                             <span className="bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2 py-0.5 rounded border border-[#A7F3D0]">
                                Open 24/7
                              </span>
                            </div>
-                           <h4 className="font-extrabold text-base text-[#2E2A5E]">{facility.name}</h4>
-                           <p className="text-xs text-[#6B6560] flex items-center gap-1 mt-0.5">
-                             <MapPin size={13} className="text-[#E05D3F]" /> {facility.address}
+                           <h4 className="font-extrabold text-base text-[#183B56]">{facility.name}</h4>
+                           <p className="text-xs text-[#688091] flex items-center gap-1 mt-0.5">
+                             <MapPin size={13} className="text-[#0D9488]" /> {facility.address}
                            </p>
                          </div>
                        </div>
 
-                       <div className="bg-[#F6F4F1] p-3 rounded-xl space-y-1.5 text-xs font-bold border border-[#EAE7E1]">
+                       <div className="bg-[#F0F9FF] p-3 rounded-xl space-y-1.5 text-xs font-bold border border-[#DCEAF0]">
                          <div className="flex justify-between">
-                           <span className="text-[#6B6560]">Rabies PEP Vaccine:</span>
-                           <span className="text-[#1B7A3D] font-extrabold">✓ In Stock (Cold Chain Verified)</span>
+                           <span className="text-[#688091]">Rabies PEP Vaccine:</span>
+                           <span className="text-[#047857] font-extrabold">✓ In Stock (Cold Chain Verified)</span>
                          </div>
                          <div className="flex justify-between">
-                           <span className="text-[#6B6560]">Polyvalent Antivenom:</span>
-                           <span className={facility.antivenomAvailable ? "text-[#1B7A3D] font-extrabold" : "text-[#D97706] font-extrabold"}>
+                           <span className="text-[#688091]">Polyvalent Antivenom:</span>
+                           <span className={facility.antivenomAvailable ? "text-[#047857] font-extrabold" : "text-[#D97706] font-extrabold"}>
                              {facility.antivenomAvailable ? "✓ Available in Cold Storage" : "Call to Confirm / Referral"}
                            </span>
                          </div>
                          <div className="flex justify-between">
-                           <span className="text-[#6B6560]">Emergency Doctors:</span>
-                           <span className="text-[#2E2A5E]">
+                           <span className="text-[#688091]">Emergency Doctors:</span>
+                           <span className="text-[#183B56]">
                              {facility.doctors?.filter(d => d.availability === 'available').length || 4} Active on Floor
                            </span>
                          </div>
@@ -174,12 +174,12 @@ export function PatientEmergencyCare() {
                             rel="noreferrer"
                             className="flex-1"
                           >
-                            <Button className="w-full bg-[#E05D3F] hover:bg-[#c94d31] text-white font-extrabold text-xs py-2 rounded-xl">
+                            <Button className="w-full bg-[#0D9488] hover:bg-[#c94d31] text-white font-extrabold text-xs py-2 rounded-xl">
                               Get Directions
                             </Button>
                           </a>
                           <a href={`tel:${facility.phone}`} className="flex-1">
-                            <Button variant="outline" className="w-full border-[#2E2A5E] text-[#2E2A5E] font-extrabold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5">
+                            <Button variant="outline" className="w-full border-[#183B56] text-[#183B56] font-extrabold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5">
                               <Phone size={14} /> Call Helpline
                             </Button>
                           </a>
@@ -190,7 +190,7 @@ export function PatientEmergencyCare() {
               </div>
 
               {/* Map */}
-              <div className="h-[520px] bg-white rounded-3xl overflow-hidden shadow-2xs border-2 border-[#EAE7E1] relative z-0">
+              <div className="h-[520px] bg-white rounded-3xl overflow-hidden shadow-2xs border-2 border-[#DCEAF0] relative z-0">
                 <MapContainer center={centerPosition} zoom={12.5} scrollWheelZoom={false} className="w-full h-full">
                   <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -200,9 +200,9 @@ export function PatientEmergencyCare() {
                     <Marker key={fac.id} position={[fac.lat, fac.lng]}>
                       <Popup>
                         <div className="font-sans text-xs space-y-1 p-1">
-                          <h4 className="font-extrabold text-[#2E2A5E] text-sm">{fac.name}</h4>
+                          <h4 className="font-extrabold text-[#183B56] text-sm">{fac.name}</h4>
                           <p className="text-[11px] text-gray-600">{fac.phone}</p>
-                          <span className="text-[10px] text-[#1B7A3D] font-extrabold block">● 24/7 Emergency Active</span>
+                          <span className="text-[10px] text-[#047857] font-extrabold block">● 24/7 Emergency Active</span>
                         </div>
                       </Popup>
                     </Marker>
@@ -213,8 +213,8 @@ export function PatientEmergencyCare() {
           </div>
         )}
 
-        <footer className="pt-8 border-t border-[#EAE7E1]">
-           <p className="text-xs text-[#8A847F] leading-relaxed text-justify max-w-4xl">
+        <footer className="pt-8 border-t border-[#DCEAF0]">
+           <p className="text-xs text-[#8399A8] leading-relaxed text-justify max-w-4xl">
              <strong>Emergency medical information disclaimer (Demo Data):</strong> VacTrack is an immunization schedule and healthcare facilitation tool. In a life-threatening emergency, seek immediate professional medical attention at the nearest emergency department or contact local ambulance services (108). All facility statuses shown are fictional prototype demonstration data.
            </p>
         </footer>

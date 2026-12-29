@@ -26,7 +26,7 @@ const createHospitalIcon = (isSelected: boolean, rating: number) => {
     className: 'custom-hospital-marker',
     html: `
       <div style="
-        background-color: ${isSelected ? '#E05D3F' : '#2E2A5E'};
+        background-color: ${isSelected ? '#0D9488' : '#183B56'};
         color: white;
         width: 40px;
         height: 40px;
@@ -55,7 +55,7 @@ const userIcon = L.divIcon({
   className: 'custom-user-marker',
   html: `
     <div style="
-      background-color: #E05D3F;
+      background-color: #0D9488;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -102,27 +102,27 @@ export function PatientNearbyHospitals() {
   const inspectedHospital = inspectingHospitalModal ? hospitalOperations[inspectingHospitalModal] : null;
 
   return (
-    <div className="bg-[#F6F4F1] min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="bg-[#F0F9FF] min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       
       {/* Page Header */}
       <div className="max-w-7xl mx-auto space-y-4">
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#DCEAF0] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F6F4F1] text-[#E05D3F] mb-2 border border-[#EAE7E1]">
-              <MapPin size={13} className="text-[#2E2A5E]" /> {t.mapView}
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F0F9FF] text-[#0D9488] mb-2 border border-[#DCEAF0]">
+              <MapPin size={13} className="text-[#183B56]" /> {t.mapView}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E]">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56]">
               Nearby Hospitals & Emergency Facilities
             </h1>
-            <p className="text-xs sm:text-sm text-[#6B6560] mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#688091] mt-1 max-w-2xl">
               Locate 24/7 emergency medical facilities equipped with Rabies PEP vaccines, antivenom serums, doctor rosters, and patient ratings around Shivajinagar, Pune.
             </p>
           </div>
 
           <div className="bg-[#FEF3F2] border border-[#FECDCA] p-3.5 rounded-2xl flex items-center gap-3 shrink-0">
-            <ShieldAlert size={22} className="text-[#E05D3F] shrink-0" />
+            <ShieldAlert size={22} className="text-[#0D9488] shrink-0" />
             <div className="text-xs">
-              <span className="font-extrabold text-[#2E2A5E] block">24/7 Emergency Helpline</span>
+              <span className="font-extrabold text-[#183B56] block">24/7 Emergency Helpline</span>
               <a href="tel:+912025532000" className="text-[#B91C1C] font-extrabold hover:underline">
                 +91 20 2553 2000 / 108
               </a>
@@ -131,26 +131,26 @@ export function PatientNearbyHospitals() {
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="bg-white p-4 rounded-2xl border-2 border-[#EAE7E1] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-white p-4 rounded-2xl border-2 border-[#DCEAF0] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
-            <Search size={16} className="absolute left-3.5 top-3 text-[#8A847F]" />
+            <Search size={16} className="absolute left-3.5 top-3 text-[#8399A8]" />
             <input 
               type="text"
               placeholder="Search hospital or locality (e.g. Shivajinagar)..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold text-[#2E2A5E] outline-none focus:ring-2 focus:ring-[#E05D3F]"
+              className="w-full pl-9 pr-4 py-2 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold text-[#183B56] outline-none focus:ring-2 focus:ring-[#0D9488]"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <span className="text-xs font-extrabold text-[#6B6560] mr-1 hidden sm:inline">Filter Facilities:</span>
+            <span className="text-xs font-extrabold text-[#688091] mr-1 hidden sm:inline">Filter Facilities:</span>
             <button
               onClick={() => setFilterService('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                 filterService === 'all' 
-                  ? 'bg-[#2E2A5E] text-white border-[#2E2A5E]' 
-                  : 'bg-[#F6F4F1] text-[#6B6560] border-[#EAE7E1] hover:bg-[#EAE7E1]'
+                  ? 'bg-[#183B56] text-white border-[#183B56]' 
+                  : 'bg-[#F0F9FF] text-[#688091] border-[#DCEAF0] hover:bg-[#DCEAF0]'
               }`}
             >
               All Facilities ({hospitalsList.length})
@@ -159,8 +159,8 @@ export function PatientNearbyHospitals() {
               onClick={() => setFilterService('rabies')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                 filterService === 'rabies' 
-                  ? 'bg-[#E05D3F] text-white border-[#E05D3F]' 
-                  : 'bg-[#F6F4F1] text-[#6B6560] border-[#EAE7E1] hover:bg-[#EAE7E1]'
+                  ? 'bg-[#0D9488] text-white border-[#0D9488]' 
+                  : 'bg-[#F0F9FF] text-[#688091] border-[#DCEAF0] hover:bg-[#DCEAF0]'
               }`}
             >
               Rabies PEP Ready
@@ -169,8 +169,8 @@ export function PatientNearbyHospitals() {
               onClick={() => setFilterService('antivenom')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                 filterService === 'antivenom' 
-                  ? 'bg-[#1B7A3D] text-white border-[#1B7A3D]' 
-                  : 'bg-[#F6F4F1] text-[#6B6560] border-[#EAE7E1] hover:bg-[#EAE7E1]'
+                  ? 'bg-[#047857] text-white border-[#047857]' 
+                  : 'bg-[#F0F9FF] text-[#688091] border-[#DCEAF0] hover:bg-[#DCEAF0]'
               }`}
             >
               Antivenom Available
@@ -179,8 +179,8 @@ export function PatientNearbyHospitals() {
               onClick={() => setFilterService('top_rated')}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                 filterService === 'top_rated' 
-                  ? 'bg-[#F2A93B] text-[#231F20] border-[#F2A93B]' 
-                  : 'bg-[#F6F4F1] text-[#6B6560] border-[#EAE7E1] hover:bg-[#EAE7E1]'
+                  ? 'bg-[#38BDF8] text-[#183B56] border-[#38BDF8]' 
+                  : 'bg-[#F0F9FF] text-[#688091] border-[#DCEAF0] hover:bg-[#DCEAF0]'
               }`}
             >
               ⭐ Top Rated (4.5+)
@@ -194,15 +194,15 @@ export function PatientNearbyHospitals() {
         
         {/* Left Column: Interactive Map (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
-          <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl overflow-hidden shadow-xs">
-            <CardHeader className="bg-[#F6F4F1]/70 border-b border-[#EAE7E1] py-3.5 px-5 flex flex-row items-center justify-between">
+          <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl overflow-hidden shadow-xs">
+            <CardHeader className="bg-[#F0F9FF]/70 border-b border-[#DCEAF0] py-3.5 px-5 flex flex-row items-center justify-between">
               <div className="flex items-center gap-2">
-                <MapPin size={18} className="text-[#E05D3F]" />
-                <CardTitle className="text-sm font-extrabold text-[#2E2A5E]">
+                <MapPin size={18} className="text-[#0D9488]" />
+                <CardTitle className="text-sm font-extrabold text-[#183B56]">
                   Pune Emergency Hospital Map
                 </CardTitle>
               </div>
-              <span className="text-[11px] font-extrabold text-[#1B7A3D] bg-[#EBF7EE] px-2.5 py-0.5 rounded-full border border-[#C8E6C9]">
+              <span className="text-[11px] font-extrabold text-[#047857] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
                 📍 User: Shivajinagar, Pune
               </span>
             </CardHeader>
@@ -226,7 +226,7 @@ export function PatientNearbyHospitals() {
                   <Marker position={[USER_LOCATION.lat, USER_LOCATION.lng]} icon={userIcon}>
                     <Popup>
                       <div className="text-xs p-1">
-                        <strong className="text-[#E05D3F]">Your Current Location</strong>
+                        <strong className="text-[#0D9488]">Your Current Location</strong>
                         <p className="text-[11px] text-gray-600 mt-0.5">{USER_LOCATION.name}</p>
                       </div>
                     </Popup>
@@ -249,22 +249,22 @@ export function PatientNearbyHospitals() {
                         <Popup>
                           <div className="text-xs space-y-1.5 p-1 max-w-[220px]">
                             <div className="flex items-center justify-between">
-                              <span className="bg-[#2E2A5E] text-white text-[9px] font-extrabold px-2 py-0.5 rounded uppercase">
+                              <span className="bg-[#183B56] text-white text-[9px] font-extrabold px-2 py-0.5 rounded uppercase">
                                 {hosp.distanceKm} km away
                               </span>
                               <span className="text-[#B45309] font-extrabold flex items-center gap-0.5">
-                                <Star size={11} className="fill-[#F2A93B] text-[#F2A93B]" /> {hosp.rating || 4.7}
+                                <Star size={11} className="fill-[#38BDF8] text-[#38BDF8]" /> {hosp.rating || 4.7}
                               </span>
                             </div>
-                            <h4 className="font-extrabold text-[#2E2A5E] text-sm leading-snug">{hosp.name}</h4>
+                            <h4 className="font-extrabold text-[#183B56] text-sm leading-snug">{hosp.name}</h4>
                             <p className="text-[11px] text-gray-500">{hosp.area}</p>
-                            <div className="text-[10px] text-[#1B7A3D] font-bold">
+                            <div className="text-[10px] text-[#047857] font-bold">
                               ● {docActive} Doctors on Floor Available
                             </div>
                             <div className="pt-1.5 flex gap-2">
                               <button
                                 onClick={() => setInspectingHospitalModal(hosp.id)}
-                                className="text-[10px] font-extrabold text-[#2E2A5E] bg-[#F6F4F1] px-2 py-1 rounded border border-[#EAE7E1] hover:bg-[#EAE7E1] cursor-pointer"
+                                className="text-[10px] font-extrabold text-[#183B56] bg-[#F0F9FF] px-2 py-1 rounded border border-[#DCEAF0] hover:bg-[#DCEAF0] cursor-pointer"
                               >
                                 View Details & Reviews
                               </button>
@@ -272,7 +272,7 @@ export function PatientNearbyHospitals() {
                                 href={`https://www.google.com/maps/dir/?api=1&destination=${hosp.lat},${hosp.lng}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-[10px] font-extrabold text-[#E05D3F] hover:underline flex items-center"
+                                className="text-[10px] font-extrabold text-[#0D9488] hover:underline flex items-center"
                               >
                                 Route →
                               </a>
@@ -291,10 +291,10 @@ export function PatientNearbyHospitals() {
         {/* Right Column: Hospital Cards List (5 cols) */}
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between px-1">
-            <h3 className="text-sm font-extrabold text-[#2E2A5E] uppercase tracking-wider">
+            <h3 className="text-sm font-extrabold text-[#183B56] uppercase tracking-wider">
               Facilities Near Shivajinagar ({filteredHospitals.length})
             </h3>
-            <span className="text-xs text-[#8A847F] font-bold">Demo Data</span>
+            <span className="text-xs text-[#8399A8] font-bold">Demo Data</span>
           </div>
 
           <div className="space-y-3.5 max-h-[540px] overflow-y-auto pr-1">
@@ -309,40 +309,40 @@ export function PatientNearbyHospitals() {
                   onClick={() => setSelectedHospitalId(hosp.id)}
                   className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative ${
                     isSelected 
-                      ? 'bg-white border-[#E05D3F] shadow-md ring-1 ring-[#E05D3F]/30' 
-                      : 'bg-white border-[#EAE7E1] hover:border-[#2E2A5E]/40'
+                      ? 'bg-white border-[#0D9488] shadow-md ring-1 ring-[#0D9488]/30' 
+                      : 'bg-white border-[#DCEAF0] hover:border-[#183B56]/40'
                   }`}
                 >
                   {/* Top Bar: Name & Distance */}
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span className="bg-[#2E2A5E] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">
+                        <span className="bg-[#183B56] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">
                           {hosp.distanceKm} km
                         </span>
-                        <span className="bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#C8E6C9]">
+                        <span className="bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#A7F3D0]">
                           24/7 Emergency
                         </span>
                         <span className="bg-[#FFFBEB] text-[#B45309] text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#FDE68A] flex items-center gap-1">
-                          <Star size={10} className="fill-[#F2A93B] text-[#F2A93B]" /> {hosp.rating || 4.7} ({hosp.totalReviews || 128})
+                          <Star size={10} className="fill-[#38BDF8] text-[#38BDF8]" /> {hosp.rating || 4.7} ({hosp.totalReviews || 128})
                         </span>
                       </div>
-                      <h4 className="text-base font-extrabold text-[#2E2A5E] leading-snug">
+                      <h4 className="text-base font-extrabold text-[#183B56] leading-snug">
                         {hosp.name}
                       </h4>
-                      <p className="text-xs text-[#6B6560] mt-1 leading-relaxed">
+                      <p className="text-xs text-[#688091] mt-1 leading-relaxed">
                         {hosp.address}
                       </p>
                     </div>
                   </div>
 
                   {/* Operational availability counters */}
-                  <div className="mt-3 grid grid-cols-2 gap-2 bg-[#F6F4F1] p-2.5 rounded-xl border border-[#EAE7E1] text-[11px] font-bold">
-                    <div className="flex items-center gap-1.5 text-[#1B7A3D]">
+                  <div className="mt-3 grid grid-cols-2 gap-2 bg-[#F0F9FF] p-2.5 rounded-xl border border-[#DCEAF0] text-[11px] font-bold">
+                    <div className="flex items-center gap-1.5 text-[#047857]">
                       <Stethoscope size={13} />
                       <span>{docActive} Doctors on Floor</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[#2E2A5E]">
+                    <div className="flex items-center gap-1.5 text-[#183B56]">
                       <Truck size={13} />
                       <span>{ambAvail} Ambulances Ready</span>
                     </div>
@@ -351,14 +351,14 @@ export function PatientNearbyHospitals() {
                   {/* Services Tags */}
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {hosp.services?.map((srv, idx) => (
-                      <span key={idx} className="bg-white text-[#2E2A5E] border border-[#EAE7E1] text-[10px] font-bold px-2 py-0.5 rounded-md">
+                      <span key={idx} className="bg-white text-[#183B56] border border-[#DCEAF0] text-[10px] font-bold px-2 py-0.5 rounded-md">
                         {srv}
                       </span>
                     ))}
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2 pt-1 border-t border-[#EAE7E1]">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2 pt-1 border-t border-[#DCEAF0]">
                     <Button 
                       variant="outline" 
                       size="sm" 
@@ -366,7 +366,7 @@ export function PatientNearbyHospitals() {
                         e.stopPropagation();
                         setInspectingHospitalModal(hosp.id);
                       }}
-                      className="flex-1 text-xs font-extrabold border-[#2E2A5E] text-[#2E2A5E] hover:bg-[#2E2A5E] hover:text-white rounded-xl py-2 flex items-center justify-center gap-1 cursor-pointer"
+                      className="flex-1 text-xs font-extrabold border-[#183B56] text-[#183B56] hover:bg-[#183B56] hover:text-white rounded-xl py-2 flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <MessageSquare size={13} /> Details & Reviews
                     </Button>
@@ -378,7 +378,7 @@ export function PatientNearbyHospitals() {
                     >
                       <Button 
                         size="sm" 
-                        className="w-full text-xs font-extrabold bg-[#E05D3F] hover:bg-[#c94d31] text-white rounded-xl py-2 flex items-center justify-center gap-1 cursor-pointer"
+                        className="w-full text-xs font-extrabold bg-[#0D9488] hover:bg-[#c94d31] text-white rounded-xl py-2 flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <Calendar size={13} /> Book Slot
                       </Button>
@@ -396,34 +396,34 @@ export function PatientNearbyHospitals() {
       {/* Hospital Details & Reviews Modal / Drawer */}
       {inspectedHospital && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border-2 border-[#EAE7E1] shadow-2xl space-y-6 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 border-2 border-[#DCEAF0] shadow-2xl space-y-6 animate-in fade-in zoom-in duration-150 max-h-[90vh] overflow-y-auto">
             
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-[#EAE7E1] pb-4">
+            <div className="flex items-start justify-between border-b border-[#DCEAF0] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="bg-[#2E2A5E] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full font-mono">
+                  <span className="bg-[#183B56] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full font-mono">
                     ID: {inspectedHospital.id.toUpperCase()}
                   </span>
-                  <span className="bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#C8E6C9]">
+                  <span className="bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
                     ✓ Verified Facility
                   </span>
                   <span className="bg-[#FFFBEB] text-[#B45309] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#FDE68A] flex items-center gap-1">
-                    <Star size={11} className="fill-[#F2A93B] text-[#F2A93B]" /> {inspectedHospital.rating || 4.7} Rating
+                    <Star size={11} className="fill-[#38BDF8] text-[#38BDF8]" /> {inspectedHospital.rating || 4.7} Rating
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#2E2A5E]">
+                <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#183B56]">
                   {inspectedHospital.name}
                 </h2>
-                <p className="text-xs text-[#6B6560] mt-1">
+                <p className="text-xs text-[#688091] mt-1">
                   {inspectedHospital.address}
                 </p>
               </div>
 
               <button 
                 onClick={() => setInspectingHospitalModal(null)}
-                className="text-[#8A847F] hover:text-[#231F20] text-base font-bold p-1 cursor-pointer"
+                className="text-[#8399A8] hover:text-[#183B56] text-base font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -432,7 +432,7 @@ export function PatientNearbyHospitals() {
             {/* Quick Contact & Directions Bar */}
             <div className="flex flex-wrap gap-3">
               <a href={`tel:${inspectedHospital.phone}`} className="flex-1 min-w-[140px]">
-                <Button className="w-full bg-[#1B7A3D] hover:bg-[#156030] text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                <Button className="w-full bg-[#047857] hover:bg-[#156030] text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
                   <Phone size={14} /> Call Helpline: {inspectedHospital.phone}
                 </Button>
               </a>
@@ -443,7 +443,7 @@ export function PatientNearbyHospitals() {
                 rel="noreferrer"
                 className="flex-1 min-w-[140px]"
               >
-                <Button variant="outline" className="w-full border-[#E05D3F] text-[#E05D3F] hover:bg-[#E05D3F] hover:text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                <Button variant="outline" className="w-full border-[#0D9488] text-[#0D9488] hover:bg-[#0D9488] hover:text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
                   <Navigation size={14} /> Navigate on Maps ({inspectedHospital.distanceKm} km)
                 </Button>
               </a>
@@ -451,17 +451,17 @@ export function PatientNearbyHospitals() {
 
             {/* Emergency Readiness Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] text-center">
-                <span className="text-[10px] text-[#6B6560] font-extrabold uppercase tracking-wider block">ICU Beds</span>
-                <span className="text-xl font-extrabold text-[#2E2A5E]">{inspectedHospital.bedsAvailableDemo || 14}</span>
+              <div className="p-3 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] text-center">
+                <span className="text-[10px] text-[#688091] font-extrabold uppercase tracking-wider block">ICU Beds</span>
+                <span className="text-xl font-extrabold text-[#183B56]">{inspectedHospital.bedsAvailableDemo || 14}</span>
               </div>
-              <div className="p-3 bg-[#EBF7EE] rounded-2xl border border-[#C8E6C9] text-center">
-                <span className="text-[10px] text-[#1B7A3D] font-extrabold uppercase tracking-wider block">Rabies PEP</span>
-                <span className="text-xs font-extrabold text-[#1B7A3D]">✓ In Stock</span>
+              <div className="p-3 bg-[#ECFDF5] rounded-2xl border border-[#A7F3D0] text-center">
+                <span className="text-[10px] text-[#047857] font-extrabold uppercase tracking-wider block">Rabies PEP</span>
+                <span className="text-xs font-extrabold text-[#047857]">✓ In Stock</span>
               </div>
-              <div className="p-3 bg-[#EBF7EE] rounded-2xl border border-[#C8E6C9] text-center">
-                <span className="text-[10px] text-[#1B7A3D] font-extrabold uppercase tracking-wider block">Antivenom</span>
-                <span className="text-xs font-extrabold text-[#1B7A3D]">
+              <div className="p-3 bg-[#ECFDF5] rounded-2xl border border-[#A7F3D0] text-center">
+                <span className="text-[10px] text-[#047857] font-extrabold uppercase tracking-wider block">Antivenom</span>
+                <span className="text-xs font-extrabold text-[#047857]">
                   {inspectedHospital.antivenomAvailable ? '✓ In Stock' : '✗ Referral Only'}
                 </span>
               </div>
@@ -473,19 +473,19 @@ export function PatientNearbyHospitals() {
 
             {/* Doctors Roster Preview */}
             <div className="space-y-3">
-              <h3 className="text-sm font-extrabold text-[#2E2A5E] uppercase tracking-wider flex items-center gap-1.5">
-                <Stethoscope size={15} className="text-[#1B7A3D]" /> Active Medical Staff On Floor
+              <h3 className="text-sm font-extrabold text-[#183B56] uppercase tracking-wider flex items-center gap-1.5">
+                <Stethoscope size={15} className="text-[#047857]" /> Active Medical Staff On Floor
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 {inspectedHospital.doctors?.slice(0, 4).map(doc => (
-                  <div key={doc.id} className="p-3 bg-[#F6F4F1] rounded-xl border border-[#EAE7E1] flex items-center justify-between">
+                  <div key={doc.id} className="p-3 bg-[#F0F9FF] rounded-xl border border-[#DCEAF0] flex items-center justify-between">
                     <div>
-                      <strong className="text-[#2E2A5E] block">{doc.name}</strong>
-                      <span className="text-[10px] text-[#6B6560]">{doc.speciality} • Room {doc.roomNumber}</span>
+                      <strong className="text-[#183B56] block">{doc.name}</strong>
+                      <span className="text-[10px] text-[#688091]">{doc.speciality} • Room {doc.roomNumber}</span>
                     </div>
                     <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                      doc.availability === 'available' ? 'bg-[#EBF7EE] text-[#1B7A3D]' : 'bg-[#FEF3C7] text-[#D97706]'
+                      doc.availability === 'available' ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FEF3C7] text-[#D97706]'
                     }`}>
                       {doc.availability === 'available' ? '● Available' : '● In Consult'}
                     </span>
@@ -499,10 +499,10 @@ export function PatientNearbyHospitals() {
               <HospitalReviewsSection hospitalId={inspectedHospital.id} allowWriteReview={true} />
             </div>
 
-            <div className="pt-4 border-t border-[#EAE7E1] flex justify-end">
+            <div className="pt-4 border-t border-[#DCEAF0] flex justify-end">
               <Button
                 onClick={() => setInspectingHospitalModal(null)}
-                className="bg-[#2E2A5E] hover:bg-[#231f47] text-white font-extrabold text-xs px-6 py-2.5 rounded-xl cursor-pointer"
+                className="bg-[#183B56] hover:bg-[#231f47] text-white font-extrabold text-xs px-6 py-2.5 rounded-xl cursor-pointer"
               >
                 Close Hospital Inspector
               </Button>

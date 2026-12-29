@@ -115,26 +115,26 @@ export function RabiesPEPInteractiveSchedule() {
   ];
 
   return (
-    <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-xs space-y-8">
+    <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#DCEAF0] shadow-xs space-y-8">
       
       {/* Header & Fast Forward Simulator Controls */}
-      <div className="bg-[#2E2A5E] text-white p-6 rounded-3xl space-y-6">
+      <div className="bg-[#183B56] text-white p-6 rounded-3xl space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#E05D3F] text-white mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#0D9488] text-white mb-2">
               <FastForward size={13} /> Automated Fast-Forward Simulator
             </div>
             <h2 className="text-xl sm:text-2xl font-heading font-extrabold">
               Vaccination Schedule & Reminder Engine
             </h2>
             <p className="text-xs text-white/70 mt-1">
-              Simulate time forward to observe automated status transitions: <span className="text-[#F2A93B] font-bold">Upcoming ➔ Due ➔ Reminder Sent ➔ Overdue ➔ Follow-up Alert</span>
+              Simulate time forward to observe automated status transitions: <span className="text-[#38BDF8] font-bold">Upcoming ➔ Due ➔ Reminder Sent ➔ Overdue ➔ Follow-up Alert</span>
             </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/20 text-center shrink-0">
             <span className="text-[10px] uppercase font-extrabold text-white/70 block">Simulated Current Date</span>
-            <span className="text-lg font-extrabold text-[#F2A93B]">
+            <span className="text-lg font-extrabold text-[#38BDF8]">
               {format(simDate, 'dd MMMM yyyy')}
             </span>
           </div>
@@ -149,7 +149,7 @@ export function RabiesPEPInteractiveSchedule() {
           <div className="flex flex-wrap gap-2.5">
             <Button 
               onClick={() => handleJumpToDate('2026-08-24', 'Jump to Dose 3 Due')}
-              className="bg-[#E05D3F] hover:bg-[#c94d31] text-white text-xs font-extrabold rounded-xl py-2 px-3.5"
+              className="bg-[#0D9488] hover:bg-[#c94d31] text-white text-xs font-extrabold rounded-xl py-2 px-3.5"
             >
               ⏩ 24 Aug (Dose 3 Due)
             </Button>
@@ -163,14 +163,14 @@ export function RabiesPEPInteractiveSchedule() {
 
             <Button 
               onClick={() => handleJumpToDate('2026-08-31', 'Jump to Dose 4 Due')}
-              className="bg-[#F2A93B] hover:bg-[#d99430] text-[#231F20] text-xs font-extrabold rounded-xl py-2 px-3.5"
+              className="bg-[#38BDF8] hover:bg-[#d99430] text-[#183B56] text-xs font-extrabold rounded-xl py-2 px-3.5"
             >
               ⏩ 31 Aug (Dose 4 Due)
             </Button>
 
             <Button 
               onClick={() => handleJumpToDate('2026-09-14', 'Jump to Dose 5 Due')}
-              className="bg-[#1B7A3D] hover:bg-[#155e2e] text-white text-xs font-extrabold rounded-xl py-2 px-3.5"
+              className="bg-[#047857] hover:bg-[#155e2e] text-white text-xs font-extrabold rounded-xl py-2 px-3.5"
             >
               ⏩ 14 Sept (Dose 5 Final)
             </Button>
@@ -198,11 +198,11 @@ export function RabiesPEPInteractiveSchedule() {
 
       {/* Calculated 5-Dose Rabies PEP Schedule */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#EAE7E1] pb-3">
-          <h3 className="text-base font-extrabold text-[#2E2A5E] flex items-center gap-2">
-            <Calendar size={18} className="text-[#E05D3F]" /> Calculated Rabies PEP Schedule (5-Dose Protocol)
+        <div className="flex items-center justify-between border-b border-[#DCEAF0] pb-3">
+          <h3 className="text-base font-extrabold text-[#183B56] flex items-center gap-2">
+            <Calendar size={18} className="text-[#0D9488]" /> Calculated Rabies PEP Schedule (5-Dose Protocol)
           </h3>
-          <span className="text-xs font-extrabold text-[#1B7A3D] bg-[#EBF7EE] px-3 py-1 rounded-full border border-[#C8E6C9]">
+          <span className="text-xs font-extrabold text-[#047857] bg-[#ECFDF5] px-3 py-1 rounded-full border border-[#A7F3D0]">
             ✓ World Health Organization Standard
           </span>
         </div>
@@ -233,33 +233,33 @@ export function RabiesPEPInteractiveSchedule() {
               <div 
                 key={item.doseNumber}
                 className={`p-5 rounded-2xl border-2 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                  statusCategory === 'completed' ? 'bg-white border-[#EAE7E1]' :
+                  statusCategory === 'completed' ? 'bg-white border-[#DCEAF0]' :
                   statusCategory === 'due_today' ? 'bg-[#FEF3C7] border-[#FDE68A]' :
                   statusCategory === 'overdue' ? 'bg-[#FEF2F2] border-[#FCA5A5]' :
-                  'bg-[#F6F4F1] border-[#EAE7E1]'
+                  'bg-[#F0F9FF] border-[#DCEAF0]'
                 }`}
               >
                 <div className="flex items-start gap-4">
                   <div className={`w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0 ${
-                    statusCategory === 'completed' ? 'bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9]' :
+                    statusCategory === 'completed' ? 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]' :
                     statusCategory === 'due_today' ? 'bg-[#D97706] text-white' :
                     statusCategory === 'overdue' ? 'bg-[#B91C1C] text-white' :
-                    'bg-[#2E2A5E] text-white'
+                    'bg-[#183B56] text-white'
                   }`}>
                     {statusCategory === 'completed' ? '✓' : item.doseNumber}
                   </div>
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <h4 className="font-extrabold text-sm text-[#2E2A5E]">
+                      <h4 className="font-extrabold text-sm text-[#183B56]">
                         Dose {item.doseNumber} ({item.dayLabel})
                       </h4>
 
                       <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase ${
-                        statusCategory === 'completed' ? 'bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9]' :
+                        statusCategory === 'completed' ? 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]' :
                         statusCategory === 'due_today' ? 'bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A]' :
                         statusCategory === 'overdue' ? 'bg-[#FEF2F2] text-[#B91C1C] border border-[#FCA5A5]' :
-                        'bg-white text-[#6B6560] border border-[#EAE7E1]'
+                        'bg-white text-[#688091] border border-[#DCEAF0]'
                       }`}>
                         {statusCategory === 'completed' ? 'Completed' :
                          statusCategory === 'due_today' ? 'Due Today' :
@@ -267,7 +267,7 @@ export function RabiesPEPInteractiveSchedule() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#6B6560] font-medium">
+                    <p className="text-xs text-[#688091] font-medium">
                       Calculated Date: <strong>{format(parseISO(item.dateStr), 'dd MMMM yyyy')}</strong>
                     </p>
                   </div>
@@ -275,12 +275,12 @@ export function RabiesPEPInteractiveSchedule() {
 
                 {/* Lifecycle Pipeline Progress Indicator */}
                 <div className="flex flex-col md:items-end">
-                  <span className="text-[10px] font-extrabold text-[#6B6560] uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] font-extrabold text-[#688091] uppercase tracking-wider block mb-1">
                     Lifecycle Pipeline
                   </span>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-white border border-[#EAE7E1]">
-                    <Smartphone size={13} className="text-[#2E2A5E]" />
-                    <span className="text-[#2E2A5E]">{lifecycleStage}</span>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-white border border-[#DCEAF0]">
+                    <Smartphone size={13} className="text-[#183B56]" />
+                    <span className="text-[#183B56]">{lifecycleStage}</span>
                   </div>
                 </div>
               </div>
@@ -290,12 +290,12 @@ export function RabiesPEPInteractiveSchedule() {
       </div>
 
       {/* Simulated Reminders & SMS Notifications Panel */}
-      <div className="bg-[#F6F4F1] p-6 rounded-3xl border-2 border-[#EAE7E1] space-y-4">
-        <div className="flex items-center justify-between border-b border-[#EAE7E1] pb-3">
-          <h3 className="text-sm font-extrabold text-[#2E2A5E] flex items-center gap-2">
-            <MessageSquare size={16} className="text-[#E05D3F]" /> Simulated Reminders & SMS Dispatch Panel
+      <div className="bg-[#F0F9FF] p-6 rounded-3xl border-2 border-[#DCEAF0] space-y-4">
+        <div className="flex items-center justify-between border-b border-[#DCEAF0] pb-3">
+          <h3 className="text-sm font-extrabold text-[#183B56] flex items-center gap-2">
+            <MessageSquare size={16} className="text-[#0D9488]" /> Simulated Reminders & SMS Dispatch Panel
           </h3>
-          <span className="text-[11px] text-[#6B6560] font-bold">No real external SMS required • Simulated in-app</span>
+          <span className="text-[11px] text-[#688091] font-bold">No real external SMS required • Simulated in-app</span>
         </div>
 
         <div className="space-y-3 max-h-60 overflow-y-auto">
@@ -304,11 +304,11 @@ export function RabiesPEPInteractiveSchedule() {
               key={msg.id} 
               className={`p-4 rounded-2xl border-2 text-xs font-bold space-y-1 ${
                 msg.type === 'overdue' ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#B91C1C]' :
-                msg.type === 'reminder' ? 'bg-white border-[#EAE7E1] text-[#2E2A5E]' :
-                'bg-[#EBF7EE] border-[#C8E6C9] text-[#1B7A3D]'
+                msg.type === 'reminder' ? 'bg-white border-[#DCEAF0] text-[#183B56]' :
+                'bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]'
               }`}
             >
-              <div className="flex justify-between items-center text-[10px] text-[#6B6560]">
+              <div className="flex justify-between items-center text-[10px] text-[#688091]">
                 <span className="font-extrabold uppercase">{msg.title}</span>
                 <span>{msg.timestamp}</span>
               </div>

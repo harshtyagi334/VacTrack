@@ -112,19 +112,19 @@ export function PatientHealthRecord() {
   const hasAllergies = healthRecord.allergies && healthRecord.allergies.length > 0;
 
   return (
-    <div className="bg-[#F6F4F1] min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#F0F9FF] min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
         
         {/* Header Title */}
-        <header className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <header className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#DCEAF0] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F6F4F1] text-[#E05D3F] mb-2 border border-[#EAE7E1]">
-              <FileText size={13} className="text-[#2E2A5E]" /> Health Passport & Medical Log
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F0F9FF] text-[#0D9488] mb-2 border border-[#DCEAF0]">
+              <FileText size={13} className="text-[#183B56]" /> Health Passport & Medical Log
             </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E]">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56]">
               My Health Record
             </h1>
-            <p className="text-[#6B6560] text-xs sm:text-sm mt-1 max-w-xl">
+            <p className="text-[#688091] text-xs sm:text-sm mt-1 max-w-xl">
               A comprehensive, easy-to-access record of your personal details, immunization history, medical conditions, and emergency instructions.
             </p>
           </div>
@@ -132,16 +132,16 @@ export function PatientHealthRecord() {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Button
               onClick={() => setShowExportModal(true)}
-              className="bg-[#2E2A5E] hover:bg-[#201c45] text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-xs transition-all cursor-pointer"
+              className="bg-[#183B56] hover:bg-[#122D44] text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-xs transition-all cursor-pointer"
             >
-              <Download size={14} className="text-[#F2A93B]" />
+              <Download size={14} className="text-[#38BDF8]" />
               <span>Export Medical PDF</span>
             </Button>
 
             <Button 
               onClick={() => setIsEditing(!isEditing)}
               variant="outline"
-              className="flex items-center gap-2 rounded-xl text-xs font-extrabold border-2 border-[#2E2A5E] text-[#2E2A5E] hover:bg-[#2E2A5E] hover:text-white transition-all shrink-0 cursor-pointer"
+              className="flex items-center gap-2 rounded-xl text-xs font-extrabold border-2 border-[#183B56] text-[#183B56] hover:bg-[#183B56] hover:text-white transition-all shrink-0 cursor-pointer"
             >
               <Edit3 size={15} />
               <span>{isEditing ? 'Close Editing' : 'Update Medical Info'}</span>
@@ -182,53 +182,53 @@ export function PatientHealthRecord() {
           
           {/* Left Column: Personal Information */}
           <div className="lg:col-span-1 space-y-6">
-            <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-              <CardHeader className="bg-[#F6F4F1]/60 border-b border-[#EAE7E1] pb-4">
-                <CardTitle className="text-base font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                  <User size={18} className="text-[#E05D3F]" /> Personal Information
+            <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+              <CardHeader className="bg-[#F0F9FF]/60 border-b border-[#DCEAF0] pb-4">
+                <CardTitle className="text-base font-extrabold text-[#183B56] flex items-center gap-2">
+                  <User size={18} className="text-[#0D9488]" /> Personal Information
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-5 sm:p-6 space-y-4">
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Full Name</span>
-                  <span className="text-base font-extrabold text-[#2E2A5E] block mt-0.5">{patient.name}</span>
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Full Name</span>
+                  <span className="text-base font-extrabold text-[#183B56] block mt-0.5">{patient.name}</span>
                 </div>
 
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Date of Birth</span>
-                  <span className="text-sm font-bold text-[#2E2A5E] block mt-0.5">
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Date of Birth</span>
+                  <span className="text-sm font-bold text-[#183B56] block mt-0.5">
                     {patient.dob ? format(parseISO(patient.dob), 'dd MMMM yyyy') : '02 April 2004'}
                   </span>
                 </div>
 
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Blood Group</span>
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Blood Group</span>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="bg-[#FEF2F2] text-[#DC2626] border border-[#FCA5A5] text-lg font-extrabold px-3 py-0.5 rounded-xl">
                       {healthRecord.bloodGroup || 'B+'}
                     </span>
-                    <span className="text-xs text-[#8A847F] font-semibold">Universal Receiver Compatible</span>
+                    <span className="text-xs text-[#8399A8] font-semibold">Universal Receiver Compatible</span>
                   </div>
                 </div>
 
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Phone Number</span>
-                  <span className="text-sm font-bold text-[#2E2A5E] block mt-0.5">+91 {patient.phone}</span>
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Phone Number</span>
+                  <span className="text-sm font-bold text-[#183B56] block mt-0.5">+91 {patient.phone}</span>
                 </div>
 
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Email Address</span>
-                  <span className="text-xs font-bold text-[#2E2A5E] block mt-0.5 break-all">{patient.email}</span>
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Email Address</span>
+                  <span className="text-xs font-bold text-[#183B56] block mt-0.5 break-all">{patient.email}</span>
                 </div>
 
-                <div className="border-b border-[#EAE7E1] pb-3">
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">City</span>
-                  <span className="text-sm font-bold text-[#2E2A5E] block mt-0.5">{patient.city || 'Pune'}</span>
+                <div className="border-b border-[#DCEAF0] pb-3">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">City</span>
+                  <span className="text-sm font-bold text-[#183B56] block mt-0.5">{patient.city || 'Pune'}</span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">Residential Address</span>
-                  <span className="text-xs font-bold text-[#6B6560] block mt-0.5 leading-relaxed">
+                  <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">Residential Address</span>
+                  <span className="text-xs font-bold text-[#688091] block mt-0.5 leading-relaxed">
                     {patient.address || 'Shivajinagar, Pune, Maharashtra'} (PIN: {patient.pinCode || '411005'})
                   </span>
                 </div>
@@ -236,14 +236,14 @@ export function PatientHealthRecord() {
             </Card>
 
             {/* Emergency Info Sharing Controls */}
-            <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs">
-              <CardHeader className="bg-[#F6F4F1]/60 border-b border-[#EAE7E1] pb-3">
-                <CardTitle className="text-sm font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-[#1B7A3D]" /> Emergency QR Consent
+            <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs">
+              <CardHeader className="bg-[#F0F9FF]/60 border-b border-[#DCEAF0] pb-3">
+                <CardTitle className="text-sm font-extrabold text-[#183B56] flex items-center gap-2">
+                  <ShieldCheck size={16} className="text-[#047857]" /> Emergency QR Consent
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-5 space-y-3">
-                <p className="text-[11px] text-[#6B6560] leading-relaxed">
+                <p className="text-[11px] text-[#688091] leading-relaxed">
                   Toggle what information attending emergency paramedics can access when scanning your QR code:
                 </p>
 
@@ -254,14 +254,14 @@ export function PatientHealthRecord() {
                   { key: 'shareMedicalConditions', label: 'Share Existing Medical Conditions' },
                   { key: 'shareMedications', label: 'Share Active Medications' },
                 ].map(item => (
-                  <label key={item.key} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#EAE7E1] hover:bg-[#F6F4F1] cursor-pointer transition-colors">
+                  <label key={item.key} className="flex items-center gap-3 p-2.5 rounded-xl border border-[#DCEAF0] hover:bg-[#F0F9FF] cursor-pointer transition-colors">
                     <input 
                       type="checkbox" 
-                      className="w-4 h-4 rounded text-[#E05D3F] focus:ring-[#E05D3F]" 
+                      className="w-4 h-4 rounded text-[#0D9488] focus:ring-[#0D9488]" 
                       checked={healthRecord.privacySettings?.[item.key as keyof typeof healthRecord.privacySettings] ?? true} 
                       onChange={() => togglePrivacy(item.key as any)} 
                     />
-                    <span className="text-xs font-extrabold text-[#2E2A5E]">{item.label}</span>
+                    <span className="text-xs font-extrabold text-[#183B56]">{item.label}</span>
                   </label>
                 ))}
               </CardContent>
@@ -272,47 +272,47 @@ export function PatientHealthRecord() {
           <div className="lg:col-span-2 space-y-6">
             
             {/* 1. Vaccination History */}
-            <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-              <CardHeader className="bg-[#F6F4F1]/60 border-b border-[#EAE7E1] pb-4 flex flex-row items-center justify-between">
+            <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+              <CardHeader className="bg-[#F0F9FF]/60 border-b border-[#DCEAF0] pb-4 flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-base font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                    <ShieldCheck size={18} className="text-[#1B7A3D]" /> Vaccination History
+                  <CardTitle className="text-base font-extrabold text-[#183B56] flex items-center gap-2">
+                    <ShieldCheck size={18} className="text-[#047857]" /> Vaccination History
                   </CardTitle>
-                  <p className="text-xs text-[#6B6560] mt-0.5">Verified immunization records linked to your national health profile</p>
+                  <p className="text-xs text-[#688091] mt-0.5">Verified immunization records linked to your national health profile</p>
                 </div>
               </CardHeader>
               <CardContent className="p-5 sm:p-6 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   
                   {/* COVID-19 */}
-                  <div className="p-4 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] flex items-center justify-between">
+                  <div className="p-4 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] flex items-center justify-between">
                     <div>
-                      <h4 className="font-extrabold text-sm text-[#2E2A5E]">COVID-19</h4>
-                      <p className="text-[10px] text-[#8A847F] mt-0.5">Booster Dose • 20 Aug 2021</p>
+                      <h4 className="font-extrabold text-sm text-[#183B56]">COVID-19</h4>
+                      <p className="text-[10px] text-[#8399A8] mt-0.5">Booster Dose • 20 Aug 2021</p>
                     </div>
-                    <span className="bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
+                    <span className="bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
                       <CheckCircle2 size={13} /> Completed
                     </span>
                   </div>
 
                   {/* Polio */}
-                  <div className="p-4 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] flex items-center justify-between">
+                  <div className="p-4 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] flex items-center justify-between">
                     <div>
-                      <h4 className="font-extrabold text-sm text-[#2E2A5E]">Polio</h4>
-                      <p className="text-[10px] text-[#8A847F] mt-0.5">OPV/IPV Immunization • 15 Mar 2008</p>
+                      <h4 className="font-extrabold text-sm text-[#183B56]">Polio</h4>
+                      <p className="text-[10px] text-[#8399A8] mt-0.5">OPV/IPV Immunization • 15 Mar 2008</p>
                     </div>
-                    <span className="bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
+                    <span className="bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
                       <CheckCircle2 size={13} /> Completed
                     </span>
                   </div>
 
                   {/* Tetanus */}
-                  <div className="p-4 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] flex items-center justify-between">
+                  <div className="p-4 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] flex items-center justify-between">
                     <div>
-                      <h4 className="font-extrabold text-sm text-[#2E2A5E]">Tetanus</h4>
-                      <p className="text-[10px] text-[#8A847F] mt-0.5">Toxoid Booster • 12 Jun 2026</p>
+                      <h4 className="font-extrabold text-sm text-[#183B56]">Tetanus</h4>
+                      <p className="text-[10px] text-[#8399A8] mt-0.5">Toxoid Booster • 12 Jun 2026</p>
                     </div>
-                    <span className="bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
+                    <span className="bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
                       <CheckCircle2 size={13} /> Completed
                     </span>
                   </div>
@@ -320,10 +320,10 @@ export function PatientHealthRecord() {
                   {/* Rabies PEP */}
                   <div className="p-4 bg-[#FEF3F2] rounded-2xl border border-[#FECDCA] flex items-center justify-between">
                     <div>
-                      <h4 className="font-extrabold text-sm text-[#2E2A5E]">Rabies PEP</h4>
-                      <p className="text-[10px] text-[#E05D3F] font-bold mt-0.5">Essen Protocol • Active</p>
+                      <h4 className="font-extrabold text-sm text-[#183B56]">Rabies PEP</h4>
+                      <p className="text-[10px] text-[#0D9488] font-bold mt-0.5">Essen Protocol • Active</p>
                     </div>
-                    <span className="bg-[#FEF3F2] text-[#E05D3F] border border-[#FECDCA] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
+                    <span className="bg-[#FEF3F2] text-[#0D9488] border border-[#FECDCA] px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0">
                       2/5 doses
                     </span>
                   </div>
@@ -333,21 +333,21 @@ export function PatientHealthRecord() {
             </Card>
 
             {/* 2. Medical History (Allergies, Reactions, Conditions, Medications, Treatments, Notes) */}
-            <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-              <CardHeader className="bg-[#F6F4F1]/60 border-b border-[#EAE7E1] pb-4 flex flex-row items-center justify-between">
+            <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+              <CardHeader className="bg-[#F0F9FF]/60 border-b border-[#DCEAF0] pb-4 flex flex-row items-center justify-between">
                 <div>
-                  <CardTitle className="text-base font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                    <Activity size={18} className="text-[#E05D3F]" /> Medical History
+                  <CardTitle className="text-base font-extrabold text-[#183B56] flex items-center gap-2">
+                    <Activity size={18} className="text-[#0D9488]" /> Medical History
                   </CardTitle>
-                  <p className="text-xs text-[#6B6560] mt-0.5">Personal health details provided for clinical reference</p>
+                  <p className="text-xs text-[#688091] mt-0.5">Personal health details provided for clinical reference</p>
                 </div>
               </CardHeader>
               <CardContent className="p-5 sm:p-6 space-y-5">
                 
                 {/* Known Allergies */}
-                <div className="border-b border-[#EAE7E1] pb-4 space-y-2">
+                <div className="border-b border-[#DCEAF0] pb-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
                       <AlertCircle size={15} className="text-[#DC2626]" /> Known Allergies
                     </span>
                   </div>
@@ -363,7 +363,7 @@ export function PatientHealthRecord() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#8A847F] italic">No known drug or food allergies reported.</p>
+                    <p className="text-xs text-[#8399A8] italic">No known drug or food allergies reported.</p>
                   )}
 
                   {isEditing && (
@@ -371,7 +371,7 @@ export function PatientHealthRecord() {
                       <input 
                         type="text" 
                         placeholder="Add new allergy (e.g. Sulfa, Peanuts)..." 
-                        className="flex-1 px-3 py-2 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-[#E05D3F]"
+                        className="flex-1 px-3 py-2 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-[#0D9488]"
                         value={newAllergyInput}
                         onChange={e => setNewAllergyInput(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleAddAllergy()}
@@ -382,11 +382,11 @@ export function PatientHealthRecord() {
                 </div>
 
                 {/* Previous Serious Reactions */}
-                <div className="border-b border-[#EAE7E1] pb-4 space-y-1.5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
+                <div className="border-b border-[#DCEAF0] pb-4 space-y-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
                     <HeartPulse size={15} className="text-[#D97706]" /> Previous Serious Reactions
                   </span>
-                  <p className="text-xs font-semibold text-[#6B6560]">
+                  <p className="text-xs font-semibold text-[#688091]">
                     {healthRecord.seriousReactions?.length 
                       ? healthRecord.seriousReactions.join(', ') 
                       : 'Mild localized swelling post-booster (2021). No severe anaphylaxis reported.'}
@@ -394,11 +394,11 @@ export function PatientHealthRecord() {
                 </div>
 
                 {/* Existing Medical Conditions */}
-                <div className="border-b border-[#EAE7E1] pb-4 space-y-1.5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
-                    <Stethoscope size={15} className="text-[#2E2A5E]" /> Existing Medical Conditions
+                <div className="border-b border-[#DCEAF0] pb-4 space-y-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
+                    <Stethoscope size={15} className="text-[#183B56]" /> Existing Medical Conditions
                   </span>
-                  <p className="text-xs font-semibold text-[#6B6560]">
+                  <p className="text-xs font-semibold text-[#688091]">
                     {healthRecord.medicalConditions?.length 
                       ? healthRecord.medicalConditions.join(', ') 
                       : 'Asthma (Mild, controlled). No chronic diabetes or hypertension.'}
@@ -406,11 +406,11 @@ export function PatientHealthRecord() {
                 </div>
 
                 {/* Important Medications */}
-                <div className="border-b border-[#EAE7E1] pb-4 space-y-1.5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
-                    <Pill size={15} className="text-[#1B7A3D]" /> Important Medications
+                <div className="border-b border-[#DCEAF0] pb-4 space-y-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
+                    <Pill size={15} className="text-[#047857]" /> Important Medications
                   </span>
-                  <p className="text-xs font-semibold text-[#6B6560]">
+                  <p className="text-xs font-semibold text-[#688091]">
                     {healthRecord.medications?.length 
                       ? healthRecord.medications.join(', ') 
                       : 'Salbutamol Inhaler (As needed for exertion).'}
@@ -418,11 +418,11 @@ export function PatientHealthRecord() {
                 </div>
 
                 {/* Previous Major Treatments */}
-                <div className="border-b border-[#EAE7E1] pb-4 space-y-1.5">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
-                    <FileText size={15} className="text-[#8A847F]" /> Previous Major Treatments
+                <div className="border-b border-[#DCEAF0] pb-4 space-y-1.5">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
+                    <FileText size={15} className="text-[#8399A8]" /> Previous Major Treatments
                   </span>
-                  <p className="text-xs font-semibold text-[#6B6560]">
+                  <p className="text-xs font-semibold text-[#688091]">
                     {healthRecord.majorTreatments?.length 
                       ? healthRecord.majorTreatments.join(', ') 
                       : 'Minor knee arthroscopy (2023, fully recovered).'}
@@ -431,18 +431,18 @@ export function PatientHealthRecord() {
 
                 {/* Emergency Notes */}
                 <div className="space-y-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5">
-                    <AlertTriangle size={15} className="text-[#E05D3F]" /> Emergency Notes
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5">
+                    <AlertTriangle size={15} className="text-[#0D9488]" /> Emergency Notes
                   </span>
                   {!isEditing ? (
-                    <div className="p-3.5 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] text-xs font-medium text-[#2E2A5E]">
+                    <div className="p-3.5 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] text-xs font-medium text-[#183B56]">
                       {healthRecord.emergencyNotes || 'Contact family physician Dr. K. Sharma (Pune) in emergency.'}
                     </div>
                   ) : (
                     <div className="space-y-2">
                       <textarea
                         rows={2}
-                        className="w-full p-3 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-[#E05D3F]"
+                        className="w-full p-3 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-[#0D9488]"
                         value={emergencyNotesInput}
                         onChange={e => setEmergencyNotesInput(e.target.value)}
                         placeholder="Add emergency instructions or contact numbers..."
@@ -456,52 +456,52 @@ export function PatientHealthRecord() {
             </Card>
 
             {/* 3. Visual Medical Timeline */}
-            <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-              <CardHeader className="bg-[#F6F4F1]/60 border-b border-[#EAE7E1] pb-4">
-                <CardTitle className="text-base font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                  <Clock size={18} className="text-[#E05D3F]" /> Visual Medical Timeline
+            <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+              <CardHeader className="bg-[#F0F9FF]/60 border-b border-[#DCEAF0] pb-4">
+                <CardTitle className="text-base font-extrabold text-[#183B56] flex items-center gap-2">
+                  <Clock size={18} className="text-[#0D9488]" /> Visual Medical Timeline
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6 sm:p-8">
-                <div className="relative border-l-2 border-[#E05D3F]/30 ml-4 space-y-8 py-2">
+                <div className="relative border-l-2 border-[#0D9488]/30 ml-4 space-y-8 py-2">
                   
                   {/* Event 1: August 2026 */}
                   <div className="relative pl-6">
-                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#E05D3F] border-4 border-white shadow-xs" />
+                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#0D9488] border-4 border-white shadow-xs" />
                     <div className="bg-[#FEF3F2] p-4 rounded-2xl border border-[#FECDCA]">
-                      <span className="text-[10px] uppercase font-extrabold text-[#E05D3F] tracking-wider block">August 2026</span>
-                      <h4 className="text-sm font-extrabold text-[#2E2A5E] mt-0.5">Rabies Vaccination Started</h4>
-                      <p className="text-xs text-[#6B6560] mt-1">Post-Exposure Prophylaxis (PEP) Essen 5-dose protocol initiated. 2 of 5 doses completed.</p>
+                      <span className="text-[10px] uppercase font-extrabold text-[#0D9488] tracking-wider block">August 2026</span>
+                      <h4 className="text-sm font-extrabold text-[#183B56] mt-0.5">Rabies Vaccination Started</h4>
+                      <p className="text-xs text-[#688091] mt-1">Post-Exposure Prophylaxis (PEP) Essen 5-dose protocol initiated. 2 of 5 doses completed.</p>
                     </div>
                   </div>
 
                   {/* Event 2: June 2026 */}
                   <div className="relative pl-6">
-                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#1B7A3D] border-4 border-white shadow-xs" />
-                    <div className="bg-[#F6F4F1] p-4 rounded-2xl border border-[#EAE7E1]">
-                      <span className="text-[10px] uppercase font-extrabold text-[#1B7A3D] tracking-wider block">June 2026</span>
-                      <h4 className="text-sm font-extrabold text-[#2E2A5E] mt-0.5">Tetanus Vaccination Recorded</h4>
-                      <p className="text-xs text-[#6B6560] mt-1">Tetanus Toxoid booster administered and verified at Shivajinagar Centre.</p>
+                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#047857] border-4 border-white shadow-xs" />
+                    <div className="bg-[#F0F9FF] p-4 rounded-2xl border border-[#DCEAF0]">
+                      <span className="text-[10px] uppercase font-extrabold text-[#047857] tracking-wider block">June 2026</span>
+                      <h4 className="text-sm font-extrabold text-[#183B56] mt-0.5">Tetanus Vaccination Recorded</h4>
+                      <p className="text-xs text-[#688091] mt-1">Tetanus Toxoid booster administered and verified at Shivajinagar Centre.</p>
                     </div>
                   </div>
 
                   {/* Event 3: March 2026 */}
                   <div className="relative pl-6">
-                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#2E2A5E] border-4 border-white shadow-xs" />
-                    <div className="bg-[#F6F4F1] p-4 rounded-2xl border border-[#EAE7E1]">
-                      <span className="text-[10px] uppercase font-extrabold text-[#2E2A5E] tracking-wider block">March 2026</span>
-                      <h4 className="text-sm font-extrabold text-[#2E2A5E] mt-0.5">Health Record Updated</h4>
-                      <p className="text-xs text-[#6B6560] mt-1">Updated blood group, asthma status, and emergency contact details on VacTrack.</p>
+                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#183B56] border-4 border-white shadow-xs" />
+                    <div className="bg-[#F0F9FF] p-4 rounded-2xl border border-[#DCEAF0]">
+                      <span className="text-[10px] uppercase font-extrabold text-[#183B56] tracking-wider block">March 2026</span>
+                      <h4 className="text-sm font-extrabold text-[#183B56] mt-0.5">Health Record Updated</h4>
+                      <p className="text-xs text-[#688091] mt-1">Updated blood group, asthma status, and emergency contact details on VacTrack.</p>
                     </div>
                   </div>
 
                   {/* Event 4: August 2021 */}
                   <div className="relative pl-6">
-                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#8A847F] border-4 border-white shadow-xs" />
-                    <div className="bg-[#F6F4F1] p-4 rounded-2xl border border-[#EAE7E1]">
-                      <span className="text-[10px] uppercase font-extrabold text-[#8A847F] tracking-wider block">August 2021</span>
-                      <h4 className="text-sm font-extrabold text-[#2E2A5E] mt-0.5">COVID-19 Booster Completed</h4>
-                      <p className="text-xs text-[#6B6560] mt-1">Precautionary COVID booster dose administered and verified.</p>
+                    <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#8399A8] border-4 border-white shadow-xs" />
+                    <div className="bg-[#F0F9FF] p-4 rounded-2xl border border-[#DCEAF0]">
+                      <span className="text-[10px] uppercase font-extrabold text-[#8399A8] tracking-wider block">August 2021</span>
+                      <h4 className="text-sm font-extrabold text-[#183B56] mt-0.5">COVID-19 Booster Completed</h4>
+                      <p className="text-xs text-[#688091] mt-1">Precautionary COVID booster dose administered and verified.</p>
                     </div>
                   </div>
 

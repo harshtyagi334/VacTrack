@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { useAppStore } from '../store';
 import { PatientDashboard } from './PatientDashboard';
 import { PatientHealthRecord } from './PatientHealthRecord';
+import { PatientHealthCard } from './PatientHealthCard';
 import { PatientEmergencyCare } from './PatientEmergencyCare';
 import { PatientNearbyHospitals } from './PatientNearbyHospitals';
 import { PatientInsurance } from './PatientInsurance';
@@ -15,13 +16,12 @@ import { PatientVaccinationSearchBar } from '../components/PatientVaccinationSea
 import { 
   ShieldCheck, Calendar, Bell, Settings, User, HeartPulse, Activity, 
   QrCode, Hospital, CheckCircle2, Clock, AlertTriangle, Download, 
-  Printer, Globe, Sliders, RefreshCw, Eye, EyeOff, MapPin, Check, LogOut, ExternalLink, Shield, Home, ArrowLeft,
+  Printer, Globe, Sliders, RefreshCw, Eye, EyeOff, MapPin, Check, LogOut, Shield, Home, ArrowLeft,
   Menu, X, FileText, Landmark, ScanBarcode
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
-import { QRCodeSVG } from 'qrcode.react';
 import { format, parseISO } from 'date-fns';
 import { motion } from 'framer-motion';
 
@@ -42,7 +42,7 @@ export function PatientLayout() {
     { path: '/patient/record', label: 'My Health Record', icon: <Activity size={18} /> },
     { path: '/for-patients', label: 'Government Benefits', icon: <Landmark size={18} /> },
     { path: '/patient/appointments', label: 'Appointments', icon: <Calendar size={18} /> },
-    { path: '/patient/qr', label: 'QR Record', icon: <QrCode size={18} /> },
+    { path: '/patient/qr', label: 'My Health Card', icon: <QrCode size={18} /> },
     { path: '/patient/verification', label: 'Medicine Verification', icon: <ScanBarcode size={18} /> },
     { path: '/patient/insurance', label: 'Insurance & Protection', icon: <Shield size={18} /> },
     { path: '/patient/emergency', label: 'Emergency Care', icon: <HeartPulse size={18} /> },
@@ -63,14 +63,14 @@ export function PatientLayout() {
   return (
     <div className="flex flex-col md:flex-row flex-1 min-h-[calc(100vh-64px)] sm:min-h-[calc(100vh-72px)]">
       {/* Mobile Top Bar (< md) with Hamburger */}
-      <div className="md:hidden bg-white border-b border-[#EAE7E1] px-4 py-3 flex items-center justify-between shadow-2xs sticky top-[64px] sm:top-[72px] z-30">
+      <div className="md:hidden bg-white border-b border-[#DCEAF0] px-4 py-3 flex items-center justify-between shadow-2xs sticky top-[64px] sm:top-[72px] z-30">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-[#E05D3F]/10 text-[#E05D3F] font-black flex items-center justify-center border border-[#E05D3F]/20 text-xs shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#0D9488]/10 text-[#0D9488] font-black flex items-center justify-center border border-[#0D9488]/20 text-xs shrink-0">
             {currentUser.name.charAt(0)}
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] font-extrabold uppercase text-[#8A847F] tracking-wider leading-none">Patient Portal</div>
-            <div className="text-xs font-heading font-extrabold text-[#2E2A5E] truncate mt-0.5">
+            <div className="text-[10px] font-extrabold uppercase text-[#8399A8] tracking-wider leading-none">Patient Portal</div>
+            <div className="text-xs font-heading font-extrabold text-[#183B56] truncate mt-0.5">
               {activeLink ? activeLink.label : 'Dashboard'}
             </div>
           </div>
@@ -78,7 +78,7 @@ export function PatientLayout() {
 
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#2E2A5E] rounded-xl text-xs font-extrabold border border-[#EAE7E1] transition-colors min-h-[44px] min-w-[44px] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#183B56] rounded-xl text-xs font-extrabold border border-[#DCEAF0] transition-colors min-h-[44px] min-w-[44px] cursor-pointer"
           aria-label="Toggle Portal Navigation"
         >
           {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
@@ -88,7 +88,7 @@ export function PatientLayout() {
 
       {/* Mobile Menu Drawer (< md) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b-2 border-[#EAE7E1] px-4 py-4 space-y-2 shadow-lg animate-in slide-in-from-top-2 duration-150 z-20">
+        <div className="md:hidden bg-white border-b-2 border-[#DCEAF0] px-4 py-4 space-y-2 shadow-lg animate-in slide-in-from-top-2 duration-150 z-20">
           <nav className="flex flex-col gap-1">
             {links.map((link) => {
               const isActive = !link.isHome && location.pathname === link.path;
@@ -98,13 +98,13 @@ export function PatientLayout() {
                     <Link
                       to="/"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-extrabold text-[#2E2A5E] bg-[#F6F4F1] hover:bg-[#2E2A5E] hover:text-white border border-[#EAE7E1] transition-all mb-1 min-h-[44px]"
+                      className="flex items-center justify-between px-4 py-3 rounded-xl text-xs font-extrabold text-[#183B56] bg-[#F0F9FF] hover:bg-[#183B56] hover:text-white border border-[#DCEAF0] transition-all mb-1 min-h-[44px]"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Home size={16} className="text-[#E05D3F]" />
+                        <Home size={16} className="text-[#0D9488]" />
                         <span>⌂ Main Website (Home)</span>
                       </div>
-                      <span className="text-[10px] font-bold bg-white text-[#8A847F] px-1.5 py-0.5 rounded border border-[#EAE7E1]">
+                      <span className="text-[10px] font-bold bg-white text-[#8399A8] px-1.5 py-0.5 rounded border border-[#DCEAF0]">
                         Public
                       </span>
                     </Link>
@@ -114,8 +114,8 @@ export function PatientLayout() {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs font-extrabold transition-all min-h-[44px] ${
                         isActive
-                          ? 'bg-[#E05D3F] text-white shadow-xs'
-                          : 'text-[#6B6560] hover:bg-[#F6F4F1] hover:text-[#2E2A5E]'
+                          ? 'bg-[#0D9488] text-white shadow-xs'
+                          : 'text-[#688091] hover:bg-[#F0F9FF] hover:text-[#183B56]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -124,7 +124,7 @@ export function PatientLayout() {
                       </div>
                       {link.badge && (
                         <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                          isActive ? 'bg-white text-[#E05D3F]' : 'bg-[#E05D3F] text-white'
+                          isActive ? 'bg-white text-[#0D9488]' : 'bg-[#0D9488] text-white'
                         }`}>
                           {link.badge}
                         </span>
@@ -136,7 +136,7 @@ export function PatientLayout() {
             })}
           </nav>
 
-          <div className="pt-3 border-t border-[#EAE7E1] flex items-center justify-between">
+          <div className="pt-3 border-t border-[#DCEAF0] flex items-center justify-between">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -153,17 +153,17 @@ export function PatientLayout() {
       )}
 
       {/* Desktop Sticky Sidebar (md:flex) */}
-      <aside className="hidden md:flex md:w-64 lg:w-[280px] bg-gradient-to-b from-[#FBFBFA] to-white border-r border-[#EAE7E1] flex-col shrink-0 z-30">
-        <div className="sticky top-[64px] sm:top-[72px] h-[calc(100vh-64px)] sm:h-[calc(100vh-72px)] flex flex-col justify-between p-5 sm:p-6 space-y-4 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-[#EAE7E1] [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#8A847F]">
+      <aside className="hidden md:flex md:w-64 lg:w-[280px] bg-gradient-to-b from-[#FBFBFA] to-white border-r border-[#DCEAF0] flex-col shrink-0 z-30">
+        <div className="sticky top-[64px] sm:top-[72px] h-[calc(100vh-64px)] sm:h-[calc(100vh-72px)] flex flex-col justify-between p-5 sm:p-6 space-y-4 overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-[#DCEAF0] [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-[#8399A8]">
           <div>
-            <div className="mb-5 hidden md:block border-b border-[#EAE7E1] pb-4">
+            <div className="mb-5 hidden md:block border-b border-[#DCEAF0] pb-4">
                <div className="flex items-center gap-2.5">
-                 <div className="w-10 h-10 rounded-2xl bg-[#E05D3F]/10 text-[#E05D3F] font-bold flex items-center justify-center border border-[#E05D3F]/20">
+                 <div className="w-10 h-10 rounded-2xl bg-[#0D9488]/10 text-[#0D9488] font-bold flex items-center justify-center border border-[#0D9488]/20">
                    {currentUser.name.charAt(0)}
                  </div>
                  <div>
-                   <h3 className="font-extrabold text-sm text-[#2E2A5E]">{currentUser.name}</h3>
-                   <p className="text-xs text-[#8A847F] font-medium">Patient • Pune</p>
+                   <h3 className="font-extrabold text-sm text-[#183B56]">{currentUser.name}</h3>
+                   <p className="text-xs text-[#8399A8] font-medium">Patient • Pune</p>
                  </div>
                </div>
             </div>
@@ -176,14 +176,14 @@ export function PatientLayout() {
                     {link.isHome && (
                       <Link
                         to="/"
-                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-[#2E2A5E] bg-[#F6F4F1] hover:bg-[#2E2A5E] hover:text-white border border-[#EAE7E1] transition-all duration-200 ease-in-out hover:scale-[1.02] hover:-translate-y-0.5 mb-2 shadow-2xs group"
+                        className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-[#183B56] bg-[#F0F9FF] hover:bg-[#183B56] hover:text-white border border-[#DCEAF0] transition-all duration-200 ease-in-out hover:scale-[1.02] hover:-translate-y-0.5 mb-2 shadow-2xs group"
                         title="Return to Main VacTrack Website"
                       >
                         <div className="flex items-center gap-2.5">
-                          <Home size={16} className="text-[#E05D3F] group-hover:text-white transition-colors duration-200" />
+                          <Home size={16} className="text-[#0D9488] group-hover:text-white transition-colors duration-200" />
                           <span>⌂ Main Website (Home)</span>
                         </div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-white group-hover:bg-white/20 text-[#8A847F] group-hover:text-white px-1.5 py-0.5 rounded border border-[#EAE7E1] group-hover:border-transparent transition-all duration-200">
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-white group-hover:bg-white/20 text-[#8399A8] group-hover:text-white px-1.5 py-0.5 rounded border border-[#DCEAF0] group-hover:border-transparent transition-all duration-200">
                           Public
                         </span>
                       </Link>
@@ -193,8 +193,8 @@ export function PatientLayout() {
                         to={link.path} 
                         className={`group flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all duration-200 ease-in-out transform ${
                           isActive 
-                            ? 'bg-[#E05D3F] text-white shadow-md translate-x-1 scale-[1.01]' 
-                            : 'text-[#6B6560] hover:bg-white hover:text-[#2E2A5E] hover:shadow-2xs hover:translate-x-1'
+                            ? 'bg-[#0D9488] text-white shadow-md translate-x-1 scale-[1.01]' 
+                            : 'text-[#688091] hover:bg-white hover:text-[#183B56] hover:shadow-2xs hover:translate-x-1'
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -205,7 +205,7 @@ export function PatientLayout() {
                         </div>
                         {link.badge && (
                           <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold transition-colors duration-200 ${
-                            isActive ? 'bg-white text-[#E05D3F]' : 'bg-[#E05D3F] text-white'
+                            isActive ? 'bg-white text-[#0D9488]' : 'bg-[#0D9488] text-white'
                           }`}>
                             {link.badge}
                           </span>
@@ -219,7 +219,7 @@ export function PatientLayout() {
           </div>
 
           {/* Logout Button */}
-          <div className="pt-4 border-t border-[#EAE7E1] mt-auto shrink-0">
+          <div className="pt-4 border-t border-[#DCEAF0] mt-auto shrink-0">
             <button 
               onClick={() => {
                 logout();
@@ -233,7 +233,7 @@ export function PatientLayout() {
           </div>
         </div>
       </aside>
-      <main className="flex-1 bg-[#F6F4F1] min-w-0 flex flex-col relative">
+      <main className="flex-1 bg-[#F0F9FF] min-w-0 flex flex-col relative">
         {/* Universal Portal Breadcrumbs & Back Navigation Header */}
         <PortalBreadcrumbHeader portalType="patient" />
 
@@ -249,7 +249,7 @@ export function PatientLayout() {
                 <Route path="/vaccinations" element={<PatientVaccinations />} />
                 <Route path="/record" element={<PatientHealthRecord />} />
                 <Route path="/appointments" element={<PatientAppointments />} />
-                <Route path="/qr" element={<PatientQrRecord />} />
+                <Route path="/qr" element={<PatientHealthCard />} />
                 <Route path="/verification" element={<MedicineVerificationPage />} />
                 <Route path="/insurance" element={<PatientInsurance />} />
                 <Route path="/emergency" element={<PatientEmergencyCare />} />
@@ -310,7 +310,7 @@ function PatientVaccinations() {
       {/* Interactive Rabies PEP Schedule & Automated Reminder Fast-Forward Engine */}
       <RabiesPEPInteractiveSchedule />
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#EAE7E1] pt-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#DCEAF0] pt-6">
         <div>
           <h1 className="text-3xl font-bold font-heading text-[var(--color-secondary)]">My Vaccination Journey</h1>
           <p className="text-sm text-gray-500 mt-1">Rabies Post-Exposure Prophylaxis (PEP) — 5-Dose Ledger</p>
@@ -318,9 +318,9 @@ function PatientVaccinations() {
         <div className="flex flex-wrap items-center gap-3">
           <Button
             onClick={() => setShowExportModal(true)}
-            className="bg-[#2E2A5E] hover:bg-[#201c45] text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-xs cursor-pointer"
+            className="bg-[#183B56] hover:bg-[#122D44] text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-xs cursor-pointer"
           >
-            <FileText size={14} className="text-[#F2A93B]" />
+            <FileText size={14} className="text-[#38BDF8]" />
             <span>Export Medical PDF</span>
           </Button>
           <div className={`px-4 py-2 rounded-2xl flex items-center gap-2 text-xs font-bold ${
@@ -411,204 +411,6 @@ function PatientVaccinations() {
             <p className="text-xs text-gray-500 mt-1">Date: 12 June 2026</p>
             <p className="text-[11px] font-mono text-gray-400 mt-1">Batch: TET-DEMO-3341</p>
           </div>
-        </div>
-      </div>
-
-      <ExportVaccinationReportModal
-        isOpen={showExportModal}
-        onClose={() => setShowExportModal(false)}
-        patient={patient}
-        doses={patientDoses}
-        clinics={clinics}
-        healthRecord={patient.healthRecord}
-      />
-    </div>
-  );
-}
-
-// 2. Patient QR Record Page
-function PatientQrRecord() {
-  const { currentPatientId, currentUser, patients, doses, clinics } = useAppStore();
-  const [copied, setCopied] = useState(false);
-  const [showExportModal, setShowExportModal] = useState(false);
-  
-  const activePatientId = currentPatientId || currentUser?.patientId || 'p_demo_1';
-  const patient = patients[activePatientId] || {
-    id: activePatientId,
-    name: currentUser?.name || 'Demo Patient',
-    phone: currentUser?.phone || '07387513560',
-    email: currentUser?.email || 'patient.demo@example.com',
-    dob: '2004-04-02',
-    city: 'Pune',
-    state: 'Maharashtra',
-    pinCode: '411005',
-    address: 'Shivajinagar, Pune, Maharashtra',
-    exposureDate: '2026-08-17',
-    exposureCategory: 'III' as const,
-    healthRecord: {
-      bloodGroup: 'B+',
-      allergies: ['Penicillin'],
-      medicalConditions: ['Asthma (Mild)'],
-      medications: ['Salbutamol Inhaler (As needed)'],
-      previousVaccinations: [
-        { name: 'COVID-19 Booster', date: '2023-01-14' },
-        { name: 'Polio (OPV)', date: '2009-03-10' }
-      ],
-      privacySettings: {
-        shareBloodGroup: true,
-        shareAllergies: true,
-        shareVaccinationHistory: true,
-        shareMedicalConditions: false,
-        shareMedications: false
-      }
-    }
-  };
-
-  const patientDoses = doses[activePatientId] || [];
-  const record = patient.healthRecord || {
-    bloodGroup: 'B+',
-    allergies: ['Penicillin'],
-    medicalConditions: ['Asthma (Mild)'],
-    medications: ['Salbutamol Inhaler (As needed)'],
-    previousVaccinations: [],
-    privacySettings: {
-      shareBloodGroup: true,
-      shareAllergies: true,
-      shareVaccinationHistory: true,
-      shareMedicalConditions: false,
-      shareMedications: false
-    }
-  };
-  const privacySettings = record?.privacySettings || {
-    shareBloodGroup: true,
-    shareAllergies: true,
-    shareVaccinationHistory: true,
-    shareMedicalConditions: false,
-    shareMedications: false
-  };
-
-  const handleCopyLink = () => {
-    const link = typeof window !== 'undefined' ? `${window.location.origin}/verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
-    navigator.clipboard?.writeText(link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const qrVerifyUrl = typeof window !== 'undefined' ? `${window.location.origin}/verify/patient/${patient.id}` : `https://vactrack.health/verify/patient/${patient.id}`;
-
-  return (
-    <div className="w-full space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold font-heading text-[var(--color-secondary)]">My QR Health Record</h1>
-        <p className="text-sm text-gray-500 mt-1">Present this QR code to any hospital or paramedic for instant, verified emergency access.</p>
-      </div>
-
-      <div className="bg-white p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-md text-center space-y-6">
-        <div className="inline-block p-4 bg-white border-4 border-[var(--color-primary)]/20 rounded-3xl shadow-inner">
-          <QRCodeSVG value={qrVerifyUrl} size={200} />
-        </div>
-
-        <div>
-          <div className="inline-flex items-center gap-2 bg-[#EBF7EE] text-[#1B7A3D] font-extrabold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider mb-2 border border-[#C8E6C9]">
-            <ShieldCheck size={14} /> VacTrack Verified Health Record
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#2E2A5E]">{currentUser?.name || patient.name || 'Harsh Tyagi'}</h2>
-          <p className="text-sm font-semibold text-[#6B6560]">
-            Record ID: VT-DEMO-2026-00016 • Born {patient.dob ? format(parseISO(patient.dob), 'dd MMMM yyyy') : '02 April 2004'}
-          </p>
-        </div>
-
-        <div className="bg-[#F6F4F1] p-5 rounded-2xl text-left text-xs sm:text-sm space-y-3.5 border border-[#EAE7E1] max-w-md mx-auto">
-          {/* Patient Name */}
-          <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-            <span className="text-[#6B6560] font-bold">Patient:</span>
-            <span className="font-extrabold text-[#2E2A5E]">{currentUser?.name || patient.name || 'Harsh Tyagi'}</span>
-          </div>
-
-          {/* DOB */}
-          <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-            <span className="text-[#6B6560] font-bold">DOB:</span>
-            <span className="font-extrabold text-[#2E2A5E]">
-              {patient.dob ? format(parseISO(patient.dob), 'dd MMMM yyyy') : '02 April 2004'}
-            </span>
-          </div>
-
-          {/* Blood Group */}
-          <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-            <span className="text-[#6B6560] font-bold">Blood Group:</span>
-            {privacySettings.shareBloodGroup ? (
-              <span className="font-extrabold text-[#DC2626] bg-[#FEF2F2] px-2.5 py-0.5 rounded-lg border border-[#FCA5A5]">
-                {record?.bloodGroup || 'B+'}
-              </span>
-            ) : (
-              <span className="text-[11px] text-[#8A847F] italic font-semibold">Hidden by Patient Privacy Settings</span>
-            )}
-          </div>
-
-          {/* Vaccinations */}
-          <div className="border-b border-[#EAE7E1] pb-2.5 space-y-1.5">
-            <span className="text-[#6B6560] font-bold block">Vaccinations:</span>
-            {privacySettings.shareVaccinationHistory ? (
-              <div className="space-y-1 text-xs font-extrabold pl-1">
-                <div className="flex justify-between text-[#1B7A3D]">
-                  <span>COVID-19</span>
-                  <span>✓ Completed</span>
-                </div>
-                <div className="flex justify-between text-[#1B7A3D]">
-                  <span>Polio</span>
-                  <span>✓ Completed</span>
-                </div>
-                <div className="flex justify-between text-[#1B7A3D]">
-                  <span>Tetanus</span>
-                  <span>✓ Completed</span>
-                </div>
-                <div className="flex justify-between text-[#E05D3F]">
-                  <span>Rabies PEP</span>
-                  <span>2/5</span>
-                </div>
-              </div>
-            ) : (
-              <span className="text-[11px] text-[#8A847F] italic font-semibold block">Hidden by Patient Privacy Settings</span>
-            )}
-          </div>
-
-          {/* Allergies */}
-          <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-            <span className="text-[#6B6560] font-bold">Allergies:</span>
-            {privacySettings.shareAllergies ? (
-              <span className="font-extrabold text-[#991B1B]">
-                {record?.allergies?.length ? record.allergies.join(', ') : 'None reported'}
-              </span>
-            ) : (
-              <span className="text-[11px] text-[#8A847F] italic font-semibold">Hidden by Patient Privacy Settings</span>
-            )}
-          </div>
-
-          {/* Verification Status */}
-          <div className="pt-1 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 text-xs">
-            <span className="text-[#1B7A3D] font-extrabold flex items-center gap-1">
-              ✓ VacTrack Record Verified
-            </span>
-            <span className="text-[#8A847F] font-mono font-bold">
-              Record ID: VT-DEMO-2026-00016
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link to={`/verify/patient/${patient.id}`} target="_blank" className="inline-flex items-center gap-2 bg-[#2E2A5E] hover:bg-[#201c45] text-white px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-xs">
-            <ExternalLink size={16} className="text-[#F2A93B]" /> Open Public Verification Record
-          </Link>
-          <Button onClick={handleCopyLink} variant="outline" className="flex items-center gap-2 rounded-xl text-xs font-bold">
-            {copied ? <Check size={16} className="text-green-600" /> : <QrCode size={16} />}
-            {copied ? 'Link Copied!' : 'Copy Verification Link'}
-          </Button>
-          <Button 
-            onClick={() => setShowExportModal(true)} 
-            className="bg-[#E05D3F] hover:bg-[#c94d31] text-white flex items-center gap-2 rounded-xl text-xs font-extrabold cursor-pointer"
-          >
-            <FileText size={16} /> Export Medical PDF Report
-          </Button>
         </div>
       </div>
 

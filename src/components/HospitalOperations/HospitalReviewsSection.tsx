@@ -154,20 +154,20 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
   };
 
   return (
-    <div className="bg-white rounded-3xl border-2 border-[#EAE7E1] shadow-xs p-6 sm:p-8 space-y-6">
+    <div className="bg-white rounded-3xl border-2 border-[#DCEAF0] shadow-xs p-6 sm:p-8 space-y-6">
       
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-[#F2A93B]/20 text-[#B45309] rounded-xl">
-              <Star size={20} className="fill-[#F2A93B]" />
+            <div className="p-2 bg-[#38BDF8]/20 text-[#B45309] rounded-xl">
+              <Star size={20} className="fill-[#38BDF8]" />
             </div>
-            <h2 className="text-xl font-heading font-extrabold text-[#2E2A5E]">
+            <h2 className="text-xl font-heading font-extrabold text-[#183B56]">
               Patient Experiences & Verified Reviews
             </h2>
           </div>
-          <p className="text-xs text-[#6B6560] mt-1">
+          <p className="text-xs text-[#688091] mt-1">
             Ratings and feedback from verified immunization visits and emergency bite patients.
           </p>
         </div>
@@ -175,7 +175,7 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
         {allowWriteReview && (
           <Button
             onClick={() => setIsWriteOpen(true)}
-            className="bg-[#2E2A5E] hover:bg-[#231f47] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-xs flex items-center gap-2 cursor-pointer"
+            className="bg-[#183B56] hover:bg-[#231f47] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-xs flex items-center gap-2 cursor-pointer"
           >
             <Plus size={16} /> + Write a Patient Review
           </Button>
@@ -183,20 +183,20 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
       </div>
 
       {/* Ratings Breakdown Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] items-center">
         
         {/* Left Big Score (4 cols) */}
-        <div className="md:col-span-4 text-center md:text-left border-b md:border-b-0 md:border-r border-[#EAE7E1] pb-4 md:pb-0 md:pr-6">
-          <div className="text-4xl sm:text-5xl font-extrabold text-[#2E2A5E] flex items-center justify-center md:justify-start gap-2">
+        <div className="md:col-span-4 text-center md:text-left border-b md:border-b-0 md:border-r border-[#DCEAF0] pb-4 md:pb-0 md:pr-6">
+          <div className="text-4xl sm:text-5xl font-extrabold text-[#183B56] flex items-center justify-center md:justify-start gap-2">
             <span>{averageRating}</span>
-            <div className="flex items-center text-[#F2A93B]">
-              <Star size={28} className="fill-[#F2A93B]" />
+            <div className="flex items-center text-[#38BDF8]">
+              <Star size={28} className="fill-[#38BDF8]" />
             </div>
           </div>
-          <p className="text-xs text-[#6B6560] font-extrabold mt-1">
+          <p className="text-xs text-[#688091] font-extrabold mt-1">
             Based on {reviews.length} Verified Demo Reviews
           </p>
-          <span className="inline-flex items-center gap-1 bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#C8E6C9] mt-2">
+          <span className="inline-flex items-center gap-1 bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#A7F3D0] mt-2">
             <ShieldCheck size={12} /> 100% Cryptographically Verified
           </span>
         </div>
@@ -204,42 +204,42 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
         {/* Right Category Bars (8 cols) */}
         <div className="md:col-span-8 space-y-2.5 text-xs font-bold">
           <div>
-            <div className="flex justify-between text-[#6B6560] mb-1">
+            <div className="flex justify-between text-[#688091] mb-1">
               <span>Cleanliness & Hygiene</span>
-              <span className="text-[#2E2A5E]">4.6 / 5.0</span>
+              <span className="text-[#183B56]">4.6 / 5.0</span>
             </div>
             <div className="w-full bg-white h-2 rounded-full overflow-hidden">
-              <div className="bg-[#1B7A3D] h-full rounded-full w-[92%]" />
+              <div className="bg-[#047857] h-full rounded-full w-[92%]" />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-[#6B6560] mb-1">
+            <div className="flex justify-between text-[#688091] mb-1">
               <span>Doctor & Nursing Staff</span>
-              <span className="text-[#2E2A5E]">4.8 / 5.0</span>
+              <span className="text-[#183B56]">4.8 / 5.0</span>
             </div>
             <div className="w-full bg-white h-2 rounded-full overflow-hidden">
-              <div className="bg-[#E05D3F] h-full rounded-full w-[96%]" />
+              <div className="bg-[#0D9488] h-full rounded-full w-[96%]" />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-[#6B6560] mb-1">
+            <div className="flex justify-between text-[#688091] mb-1">
               <span>Waiting Time & Registration</span>
-              <span className="text-[#2E2A5E]">4.5 / 5.0</span>
+              <span className="text-[#183B56]">4.5 / 5.0</span>
             </div>
             <div className="w-full bg-white h-2 rounded-full overflow-hidden">
-              <div className="bg-[#F2A93B] h-full rounded-full w-[90%]" />
+              <div className="bg-[#38BDF8] h-full rounded-full w-[90%]" />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-[#6B6560] mb-1">
+            <div className="flex justify-between text-[#688091] mb-1">
               <span>Emergency Trauma & Antivenom Care</span>
-              <span className="text-[#2E2A5E]">4.7 / 5.0</span>
+              <span className="text-[#183B56]">4.7 / 5.0</span>
             </div>
             <div className="w-full bg-white h-2 rounded-full overflow-hidden">
-              <div className="bg-[#2E2A5E] h-full rounded-full w-[94%]" />
+              <div className="bg-[#183B56] h-full rounded-full w-[94%]" />
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
 
       {/* Reviews List */}
       <div className="space-y-4">
-        <h3 className="text-sm font-extrabold text-[#2E2A5E] uppercase tracking-wider">
+        <h3 className="text-sm font-extrabold text-[#183B56] uppercase tracking-wider">
           Recent Patient Feedback
         </h3>
 
@@ -262,31 +262,31 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
             return (
               <div 
                 key={rev.id}
-                className="p-5 rounded-2xl border-2 border-[#EAE7E1] bg-white shadow-2xs space-y-3"
+                className="p-5 rounded-2xl border-2 border-[#DCEAF0] bg-white shadow-2xs space-y-3"
               >
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-sm text-[#2E2A5E]">
+                      <span className="font-extrabold text-sm text-[#183B56]">
                         — {author}
                       </span>
-                      <span className="bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#C8E6C9] flex items-center gap-1">
+                      <span className="bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2 py-0.5 rounded-md border border-[#A7F3D0] flex items-center gap-1">
                         <CheckCircle2 size={10} /> Verified Visit
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] font-medium mt-0.5">
+                    <p className="text-[11px] text-[#688091] font-medium mt-0.5">
                       {formattedDate}
                     </p>
                   </div>
 
                   {/* Stars and numerical score */}
                   <div className="flex items-center gap-1.5 bg-[#FFFBEB] px-2.5 py-1 rounded-lg border border-[#FDE68A]">
-                    <div className="flex items-center text-[#F2A93B]">
+                    <div className="flex items-center text-[#38BDF8]">
                       {[1, 2, 3, 4, 5].map(s => (
                         <Star 
                           key={s} 
                           size={12} 
-                          className={s <= reviewRating ? 'fill-[#F2A93B] text-[#F2A93B]' : 'text-[#D1D5DB]'} 
+                          className={s <= reviewRating ? 'fill-[#38BDF8] text-[#38BDF8]' : 'text-[#D1D5DB]'} 
                         />
                       ))}
                     </div>
@@ -297,19 +297,19 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
                 </div>
 
                 {/* Review Text - Always populated with realistic text */}
-                <p className="text-xs text-[#231F20] font-medium leading-relaxed bg-[#F6F4F1] p-3.5 rounded-xl border border-[#EAE7E1]">
+                <p className="text-xs text-[#183B56] font-medium leading-relaxed bg-[#F0F9FF] p-3.5 rounded-xl border border-[#DCEAF0]">
                   "{content}"
                 </p>
 
                 {rev.cleanlinessRating && (
-                  <div className="flex flex-wrap gap-2 text-[10px] text-[#6B6560] font-bold pt-1">
-                    <span className="bg-white border border-[#EAE7E1] px-2 py-0.5 rounded-md">
+                  <div className="flex flex-wrap gap-2 text-[10px] text-[#688091] font-bold pt-1">
+                    <span className="bg-white border border-[#DCEAF0] px-2 py-0.5 rounded-md">
                       Hygiene: {rev.cleanlinessRating}/5
                     </span>
-                    <span className="bg-white border border-[#EAE7E1] px-2 py-0.5 rounded-md">
+                    <span className="bg-white border border-[#DCEAF0] px-2 py-0.5 rounded-md">
                       Staff: {rev.staffRating || 5}/5
                     </span>
-                    <span className="bg-white border border-[#EAE7E1] px-2 py-0.5 rounded-md">
+                    <span className="bg-white border border-[#DCEAF0] px-2 py-0.5 rounded-md">
                       Emergency: {rev.emergencyCareRating || 5}/5
                     </span>
                   </div>
@@ -323,14 +323,14 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
       {/* Write a Review Modal */}
       {isWriteOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-[#EAE7E1] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-150">
-            <div className="flex items-center justify-between border-b border-[#EAE7E1] pb-3">
-              <h3 className="text-lg font-heading font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                <Star className="text-[#F2A93B] fill-[#F2A93B]" size={20} /> Review {hospital?.name}
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-[#DCEAF0] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-150">
+            <div className="flex items-center justify-between border-b border-[#DCEAF0] pb-3">
+              <h3 className="text-lg font-heading font-extrabold text-[#183B56] flex items-center gap-2">
+                <Star className="text-[#38BDF8] fill-[#38BDF8]" size={20} /> Review {hospital?.name}
               </h3>
               <button 
                 onClick={() => setIsWriteOpen(false)}
-                className="text-[#8A847F] hover:text-[#231F20] text-sm font-bold cursor-pointer"
+                className="text-[#8399A8] hover:text-[#183B56] text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -339,31 +339,31 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
             <form onSubmit={handleReviewSubmit} className="space-y-4 text-xs font-bold">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[#6B6560] uppercase tracking-wider mb-1">Your Name</label>
+                  <label className="block text-[#688091] uppercase tracking-wider mb-1">Your Name</label>
                   <input
                     type="text"
                     value={userName}
                     onChange={e => setUserName(e.target.value)}
-                    className="w-full p-3 bg-[#F6F4F1] border-2 border-[#EAE7E1] rounded-xl text-xs font-extrabold text-[#2E2A5E] outline-none"
+                    className="w-full p-3 bg-[#F0F9FF] border-2 border-[#DCEAF0] rounded-xl text-xs font-extrabold text-[#183B56] outline-none"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-[#6B6560] uppercase tracking-wider mb-1">Visit Type</label>
+                  <label className="block text-[#688091] uppercase tracking-wider mb-1">Visit Type</label>
                   <input
                     type="text"
                     value={userRole}
                     onChange={e => setUserRole(e.target.value)}
                     placeholder="e.g. Rabies Vaccine / Dog Bite"
-                    className="w-full p-3 bg-[#F6F4F1] border-2 border-[#EAE7E1] rounded-xl text-xs font-extrabold text-[#2E2A5E] outline-none"
+                    className="w-full p-3 bg-[#F0F9FF] border-2 border-[#DCEAF0] rounded-xl text-xs font-extrabold text-[#183B56] outline-none"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#6B6560] uppercase tracking-wider mb-1">Overall Star Rating</label>
-                <div className="flex items-center gap-2 p-2 bg-[#F6F4F1] rounded-xl border border-[#EAE7E1]">
+                <label className="block text-[#688091] uppercase tracking-wider mb-1">Overall Star Rating</label>
+                <div className="flex items-center gap-2 p-2 bg-[#F0F9FF] rounded-xl border border-[#DCEAF0]">
                   {[1, 2, 3, 4, 5].map(star => (
                     <button
                       key={star}
@@ -373,18 +373,18 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
                     >
                       <Star
                         size={22}
-                        className={star <= rating ? "text-[#F2A93B] fill-[#F2A93B]" : "text-[#D1D5DB]"}
+                        className={star <= rating ? "text-[#38BDF8] fill-[#38BDF8]" : "text-[#D1D5DB]"}
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-extrabold text-[#2E2A5E] ml-2">
+                  <span className="text-xs font-extrabold text-[#183B56] ml-2">
                     {rating} out of 5 stars
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#6B6560] uppercase tracking-wider mb-1">
+                <label className="block text-[#688091] uppercase tracking-wider mb-1">
                   Your Detailed Experience
                 </label>
                 <textarea
@@ -392,7 +392,7 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
                   value={comment}
                   onChange={e => setComment(e.target.value)}
                   placeholder="Share details regarding vaccine administration, doctor guidance, or emergency room response..."
-                  className="w-full p-3 bg-[#F6F4F1] border-2 border-[#EAE7E1] rounded-xl text-xs font-medium text-[#2E2A5E] outline-none"
+                  className="w-full p-3 bg-[#F0F9FF] border-2 border-[#DCEAF0] rounded-xl text-xs font-medium text-[#183B56] outline-none"
                   required
                 />
               </div>
@@ -402,13 +402,13 @@ export function HospitalReviewsSection({ hospitalId, allowWriteReview = true }: 
                   type="button"
                   variant="outline"
                   onClick={() => setIsWriteOpen(false)}
-                  className="flex-1 border-[#EAE7E1] text-[#2E2A5E] rounded-xl"
+                  className="flex-1 border-[#DCEAF0] text-[#183B56] rounded-xl"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#E05D3F] hover:bg-[#c94d31] text-white rounded-xl font-extrabold"
+                  className="flex-1 bg-[#0D9488] hover:bg-[#c94d31] text-white rounded-xl font-extrabold"
                 >
                   Submit Verified Review
                 </Button>

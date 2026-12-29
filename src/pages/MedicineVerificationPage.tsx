@@ -307,19 +307,19 @@ export function MedicineVerificationPage() {
     <div className="w-full max-w-full space-y-6 sm:space-y-8 min-w-0">
       
       {/* Top Header Card */}
-      <header className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-xs hover:border-[#2E2A5E]/20 transition-all duration-200 min-w-0">
+      <header className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#DCEAF0] shadow-xs hover:border-[#183B56]/20 transition-all duration-200 min-w-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 min-w-0 max-w-2xl">
-            <div className="inline-flex items-center gap-2 bg-[#EEF2FF] text-[#2E2A5E] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-[#C7D2FE]">
-              <ShieldCheck size={14} className="text-[#E05D3F]" />
+            <div className="inline-flex items-center gap-2 bg-[#E0F2FE] text-[#183B56] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-[#C7D2FE]">
+              <ShieldCheck size={14} className="text-[#0D9488]" />
               <span>Traceability & Verification Engine</span>
             </div>
             
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56] tracking-tight">
               Medicine & Vaccine Verification
             </h1>
             
-            <p className="text-xs sm:text-sm text-[#6B6560] font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#688091] font-medium leading-relaxed">
               Check product details and traceability information against VacTrack’s sample database.
             </p>
           </div>
@@ -328,7 +328,7 @@ export function MedicineVerificationPage() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Button
               onClick={() => setScannerOpen(true)}
-              className="bg-[#E05D3F] hover:bg-[#c94f33] active:scale-95 text-white font-extrabold text-xs px-5 py-3 rounded-2xl shadow-xs flex items-center gap-2 cursor-pointer transition-all"
+              className="bg-[#0D9488] hover:bg-[#0F766E] active:scale-95 text-white font-extrabold text-xs px-5 py-3 rounded-2xl shadow-xs flex items-center gap-2 cursor-pointer transition-all"
             >
               <Camera size={16} />
               <span>Scan QR / Barcode</span>
@@ -341,7 +341,7 @@ export function MedicineVerificationPage() {
                 setResult(null);
               }}
               variant="outline"
-              className="border-[#EAE7E1] text-[#2E2A5E] bg-[#F6F4F1] hover:bg-[#EAE7E1] active:scale-95 font-extrabold text-xs px-4 py-3 rounded-2xl flex items-center gap-1.5 transition-all"
+              className="border-[#DCEAF0] text-[#183B56] bg-[#F0F9FF] hover:bg-[#DCEAF0] active:scale-95 font-extrabold text-xs px-4 py-3 rounded-2xl flex items-center gap-1.5 transition-all"
             >
               <RefreshCw size={14} />
               <span>Reset Form</span>
@@ -365,18 +365,18 @@ export function MedicineVerificationPage() {
         <div className="lg:col-span-7 space-y-6 min-w-0">
           
           {/* Manual Input Card */}
-          <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#EAE7E1] bg-[#FDFCFB]">
+          <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#DCEAF0] bg-[#FDFCFB]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-[#E05D3F]/10 text-[#E05D3F] rounded-xl">
+                  <div className="p-2 bg-[#0D9488]/10 text-[#0D9488] rounded-xl">
                     <Search size={18} />
                   </div>
                   <div>
-                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#2E2A5E]">
+                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#183B56]">
                       Manual Product Verification
                     </CardTitle>
-                    <p className="text-xs text-[#8A847F] mt-0.5">
+                    <p className="text-xs text-[#8399A8] mt-0.5">
                       Verify by Product ID, Batch Number, or cross-verify both together.
                     </p>
                   </div>
@@ -388,7 +388,7 @@ export function MedicineVerificationPage() {
               <form onSubmit={handleManualSubmit} className="space-y-4">
                 {/* Product ID */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-extrabold text-[#2E2A5E] uppercase tracking-wider">
+                  <label className="block text-xs font-extrabold text-[#183B56] uppercase tracking-wider">
                     Product ID
                   </label>
                   <div className="relative">
@@ -397,13 +397,13 @@ export function MedicineVerificationPage() {
                       value={productIdInput}
                       onChange={(e) => setProductIdInput(e.target.value)}
                       placeholder="e.g. VT-VAC-001 or VT-MED-002"
-                      className="w-full bg-[#F6F4F1] focus:bg-white border-2 border-[#EAE7E1] focus:border-[#2E2A5E] text-[#2E2A5E] font-bold text-sm px-4 py-3 rounded-2xl outline-none transition-all placeholder:text-[#8A847F]/60"
+                      className="w-full bg-[#F0F9FF] focus:bg-white border-2 border-[#DCEAF0] focus:border-[#183B56] text-[#183B56] font-bold text-sm px-4 py-3 rounded-2xl outline-none transition-all placeholder:text-[#8399A8]/60"
                     />
                     {productIdInput && (
                       <button
                         type="button"
                         onClick={() => setProductIdInput('')}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8A847F] hover:text-[#2E2A5E] text-xs font-bold bg-[#EAE7E1] px-1.5 py-0.5 rounded-md"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8399A8] hover:text-[#183B56] text-xs font-bold bg-[#DCEAF0] px-1.5 py-0.5 rounded-md"
                       >
                         ✕
                       </button>
@@ -412,16 +412,16 @@ export function MedicineVerificationPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex-1 h-px bg-[#EAE7E1]" />
-                  <span className="text-[11px] font-extrabold uppercase text-[#8A847F] bg-[#F6F4F1] px-2.5 py-0.5 rounded-full border border-[#EAE7E1]">
+                  <div className="flex-1 h-px bg-[#DCEAF0]" />
+                  <span className="text-[11px] font-extrabold uppercase text-[#8399A8] bg-[#F0F9FF] px-2.5 py-0.5 rounded-full border border-[#DCEAF0]">
                     OR / AND CROSS-CHECK
                   </span>
-                  <div className="flex-1 h-px bg-[#EAE7E1]" />
+                  <div className="flex-1 h-px bg-[#DCEAF0]" />
                 </div>
 
                 {/* Batch Number */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-extrabold text-[#2E2A5E] uppercase tracking-wider">
+                  <label className="block text-xs font-extrabold text-[#183B56] uppercase tracking-wider">
                     Batch Number
                   </label>
                   <div className="relative">
@@ -430,13 +430,13 @@ export function MedicineVerificationPage() {
                       value={batchNumberInput}
                       onChange={(e) => setBatchNumberInput(e.target.value)}
                       placeholder="e.g. RB-2026-X89 or BL-625-2026"
-                      className="w-full bg-[#F6F4F1] focus:bg-white border-2 border-[#EAE7E1] focus:border-[#2E2A5E] text-[#2E2A5E] font-bold text-sm px-4 py-3 rounded-2xl outline-none transition-all placeholder:text-[#8A847F]/60"
+                      className="w-full bg-[#F0F9FF] focus:bg-white border-2 border-[#DCEAF0] focus:border-[#183B56] text-[#183B56] font-bold text-sm px-4 py-3 rounded-2xl outline-none transition-all placeholder:text-[#8399A8]/60"
                     />
                     {batchNumberInput && (
                       <button
                         type="button"
                         onClick={() => setBatchNumberInput('')}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8A847F] hover:text-[#2E2A5E] text-xs font-bold bg-[#EAE7E1] px-1.5 py-0.5 rounded-md"
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8399A8] hover:text-[#183B56] text-xs font-bold bg-[#DCEAF0] px-1.5 py-0.5 rounded-md"
                       >
                         ✕
                       </button>
@@ -448,16 +448,16 @@ export function MedicineVerificationPage() {
                   <Button
                     type="submit"
                     disabled={(!productIdInput.trim() && !batchNumberInput.trim()) || isVerifying}
-                    className="flex-1 bg-[#2E2A5E] hover:bg-[#201c45] active:scale-98 disabled:opacity-50 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer transition-all flex items-center justify-center gap-2"
+                    className="flex-1 bg-[#183B56] hover:bg-[#122D44] active:scale-98 disabled:opacity-50 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-sm cursor-pointer transition-all flex items-center justify-center gap-2"
                   >
                     {isVerifying ? (
                       <>
-                        <RefreshCw size={16} className="animate-spin text-[#F2A93B]" />
+                        <RefreshCw size={16} className="animate-spin text-[#38BDF8]" />
                         <span>Checking Demo Registry...</span>
                       </>
                     ) : (
                       <>
-                        <ShieldCheck size={18} className="text-[#F2A93B]" />
+                        <ShieldCheck size={18} className="text-[#38BDF8]" />
                         <span>VERIFY PRODUCT</span>
                       </>
                     )}
@@ -466,7 +466,7 @@ export function MedicineVerificationPage() {
                   <Button
                     type="button"
                     onClick={() => setScannerOpen(true)}
-                    className="bg-[#E05D3F] hover:bg-[#c94f33] active:scale-98 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl shadow-sm cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0"
+                    className="bg-[#0D9488] hover:bg-[#0F766E] active:scale-98 text-white font-extrabold text-sm py-3.5 px-5 rounded-2xl shadow-sm cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0"
                   >
                     <QrCode size={18} />
                     <span>Scan QR</span>
@@ -475,9 +475,9 @@ export function MedicineVerificationPage() {
               </form>
 
               {/* Quick Demo Test Buttons */}
-              <div className="pt-4 border-t border-[#EAE7E1] space-y-2.5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#8A847F] flex items-center gap-1.5">
-                  <Zap size={13} className="text-[#E05D3F]" />
+              <div className="pt-4 border-t border-[#DCEAF0] space-y-2.5">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#8399A8] flex items-center gap-1.5">
+                  <Zap size={13} className="text-[#0D9488]" />
                   <span>Try Demo Test Cases (Click to populate & verify):</span>
                 </p>
 
@@ -485,61 +485,61 @@ export function MedicineVerificationPage() {
                   <button
                     type="button"
                     onClick={() => loadDemoCase('VT-VAC-001', 'RB-2026-X89')}
-                    className="text-left p-2.5 bg-[#F6F4F1] hover:bg-[#EBF7EE] border border-[#EAE7E1] hover:border-[#C8E6C9] rounded-xl transition-all group cursor-pointer"
+                    className="text-left p-2.5 bg-[#F0F9FF] hover:bg-[#ECFDF5] border border-[#DCEAF0] hover:border-[#A7F3D0] rounded-xl transition-all group cursor-pointer"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#2E2A5E] group-hover:text-[#1B7A3D]">Case 1: Verified Vaccine</span>
-                      <span className="text-[10px] font-bold bg-[#EBF7EE] text-[#1B7A3D] px-1.5 py-0.5 rounded">VT-VAC-001</span>
+                      <span className="font-extrabold text-[#183B56] group-hover:text-[#047857]">Case 1: Verified Vaccine</span>
+                      <span className="text-[10px] font-bold bg-[#ECFDF5] text-[#047857] px-1.5 py-0.5 rounded">VT-VAC-001</span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] truncate mt-0.5">Rabies Vaccine • Valid Batch</p>
+                    <p className="text-[11px] text-[#688091] truncate mt-0.5">Rabies Vaccine • Valid Batch</p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => loadDemoCase('VT-MED-002', 'BL-625-2026')}
-                    className="text-left p-2.5 bg-[#F6F4F1] hover:bg-[#EBF7EE] border border-[#EAE7E1] hover:border-[#C8E6C9] rounded-xl transition-all group cursor-pointer"
+                    className="text-left p-2.5 bg-[#F0F9FF] hover:bg-[#ECFDF5] border border-[#DCEAF0] hover:border-[#A7F3D0] rounded-xl transition-all group cursor-pointer"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#2E2A5E] group-hover:text-[#1B7A3D]">Case 2: Verified Medicine</span>
-                      <span className="text-[10px] font-bold bg-[#EBF7EE] text-[#1B7A3D] px-1.5 py-0.5 rounded">VT-MED-002</span>
+                      <span className="font-extrabold text-[#183B56] group-hover:text-[#047857]">Case 2: Verified Medicine</span>
+                      <span className="text-[10px] font-bold bg-[#ECFDF5] text-[#047857] px-1.5 py-0.5 rounded">VT-MED-002</span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] truncate mt-0.5">AmoxiClav 625mg • Valid</p>
+                    <p className="text-[11px] text-[#688091] truncate mt-0.5">AmoxiClav 625mg • Valid</p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => loadDemoCase('VT-MED-003', 'PC-EXP-2024')}
-                    className="text-left p-2.5 bg-[#F6F4F1] hover:bg-[#FEF2F2] border border-[#EAE7E1] hover:border-[#FCA5A5] rounded-xl transition-all group cursor-pointer"
+                    className="text-left p-2.5 bg-[#F0F9FF] hover:bg-[#FEF2F2] border border-[#DCEAF0] hover:border-[#FCA5A5] rounded-xl transition-all group cursor-pointer"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#2E2A5E] group-hover:text-[#B91C1C]">Case 3: Expired Product</span>
+                      <span className="font-extrabold text-[#183B56] group-hover:text-[#B91C1C]">Case 3: Expired Product</span>
                       <span className="text-[10px] font-bold bg-[#FEF2F2] text-[#B91C1C] px-1.5 py-0.5 rounded">VT-MED-003</span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] truncate mt-0.5">Paracetamol 250mg • Expired</p>
+                    <p className="text-[11px] text-[#688091] truncate mt-0.5">Paracetamol 250mg • Expired</p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => loadDemoCase('VT-VAC-001', 'RB-WRONG-999')}
-                    className="text-left p-2.5 bg-[#F6F4F1] hover:bg-[#FEF2F2] border border-[#EAE7E1] hover:border-[#FCA5A5] rounded-xl transition-all group cursor-pointer"
+                    className="text-left p-2.5 bg-[#F0F9FF] hover:bg-[#FEF2F2] border border-[#DCEAF0] hover:border-[#FCA5A5] rounded-xl transition-all group cursor-pointer"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#2E2A5E] group-hover:text-[#B91C1C]">Case 5: Batch Mismatch</span>
+                      <span className="font-extrabold text-[#183B56] group-hover:text-[#B91C1C]">Case 5: Batch Mismatch</span>
                       <span className="text-[10px] font-bold bg-[#FEF2F2] text-[#B91C1C] px-1.5 py-0.5 rounded">Mismatch</span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] truncate mt-0.5">Valid ID with wrong batch</p>
+                    <p className="text-[11px] text-[#688091] truncate mt-0.5">Valid ID with wrong batch</p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => loadDemoCase('VT-UNKNOWN-999', '')}
-                    className="text-left p-2.5 bg-[#F6F4F1] hover:bg-[#FFFBEB] border border-[#EAE7E1] hover:border-[#FDE68A] rounded-xl transition-all group cursor-pointer sm:col-span-2"
+                    className="text-left p-2.5 bg-[#F0F9FF] hover:bg-[#FFFBEB] border border-[#DCEAF0] hover:border-[#FDE68A] rounded-xl transition-all group cursor-pointer sm:col-span-2"
                   >
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#2E2A5E] group-hover:text-[#D97706]">Case 4: Product Not Found</span>
+                      <span className="font-extrabold text-[#183B56] group-hover:text-[#D97706]">Case 4: Product Not Found</span>
                       <span className="text-[10px] font-bold bg-[#FFFBEB] text-[#D97706] px-1.5 py-0.5 rounded">VT-UNKNOWN-999</span>
                     </div>
-                    <p className="text-[11px] text-[#6B6560] truncate mt-0.5">Simulate unlisted product code check</p>
+                    <p className="text-[11px] text-[#688091] truncate mt-0.5">Simulate unlisted product code check</p>
                   </button>
                 </div>
               </div>
@@ -547,32 +547,32 @@ export function MedicineVerificationPage() {
           </Card>
 
           {/* Interactive QR Codes Showcase Card */}
-          <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden">
-            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#EAE7E1] bg-[#FDFCFB]">
+          <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden">
+            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#DCEAF0] bg-[#FDFCFB]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-[#2E2A5E]/10 text-[#2E2A5E] rounded-xl">
+                  <div className="p-2 bg-[#183B56]/10 text-[#183B56] rounded-xl">
                     <QrCode size={18} />
                   </div>
                   <div>
-                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#2E2A5E]">
+                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#183B56]">
                       Interactive Demo QR Codes
                     </CardTitle>
-                    <p className="text-xs text-[#8A847F] mt-0.5">
+                    <p className="text-xs text-[#8399A8] mt-0.5">
                       Click any QR card to simulate instant scan & validation.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-[#F6F4F1] p-1 rounded-xl border border-[#EAE7E1]">
+                <div className="flex items-center gap-1.5 bg-[#F0F9FF] p-1 rounded-xl border border-[#DCEAF0]">
                   {(['all', 'vaccines', 'medicines'] as const).map(tab => (
                     <button
                       key={tab}
                       onClick={() => setSelectedDemoTab(tab)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-extrabold capitalize transition-all cursor-pointer ${
                         selectedDemoTab === tab
-                          ? 'bg-[#2E2A5E] text-white shadow-2xs'
-                          : 'text-[#6B6560] hover:text-[#2E2A5E]'
+                          ? 'bg-[#183B56] text-white shadow-2xs'
+                          : 'text-[#688091] hover:text-[#183B56]'
                       }`}
                     >
                       {tab}
@@ -588,23 +588,23 @@ export function MedicineVerificationPage() {
                   <div
                     key={item.productId}
                     onClick={() => loadDemoCase(item.productId, item.batchNumber)}
-                    className="p-3.5 bg-[#F6F4F1] hover:bg-white border-2 border-[#EAE7E1] hover:border-[#2E2A5E] rounded-2xl transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-xs"
+                    className="p-3.5 bg-[#F0F9FF] hover:bg-white border-2 border-[#DCEAF0] hover:border-[#183B56] rounded-2xl transition-all cursor-pointer flex flex-col justify-between group shadow-2xs hover:shadow-xs"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#E05D3F] bg-[#FEF3F2] px-2 py-0.5 rounded-md border border-[#FECDCA]">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#0D9488] bg-[#FEF3F2] px-2 py-0.5 rounded-md border border-[#FECDCA]">
                           {item.productId}
                         </span>
                         <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md ${
                           item.status === 'expired' 
                             ? 'bg-[#FEF2F2] text-[#B91C1C] border border-[#FCA5A5]' 
-                            : 'bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9]'
+                            : 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]'
                         }`}>
                           {item.status === 'expired' ? 'Expired' : 'Verified'}
                         </span>
                       </div>
 
-                      <div className="bg-white p-2.5 rounded-xl border border-[#EAE7E1] flex justify-center items-center">
+                      <div className="bg-white p-2.5 rounded-xl border border-[#DCEAF0] flex justify-center items-center">
                         <QRCodeSVG
                           value={JSON.stringify({
                             productId: item.productId,
@@ -619,18 +619,18 @@ export function MedicineVerificationPage() {
                       </div>
 
                       <div className="min-w-0">
-                        <h4 className="font-extrabold text-xs text-[#2E2A5E] group-hover:text-[#E05D3F] transition-colors truncate">
+                        <h4 className="font-extrabold text-xs text-[#183B56] group-hover:text-[#0D9488] transition-colors truncate">
                           {item.brandName}
                         </h4>
-                        <p className="text-[11px] text-[#6B6560] truncate font-medium">
+                        <p className="text-[11px] text-[#688091] truncate font-medium">
                           {item.name}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-2.5 mt-2.5 border-t border-[#EAE7E1] flex items-center justify-between text-[10px] text-[#8A847F] font-bold">
+                    <div className="pt-2.5 mt-2.5 border-t border-[#DCEAF0] flex items-center justify-between text-[10px] text-[#8399A8] font-bold">
                       <span>Batch: {item.batchNumber}</span>
-                      <span className="text-[#2E2A5E] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                      <span className="text-[#183B56] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                         Test QR →
                       </span>
                     </div>
@@ -644,18 +644,18 @@ export function MedicineVerificationPage() {
         {/* Verification Results Panel (Right Column - 5 Cols) */}
         <div className="lg:col-span-5 space-y-6 min-w-0">
           
-          <Card className="bg-white border-2 border-[#EAE7E1] rounded-3xl shadow-xs overflow-hidden sticky top-[90px]">
-            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#EAE7E1] bg-[#FDFCFB]">
+          <Card className="bg-white border-2 border-[#DCEAF0] rounded-3xl shadow-xs overflow-hidden sticky top-[90px]">
+            <CardHeader className="p-5 sm:p-6 pb-4 border-b border-[#DCEAF0] bg-[#FDFCFB]">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-[#1B7A3D]/10 text-[#1B7A3D] rounded-xl">
+                  <div className="p-2 bg-[#047857]/10 text-[#047857] rounded-xl">
                     <ShieldCheck size={18} />
                   </div>
                   <div>
-                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#2E2A5E]">
+                    <CardTitle className="text-base sm:text-lg font-extrabold text-[#183B56]">
                       Verification Outcome
                     </CardTitle>
-                    <p className="text-xs text-[#8A847F] mt-0.5">
+                    <p className="text-xs text-[#8399A8] mt-0.5">
                       Live status evaluated against VacTrack demo records.
                     </p>
                   </div>
@@ -664,10 +664,10 @@ export function MedicineVerificationPage() {
                 {result && (
                   <button
                     onClick={handleCopyResult}
-                    className="p-2 rounded-xl bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#2E2A5E] border border-[#EAE7E1] text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                    className="p-2 rounded-xl bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#183B56] border border-[#DCEAF0] text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                     title="Copy Result Summary"
                   >
-                    {copiedText ? <Check size={14} className="text-[#1B7A3D]" /> : <Copy size={14} />}
+                    {copiedText ? <Check size={14} className="text-[#047857]" /> : <Copy size={14} />}
                     <span className="hidden sm:inline">{copiedText ? 'Copied' : 'Copy'}</span>
                   </button>
                 )}
@@ -677,20 +677,20 @@ export function MedicineVerificationPage() {
             <CardContent className="p-5 sm:p-6">
               {isVerifying ? (
                 <div className="py-16 flex flex-col items-center justify-center text-center space-y-3">
-                  <RefreshCw size={36} className="text-[#E05D3F] animate-spin" />
+                  <RefreshCw size={36} className="text-[#0D9488] animate-spin" />
                   <div className="space-y-1">
-                    <p className="text-sm font-extrabold text-[#2E2A5E]">Querying Sample Database...</p>
-                    <p className="text-xs text-[#8A847F]">Checking product ID, batch record, and expiry status</p>
+                    <p className="text-sm font-extrabold text-[#183B56]">Querying Sample Database...</p>
+                    <p className="text-xs text-[#8399A8]">Checking product ID, batch record, and expiry status</p>
                   </div>
                 </div>
               ) : !result ? (
-                <div className="py-14 flex flex-col items-center justify-center text-center space-y-3 text-[#8A847F]">
-                  <div className="w-16 h-16 rounded-3xl bg-[#F6F4F1] border-2 border-dashed border-[#EAE7E1] flex items-center justify-center text-[#8A847F]">
+                <div className="py-14 flex flex-col items-center justify-center text-center space-y-3 text-[#8399A8]">
+                  <div className="w-16 h-16 rounded-3xl bg-[#F0F9FF] border-2 border-dashed border-[#DCEAF0] flex items-center justify-center text-[#8399A8]">
                     <ScanBarcode size={28} />
                   </div>
                   <div className="space-y-1 max-w-xs">
-                    <p className="text-sm font-extrabold text-[#2E2A5E]">No Verification Requested Yet</p>
-                    <p className="text-xs leading-relaxed text-[#8A847F]">
+                    <p className="text-sm font-extrabold text-[#183B56]">No Verification Requested Yet</p>
+                    <p className="text-xs leading-relaxed text-[#8399A8]">
                       Enter a Product ID or Batch Number on the left, scan a barcode, or pick any demo test case above.
                     </p>
                   </div>
@@ -710,76 +710,76 @@ export function MedicineVerificationPage() {
                     {result.type === 'verified' && result.record && (
                       <div className="space-y-4">
                         {/* Status Header Badge Card */}
-                        <div className="p-4 bg-[#EBF7EE] border-2 border-[#C8E6C9] rounded-2xl space-y-2">
-                          <div className="flex items-center gap-2 text-[#1B7A3D]">
+                        <div className="p-4 bg-[#ECFDF5] border-2 border-[#A7F3D0] rounded-2xl space-y-2">
+                          <div className="flex items-center gap-2 text-[#047857]">
                             <CheckCircle2 size={22} className="shrink-0" />
                             <span className="font-extrabold text-sm sm:text-base uppercase tracking-tight">
                               ✓ Verified Against VacTrack Demo Database
                             </span>
                           </div>
-                          <p className="text-xs text-[#1B7A3D]/90 font-medium leading-relaxed">
+                          <p className="text-xs text-[#047857]/90 font-medium leading-relaxed">
                             Product information matches the VacTrack demo database.
                           </p>
-                          <div className="text-[10px] text-[#1B7A3D]/70 font-semibold pt-1 border-t border-[#C8E6C9]">
+                          <div className="text-[10px] text-[#047857]/70 font-semibold pt-1 border-t border-[#A7F3D0]">
                             Verified at: {result.timestamp}
                           </div>
                         </div>
 
                         {/* Product Detailed Metadata */}
-                        <div className="bg-[#F6F4F1] p-4 sm:p-5 rounded-2xl border border-[#EAE7E1] space-y-3.5 text-xs">
-                          <div className="border-b border-[#EAE7E1] pb-3">
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Product Name & Brand</span>
-                            <h3 className="font-heading font-extrabold text-base text-[#2E2A5E] mt-0.5">
+                        <div className="bg-[#F0F9FF] p-4 sm:p-5 rounded-2xl border border-[#DCEAF0] space-y-3.5 text-xs">
+                          <div className="border-b border-[#DCEAF0] pb-3">
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Product Name & Brand</span>
+                            <h3 className="font-heading font-extrabold text-base text-[#183B56] mt-0.5">
                               {result.record.brandName}
                             </h3>
-                            <p className="text-xs text-[#6B6560] font-semibold">{result.record.name}</p>
+                            <p className="text-xs text-[#688091] font-semibold">{result.record.name}</p>
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Product ID</span>
-                              <p className="font-mono font-bold text-[#2E2A5E] mt-0.5">{result.record.productId}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Product ID</span>
+                              <p className="font-mono font-bold text-[#183B56] mt-0.5">{result.record.productId}</p>
                             </div>
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Batch Number</span>
-                              <p className="font-mono font-bold text-[#1B7A3D] mt-0.5">{result.record.batchNumber}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Batch Number</span>
+                              <p className="font-mono font-bold text-[#047857] mt-0.5">{result.record.batchNumber}</p>
                             </div>
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Manufacturing Date</span>
-                              <p className="font-bold text-[#2E2A5E] mt-0.5">{result.record.manufacturingDate}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Manufacturing Date</span>
+                              <p className="font-bold text-[#183B56] mt-0.5">{result.record.manufacturingDate}</p>
                             </div>
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Expiry Date</span>
-                              <p className="font-bold text-[#1B7A3D] mt-0.5">{result.record.expiryDate}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Expiry Date</span>
+                              <p className="font-bold text-[#047857] mt-0.5">{result.record.expiryDate}</p>
                             </div>
                           </div>
 
                           <div>
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Manufacturer</span>
-                            <p className="font-bold text-[#2E2A5E] mt-0.5 flex items-center gap-1.5">
-                              <Building2 size={13} className="text-[#E05D3F]" />
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Manufacturer</span>
+                            <p className="font-bold text-[#183B56] mt-0.5 flex items-center gap-1.5">
+                              <Building2 size={13} className="text-[#0D9488]" />
                               <span>{result.record.manufacturer}</span>
                             </p>
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Licence Number</span>
-                              <p className="font-mono font-bold text-[#2E2A5E] mt-0.5">{result.record.licenceNumber}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Licence Number</span>
+                              <p className="font-mono font-bold text-[#183B56] mt-0.5">{result.record.licenceNumber}</p>
                             </div>
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Product Type</span>
-                              <p className="font-bold text-[#2E2A5E] mt-0.5">{result.record.productType}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Product Type</span>
+                              <p className="font-bold text-[#183B56] mt-0.5">{result.record.productType}</p>
                             </div>
                           </div>
 
                           <div>
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Storage & Cold Chain Protocol</span>
-                            <p className="font-bold text-[#2E2A5E] mt-0.5 flex items-center gap-1.5">
-                              <Thermometer size={13} className="text-[#2E2A5E]" />
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Storage & Cold Chain Protocol</span>
+                            <p className="font-bold text-[#183B56] mt-0.5 flex items-center gap-1.5">
+                              <Thermometer size={13} className="text-[#183B56]" />
                               <span>{result.record.storageTemp}</span>
                             </p>
                           </div>
@@ -807,20 +807,20 @@ export function MedicineVerificationPage() {
 
                         <div className="bg-[#FFF5F5] p-4 sm:p-5 rounded-2xl border border-[#FCA5A5] space-y-3 text-xs">
                           <div>
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Product Name</span>
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Product Name</span>
                             <h3 className="font-heading font-extrabold text-base text-[#B91C1C] mt-0.5">
                               {result.record.brandName}
                             </h3>
-                            <p className="text-xs text-[#6B6560] font-medium">{result.record.name}</p>
+                            <p className="text-xs text-[#688091] font-medium">{result.record.name}</p>
                           </div>
 
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Batch Number</span>
-                              <p className="font-mono font-bold text-[#2E2A5E] mt-0.5">{result.record.batchNumber}</p>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Batch Number</span>
+                              <p className="font-mono font-bold text-[#183B56] mt-0.5">{result.record.batchNumber}</p>
                             </div>
                             <div>
-                              <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Expiry Date</span>
+                              <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Expiry Date</span>
                               <p className="font-bold text-[#B91C1C] mt-0.5 bg-[#FEF2F2] px-2 py-0.5 rounded border border-[#FCA5A5] inline-block">
                                 {result.record.expiryDate} (Passed)
                               </p>
@@ -828,8 +828,8 @@ export function MedicineVerificationPage() {
                           </div>
 
                           <div>
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Manufacturer</span>
-                            <p className="font-bold text-[#2E2A5E] mt-0.5">{result.record.manufacturer}</p>
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Manufacturer</span>
+                            <p className="font-bold text-[#183B56] mt-0.5">{result.record.manufacturer}</p>
                           </div>
 
                           <div className="p-3 bg-white rounded-xl border border-[#FCA5A5] text-[#B91C1C] space-y-1">
@@ -860,13 +860,13 @@ export function MedicineVerificationPage() {
                           </div>
                         </div>
 
-                        <div className="bg-[#F6F4F1] p-4 sm:p-5 rounded-2xl border border-[#EAE7E1] space-y-3 text-xs">
-                          <h4 className="font-extrabold text-[#2E2A5E]">What does this mean?</h4>
-                          <p className="text-xs text-[#6B6560] leading-relaxed">
+                        <div className="bg-[#F0F9FF] p-4 sm:p-5 rounded-2xl border border-[#DCEAF0] space-y-3 text-xs">
+                          <h4 className="font-extrabold text-[#183B56]">What does this mean?</h4>
+                          <p className="text-xs text-[#688091] leading-relaxed">
                             The entered Product ID or Batch Number is not present in this local frontend demonstration dataset.
                           </p>
-                          <div className="p-3 bg-white rounded-xl border border-[#EAE7E1] text-[#6B6560] space-y-1">
-                            <p className="font-bold text-[#2E2A5E] text-[11px]">Demo Clarification:</p>
+                          <div className="p-3 bg-white rounded-xl border border-[#DCEAF0] text-[#688091] space-y-1">
+                            <p className="font-bold text-[#183B56] text-[11px]">Demo Clarification:</p>
                             <p className="text-[11px] leading-relaxed">
                               This does not mean the product is invalid in the real world. VacTrack’s demo version only holds a curated subset of test records.
                             </p>
@@ -895,16 +895,16 @@ export function MedicineVerificationPage() {
 
                         <div className="bg-[#FFF5F5] p-4 sm:p-5 rounded-2xl border border-[#FCA5A5] space-y-3.5 text-xs">
                           <div>
-                            <span className="text-[10px] uppercase font-extrabold text-[#8A847F]">Product Identified</span>
-                            <h3 className="font-heading font-extrabold text-base text-[#2E2A5E] mt-0.5">
+                            <span className="text-[10px] uppercase font-extrabold text-[#8399A8]">Product Identified</span>
+                            <h3 className="font-heading font-extrabold text-base text-[#183B56] mt-0.5">
                               {result.record.brandName} ({result.record.productId})
                             </h3>
                           </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div className="p-2.5 bg-white rounded-xl border border-[#C8E6C9]">
-                              <span className="text-[10px] uppercase font-extrabold text-[#1B7A3D]">Expected Demo Batch</span>
-                              <p className="font-mono font-bold text-sm text-[#1B7A3D] mt-0.5">{result.record.batchNumber}</p>
+                            <div className="p-2.5 bg-white rounded-xl border border-[#A7F3D0]">
+                              <span className="text-[10px] uppercase font-extrabold text-[#047857]">Expected Demo Batch</span>
+                              <p className="font-mono font-bold text-sm text-[#047857] mt-0.5">{result.record.batchNumber}</p>
                             </div>
                             <div className="p-2.5 bg-white rounded-xl border border-[#FCA5A5]">
                               <span className="text-[10px] uppercase font-extrabold text-[#B91C1C]">Entered Batch Input</span>
@@ -912,7 +912,7 @@ export function MedicineVerificationPage() {
                             </div>
                           </div>
 
-                          <p className="text-[11px] text-[#6B6560] leading-relaxed">
+                          <p className="text-[11px] text-[#688091] leading-relaxed">
                             Discrepancy detected between the recorded package batch code and the physical product input.
                           </p>
                         </div>
@@ -934,16 +934,16 @@ export function MedicineVerificationPage() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white max-w-lg w-full rounded-3xl border-2 border-[#EAE7E1] shadow-2xl overflow-hidden"
+            className="bg-white max-w-lg w-full rounded-3xl border-2 border-[#DCEAF0] shadow-2xl overflow-hidden"
           >
-            <div className="p-5 sm:p-6 border-b border-[#EAE7E1] flex items-center justify-between bg-[#2E2A5E] text-white">
+            <div className="p-5 sm:p-6 border-b border-[#DCEAF0] flex items-center justify-between bg-[#183B56] text-white">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-white/10 rounded-xl">
-                  <Camera size={18} className="text-[#F2A93B]" />
+                  <Camera size={18} className="text-[#38BDF8]" />
                 </div>
                 <div>
                   <h3 className="font-heading font-extrabold text-base">QR / Barcode Scanner</h3>
-                  <p className="text-xs text-[#D9D4CB]">Interactive Demo Scanner Simulation</p>
+                  <p className="text-xs text-[#DCEAF0]">Interactive Demo Scanner Simulation</p>
                 </div>
               </div>
               <button
@@ -961,15 +961,15 @@ export function MedicineVerificationPage() {
                 <motion.div
                   animate={{ y: [-70, 70, -70] }}
                   transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                  className="absolute w-4/5 h-0.5 bg-[#E05D3F] shadow-[0_0_12px_#E05D3F] z-10"
+                  className="absolute w-4/5 h-0.5 bg-[#0D9488] shadow-[0_0_12px_#0D9488] z-10"
                 />
 
                 {/* Viewfinder Target corners */}
                 <div className="w-48 h-48 border-2 border-dashed border-white/60 rounded-2xl flex items-center justify-center relative">
-                  <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#F2A93B]" />
-                  <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#F2A93B]" />
-                  <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#F2A93B]" />
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#F2A93B]" />
+                  <div className="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-[#38BDF8]" />
+                  <div className="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-[#38BDF8]" />
+                  <div className="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-[#38BDF8]" />
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-[#38BDF8]" />
                   <QrCode size={48} className="text-white/40 animate-pulse" />
                 </div>
 
@@ -982,7 +982,7 @@ export function MedicineVerificationPage() {
 
               {/* Quick Scan Selection for testing */}
               <div className="space-y-2.5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#8A847F]">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-[#8399A8]">
                   Select Demo Barcode to Simulate Scanning:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -991,9 +991,9 @@ export function MedicineVerificationPage() {
                       setScannerOpen(false);
                       loadDemoCase('VT-VAC-001', 'RB-2026-X89');
                     }}
-                    className="p-2.5 text-left bg-[#F6F4F1] hover:bg-[#EBF7EE] border border-[#EAE7E1] hover:border-[#C8E6C9] rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="p-2.5 text-left bg-[#F0F9FF] hover:bg-[#ECFDF5] border border-[#DCEAF0] hover:border-[#A7F3D0] rounded-xl text-xs font-bold transition-all cursor-pointer"
                   >
-                    <span className="text-[#2E2A5E]">Scan: Rabies Vaccine (VT-VAC-001)</span>
+                    <span className="text-[#183B56]">Scan: Rabies Vaccine (VT-VAC-001)</span>
                   </button>
 
                   <button
@@ -1001,9 +1001,9 @@ export function MedicineVerificationPage() {
                       setScannerOpen(false);
                       loadDemoCase('VT-MED-002', 'BL-625-2026');
                     }}
-                    className="p-2.5 text-left bg-[#F6F4F1] hover:bg-[#EBF7EE] border border-[#EAE7E1] hover:border-[#C8E6C9] rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="p-2.5 text-left bg-[#F0F9FF] hover:bg-[#ECFDF5] border border-[#DCEAF0] hover:border-[#A7F3D0] rounded-xl text-xs font-bold transition-all cursor-pointer"
                   >
-                    <span className="text-[#2E2A5E]">Scan: AmoxiClav 625 (VT-MED-002)</span>
+                    <span className="text-[#183B56]">Scan: AmoxiClav 625 (VT-MED-002)</span>
                   </button>
 
                   <button
@@ -1011,7 +1011,7 @@ export function MedicineVerificationPage() {
                       setScannerOpen(false);
                       loadDemoCase('VT-MED-003', 'PC-EXP-2024');
                     }}
-                    className="p-2.5 text-left bg-[#F6F4F1] hover:bg-[#FEF2F2] border border-[#EAE7E1] hover:border-[#FCA5A5] rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="p-2.5 text-left bg-[#F0F9FF] hover:bg-[#FEF2F2] border border-[#DCEAF0] hover:border-[#FCA5A5] rounded-xl text-xs font-bold transition-all cursor-pointer"
                   >
                     <span className="text-[#B91C1C]">Scan: Expired Paracetamol (VT-MED-003)</span>
                   </button>
@@ -1021,19 +1021,19 @@ export function MedicineVerificationPage() {
                       setScannerOpen(false);
                       loadDemoCase('VT-VAC-004', 'TT-2026-901');
                     }}
-                    className="p-2.5 text-left bg-[#F6F4F1] hover:bg-[#EBF7EE] border border-[#EAE7E1] hover:border-[#C8E6C9] rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    className="p-2.5 text-left bg-[#F0F9FF] hover:bg-[#ECFDF5] border border-[#DCEAF0] hover:border-[#A7F3D0] rounded-xl text-xs font-bold transition-all cursor-pointer"
                   >
-                    <span className="text-[#2E2A5E]">Scan: Tetanus Vaccine (VT-VAC-004)</span>
+                    <span className="text-[#183B56]">Scan: Tetanus Vaccine (VT-VAC-004)</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 bg-[#F6F4F1] border-t border-[#EAE7E1] flex justify-end">
+            <div className="p-4 bg-[#F0F9FF] border-t border-[#DCEAF0] flex justify-end">
               <Button
                 onClick={() => setScannerOpen(false)}
                 variant="outline"
-                className="border-[#EAE7E1] text-[#2E2A5E] font-extrabold text-xs px-4 py-2 rounded-xl"
+                className="border-[#DCEAF0] text-[#183B56] font-extrabold text-xs px-4 py-2 rounded-xl"
               >
                 Close Scanner
               </Button>
@@ -1043,9 +1043,9 @@ export function MedicineVerificationPage() {
       )}
 
       {/* MANDATORY DISCLAIMER SECTION AT BOTTOM */}
-      <footer className="p-5 sm:p-6 bg-white rounded-3xl border-2 border-[#EAE7E1] space-y-2 text-xs text-[#6B6560] leading-relaxed shadow-2xs">
-        <div className="flex items-center gap-2 font-extrabold text-[#2E2A5E] text-xs sm:text-sm">
-          <Info size={16} className="text-[#E05D3F] shrink-0" />
+      <footer className="p-5 sm:p-6 bg-white rounded-3xl border-2 border-[#DCEAF0] space-y-2 text-xs text-[#688091] leading-relaxed shadow-2xs">
+        <div className="flex items-center gap-2 font-extrabold text-[#183B56] text-xs sm:text-sm">
+          <Info size={16} className="text-[#0D9488] shrink-0" />
           <span>Demo Verification Disclaimer</span>
         </div>
         <p>

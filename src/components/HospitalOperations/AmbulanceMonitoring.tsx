@@ -40,20 +40,20 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl border-2 border-[#EAE7E1] shadow-xs p-6 sm:p-8 space-y-6">
+    <div className="bg-white rounded-3xl border-2 border-[#DCEAF0] shadow-xs p-6 sm:p-8 space-y-6">
       
       {/* Header & Live Badges */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-[#2E2A5E]/10 text-[#2E2A5E] rounded-xl">
+            <div className="p-2 bg-[#183B56]/10 text-[#183B56] rounded-xl">
               <Truck size={20} />
             </div>
-            <h2 className="text-xl font-heading font-extrabold text-[#2E2A5E]">
+            <h2 className="text-xl font-heading font-extrabold text-[#183B56]">
               Ambulance Fleet & Emergency Dispatch
             </h2>
           </div>
-          <p className="text-xs text-[#6B6560] mt-1">
+          <p className="text-xs text-[#688091] mt-1">
             Real-time ambulance telemetry, active emergency transit, driver contact, and dispatch allocation.
           </p>
         </div>
@@ -67,13 +67,13 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
 
       {/* Overview Stat Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-[#F6F4F1] p-3.5 rounded-2xl border border-[#EAE7E1]">
-          <span className="text-[10px] text-[#6B6560] font-extrabold uppercase tracking-wider block">Total Fleet</span>
-          <span className="text-2xl font-extrabold text-[#2E2A5E]">{totalCount}</span>
+        <div className="bg-[#F0F9FF] p-3.5 rounded-2xl border border-[#DCEAF0]">
+          <span className="text-[10px] text-[#688091] font-extrabold uppercase tracking-wider block">Total Fleet</span>
+          <span className="text-2xl font-extrabold text-[#183B56]">{totalCount}</span>
         </div>
-        <div className="bg-[#EBF7EE] p-3.5 rounded-2xl border border-[#C8E6C9]">
-          <span className="text-[10px] text-[#1B7A3D] font-extrabold uppercase tracking-wider block">Available Now</span>
-          <span className="text-2xl font-extrabold text-[#1B7A3D]">{availableCount}</span>
+        <div className="bg-[#ECFDF5] p-3.5 rounded-2xl border border-[#A7F3D0]">
+          <span className="text-[10px] text-[#047857] font-extrabold uppercase tracking-wider block">Available Now</span>
+          <span className="text-2xl font-extrabold text-[#047857]">{availableCount}</span>
         </div>
         <div className="bg-[#FEF3F2] p-3.5 rounded-2xl border border-[#FECDCA]">
           <span className="text-[10px] text-[#B91C1C] font-extrabold uppercase tracking-wider block">On Emergency Call</span>
@@ -95,21 +95,21 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
           return (
             <div 
               key={amb.id}
-              className="p-5 rounded-2xl border-2 border-[#EAE7E1] bg-white shadow-2xs hover:border-[#2E2A5E]/40 transition-all flex flex-col justify-between gap-3"
+              className="p-5 rounded-2xl border-2 border-[#DCEAF0] bg-white shadow-2xs hover:border-[#183B56]/40 transition-all flex flex-col justify-between gap-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-extrabold font-mono text-[#2E2A5E] bg-[#F6F4F1] px-2.5 py-0.5 rounded-lg border border-[#EAE7E1]">
+                    <span className="text-sm font-extrabold font-mono text-[#183B56] bg-[#F0F9FF] px-2.5 py-0.5 rounded-lg border border-[#DCEAF0]">
                       {amb.id}
                     </span>
-                    <span className="text-xs text-[#6B6560] font-bold">
+                    <span className="text-xs text-[#688091] font-bold">
                       {amb.vehicleNumber}
                     </span>
                   </div>
 
                   {isAvailable && (
-                    <span className="inline-flex items-center gap-1 bg-[#EBF7EE] text-[#1B7A3D] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#C8E6C9]">
+                    <span className="inline-flex items-center gap-1 bg-[#ECFDF5] text-[#047857] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
                       <CheckCircle2 size={11} /> ● Available
                     </span>
                   )}
@@ -132,23 +132,23 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
                   </div>
                 )}
 
-                <div className="text-xs text-[#6B6560] flex items-center justify-between pt-1">
-                  <span>Driver: <strong className="text-[#2E2A5E]">{amb.driverName || 'Designated Driver'}</strong></span>
+                <div className="text-xs text-[#688091] flex items-center justify-between pt-1">
+                  <span>Driver: <strong className="text-[#183B56]">{amb.driverName || 'Designated Driver'}</strong></span>
                   <span>{amb.contactPhone || '+91 98220 10001'}</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#EAE7E1] flex items-center justify-between gap-2">
+              <div className="pt-2 border-t border-[#DCEAF0] flex items-center justify-between gap-2">
                 <a 
                   href={`tel:${amb.contactPhone || '+919822010001'}`} 
-                  className="text-xs text-[#2E2A5E] font-extrabold hover:text-[#E05D3F] flex items-center gap-1"
+                  className="text-xs text-[#183B56] font-extrabold hover:text-[#0D9488] flex items-center gap-1"
                 >
                   <Phone size={12} /> Contact Crew
                 </a>
                 
                 <button
                   onClick={() => handleOpenEdit(amb)}
-                  className="px-3 py-1 bg-[#F6F4F1] hover:bg-[#2E2A5E] hover:text-white text-[#2E2A5E] text-xs font-extrabold rounded-lg border border-[#EAE7E1] transition-all cursor-pointer"
+                  className="px-3 py-1 bg-[#F0F9FF] hover:bg-[#183B56] hover:text-white text-[#183B56] text-xs font-extrabold rounded-lg border border-[#DCEAF0] transition-all cursor-pointer"
                 >
                   Update Status →
                 </button>
@@ -161,14 +161,14 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
       {/* Update Ambulance Status Modal */}
       {selectedAmbulance && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-[#EAE7E1] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-150">
-            <div className="flex items-center justify-between border-b border-[#EAE7E1] pb-3">
-              <h3 className="text-lg font-heading font-extrabold text-[#2E2A5E] flex items-center gap-2">
-                <Truck className="text-[#2E2A5E]" size={20} /> Update {selectedAmbulance.id}
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-[#DCEAF0] shadow-2xl space-y-5 animate-in fade-in zoom-in duration-150">
+            <div className="flex items-center justify-between border-b border-[#DCEAF0] pb-3">
+              <h3 className="text-lg font-heading font-extrabold text-[#183B56] flex items-center gap-2">
+                <Truck className="text-[#183B56]" size={20} /> Update {selectedAmbulance.id}
               </h3>
               <button 
                 onClick={() => setSelectedAmbulance(null)}
-                className="text-[#8A847F] hover:text-[#231F20] text-sm font-bold cursor-pointer"
+                className="text-[#8399A8] hover:text-[#183B56] text-sm font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -176,11 +176,11 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
 
             <form onSubmit={handleSaveStatus} className="space-y-4 text-xs font-bold">
               <div>
-                <label className="block text-[#6B6560] uppercase tracking-wider mb-1">Ambulance Dispatch Status</label>
+                <label className="block text-[#688091] uppercase tracking-wider mb-1">Ambulance Dispatch Status</label>
                 <select
                   value={newStatus}
                   onChange={e => setNewStatus(e.target.value as Ambulance['status'])}
-                  className="w-full p-3 bg-[#F6F4F1] border-2 border-[#EAE7E1] rounded-xl text-xs font-extrabold text-[#2E2A5E] outline-none"
+                  className="w-full p-3 bg-[#F0F9FF] border-2 border-[#DCEAF0] rounded-xl text-xs font-extrabold text-[#183B56] outline-none"
                 >
                   <option value="available">● Available (Ready for Dispatch)</option>
                   <option value="on_emergency_call">● On Emergency Call (In Transit)</option>
@@ -190,13 +190,13 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
 
               {newStatus === 'on_emergency_call' && (
                 <div>
-                  <label className="block text-[#6B6560] uppercase tracking-wider mb-1">Active Transit Route</label>
+                  <label className="block text-[#688091] uppercase tracking-wider mb-1">Active Transit Route</label>
                   <input
                     type="text"
                     value={newRoute}
                     onChange={e => setNewRoute(e.target.value)}
                     placeholder="e.g. En Route Shivajinagar → Sunrise Hospital"
-                    className="w-full p-3 bg-[#F6F4F1] border-2 border-[#EAE7E1] rounded-xl text-xs font-extrabold text-[#2E2A5E] outline-none"
+                    className="w-full p-3 bg-[#F0F9FF] border-2 border-[#DCEAF0] rounded-xl text-xs font-extrabold text-[#183B56] outline-none"
                   />
                 </div>
               )}
@@ -206,13 +206,13 @@ export function AmbulanceMonitoring({ hospitalId }: AmbulanceMonitoringProps) {
                   type="button"
                   variant="outline"
                   onClick={() => setSelectedAmbulance(null)}
-                  className="flex-1 border-[#EAE7E1] text-[#2E2A5E] rounded-xl"
+                  className="flex-1 border-[#DCEAF0] text-[#183B56] rounded-xl"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  className="flex-1 bg-[#2E2A5E] hover:bg-[#231f47] text-white rounded-xl font-extrabold"
+                  className="flex-1 bg-[#183B56] hover:bg-[#231f47] text-white rounded-xl font-extrabold"
                 >
                   Save Dispatch Status
                 </Button>

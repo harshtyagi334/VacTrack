@@ -38,26 +38,31 @@ Multi-dose vaccinations are a pain to manage. Rabies PEP alone can mean five dos
 
 ## Design
 
-Skipped the usual hospital blue-and-white. Went with terracotta, indigo, and mustard gold instead — warmer, still trustworthy, not sterile.
+The interface uses teal, sky blue, ice blue, navy, and coral to keep emergency actions visible while the wider care workflow stays calm and readable.
 
 | Color | Hex |
 |---|---|
-| Deep Terracotta | `#E05D3F` |
-| Deep Indigo | `#2E2A5E` |
-| Mustard Gold | `#F2A93B` |
-| Warm Gray | `#F6F4F1` |
-| White | `#FFFFFF` |
-| Deep Charcoal | `#231F20` |
+| Primary Brand — Vibrant Teal | `#0D9488` |
+| Secondary — Bright Sky Blue | `#38BDF8` |
+| Positive Accent — Fresh Mint Green | `#34D399` |
+| Background — Soft Ice Blue | `#F0F9FF` |
+| Cards | `#FFFFFF` |
+| Main Text — Deep Navy | `#183B56` |
+| Emergency Accent — Warm Coral | `#F97373` |
+| Borders — Light Blue Grey | `#DCEAF0` |
 
 Responsive across phones, tablets, and desktop — no horizontal scroll, no broken layouts on small screens.
 
 ## Stack
 
-- **Frontend:** React / Next.js, JavaScript, HTML, CSS
-- **Backend:** Node.js / Express (or FastAPI)
-- **Database:** SQLite for now; PostgreSQL is the obvious swap for production
-- **Integrity:** SHA-256 hash chain
-- **Maps:** Leaflet.js
+- **Frontend:** React, TypeScript, Vite, and Tailwind CSS
+- **State:** Zustand with browser local storage for prototype data
+- **Maps:** Leaflet and React Leaflet
+- **Charts:** Recharts
+- **QR and reports:** qrcode.react and jsPDF
+- **Integrity demo:** SHA-256 hash chain
+
+This repository does not include a backend API or database. Login, patient records, and hospital operations are prototype data held in the browser. Secure medical record sharing, real hospital authentication, encrypted storage, and audited consent require the backend described in [the health card security design](docs/health-card-backend-design.md).
 
 ```
                     VacTrack
@@ -65,10 +70,9 @@ Responsive across phones, tablets, and desktop — no horizontal scroll, no brok
         ┌──────────────┴──────────────┐
    Patient Portal              Hospital Portal
         └──────────────┬──────────────┘
-                    Backend
+                  React Client
                        │
-             ┌─────────┴─────────┐
-          Database        Hash Chain (integrity)
+      Zustand state + synthetic browser data
 ```
 
 ## Trying the demo

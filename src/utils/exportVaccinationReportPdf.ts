@@ -47,11 +47,11 @@ export async function generateVaccinationReportPdf(
 
   // ==================== 1. TOP HEADER BANNER ====================
   // Deep Navy top banner
-  doc.setFillColor(46, 42, 94); // #2E2A5E
+  doc.setFillColor(46, 42, 94); // #183B56
   doc.rect(0, 0, pageWidth, 28, 'F');
 
   // Terracotta accent bar
-  doc.setFillColor(224, 93, 63); // #E05D3F
+  doc.setFillColor(224, 93, 63); // #0D9488
   doc.rect(0, 28, pageWidth, 2.5, 'F');
 
   // Header Title
@@ -99,7 +99,7 @@ export async function generateVaccinationReportPdf(
       margin: 1,
       width: 120,
       color: {
-        dark: '#2E2A5E',
+        dark: '#183B56',
         light: '#FFFFFF'
       }
     });
@@ -108,9 +108,9 @@ export async function generateVaccinationReportPdf(
   }
 
   // Demographics Box background
-  doc.setFillColor(246, 244, 241); // #F6F4F1
+  doc.setFillColor(246, 244, 241); // #F0F9FF
   doc.roundedRect(marginX, currentY, contentWidth - 36, 32, 2, 2, 'F');
-  doc.setDrawColor(234, 231, 225); // #EAE7E1
+  doc.setDrawColor(234, 231, 225); // #DCEAF0
   doc.roundedRect(marginX, currentY, contentWidth - 36, 32, 2, 2, 'S');
 
   // Demographic labels and values

@@ -408,28 +408,28 @@ export function PatientVaccinationSearchBar({
   return (
     <div className={`space-y-4 ${className}`} id="global-vaccination-search-section">
       {/* Search Bar Container */}
-      <div className="bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#EAE7E1] shadow-xs relative transition-all focus-within:border-[#2E2A5E] focus-within:shadow-md">
+      <div className="bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#DCEAF0] shadow-xs relative transition-all focus-within:border-[#183B56] focus-within:shadow-md">
         
         {/* Top bar with Label & Results Counter */}
         <div className="flex items-center justify-between gap-3 mb-2.5">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#E05D3F] animate-pulse" />
-            <label htmlFor="vaccine-global-search-input" className="text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] flex items-center gap-1.5 cursor-pointer">
+            <span className="w-2 h-2 rounded-full bg-[#0D9488] animate-pulse" />
+            <label htmlFor="vaccine-global-search-input" className="text-xs font-extrabold uppercase tracking-wider text-[#183B56] flex items-center gap-1.5 cursor-pointer">
               <span>Search Vaccination History</span>
             </label>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-[#8A847F]">
+            <span className="text-[11px] font-bold text-[#8399A8]">
               {searchQuery ? (
-                <span className="text-[#2E2A5E]">
-                  Found <strong className="text-[#E05D3F]">{filteredRecords.length}</strong> {filteredRecords.length === 1 ? 'record' : 'records'}
+                <span className="text-[#183B56]">
+                  Found <strong className="text-[#0D9488]">{filteredRecords.length}</strong> {filteredRecords.length === 1 ? 'record' : 'records'}
                 </span>
               ) : (
                 <span>{allRecords.length} total immunization records</span>
               )}
             </span>
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono font-bold text-[#8A847F] bg-[#F6F4F1] border border-[#EAE7E1] rounded-md">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono font-bold text-[#8399A8] bg-[#F0F9FF] border border-[#DCEAF0] rounded-md">
               /
             </kbd>
           </div>
@@ -437,8 +437,8 @@ export function PatientVaccinationSearchBar({
 
         {/* Search Input Box */}
         <div className="relative flex items-center">
-          <div className="absolute left-3.5 text-[#6B6560] pointer-events-none flex items-center justify-center">
-            <Search size={18} className={isFocused ? 'text-[#2E2A5E]' : 'text-[#8A847F]'} />
+          <div className="absolute left-3.5 text-[#688091] pointer-events-none flex items-center justify-center">
+            <Search size={18} className={isFocused ? 'text-[#183B56]' : 'text-[#8399A8]'} />
           </div>
 
           <input
@@ -450,7 +450,7 @@ export function PatientVaccinationSearchBar({
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder="Search by vaccine name (e.g. Rabies, COVID-19, Polio) or date (e.g. Aug 2026, 2021)..."
-            className="w-full pl-10 pr-24 py-3 bg-[#F6F4F1] hover:bg-[#F0EDE8] focus:bg-white text-[#2E2A5E] placeholder-[#8A847F] font-medium text-xs sm:text-sm rounded-2xl border border-[#EAE7E1] focus:border-[#2E2A5E] focus:outline-none transition-all shadow-inner"
+            className="w-full pl-10 pr-24 py-3 bg-[#F0F9FF] hover:bg-[#F0EDE8] focus:bg-white text-[#183B56] placeholder-[#8399A8] font-medium text-xs sm:text-sm rounded-2xl border border-[#DCEAF0] focus:border-[#183B56] focus:outline-none transition-all shadow-inner"
           />
 
           <div className="absolute right-2.5 flex items-center gap-1.5">
@@ -458,7 +458,7 @@ export function PatientVaccinationSearchBar({
               <button
                 type="button"
                 onClick={handleClear}
-                className="p-1.5 text-[#8A847F] hover:text-[#2E2A5E] hover:bg-[#EAE7E1] rounded-xl transition-all cursor-pointer"
+                className="p-1.5 text-[#8399A8] hover:text-[#183B56] hover:bg-[#DCEAF0] rounded-xl transition-all cursor-pointer"
                 title="Clear search query"
               >
                 <X size={16} />
@@ -469,10 +469,10 @@ export function PatientVaccinationSearchBar({
               <button
                 type="button"
                 onClick={onExportPdfClick}
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-extrabold bg-[#2E2A5E] hover:bg-[#201c45] text-white rounded-xl shadow-2xs transition-all cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-extrabold bg-[#183B56] hover:bg-[#122D44] text-white rounded-xl shadow-2xs transition-all cursor-pointer"
                 title="Export vaccination history to official PDF"
               >
-                <FileText size={12} className="text-[#F2A93B]" />
+                <FileText size={12} className="text-[#38BDF8]" />
                 <span>PDF</span>
               </button>
             )}
@@ -480,10 +480,10 @@ export function PatientVaccinationSearchBar({
         </div>
 
         {/* Quick Filter Pills and Suggestions */}
-        <div className="mt-3 pt-3 border-t border-[#EAE7E1] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="mt-3 pt-3 border-t border-[#DCEAF0] flex flex-wrap items-center justify-between gap-2 text-xs">
           {/* Filter Categories */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-[#8A847F] mr-1 hidden sm:inline">Filter:</span>
+            <span className="text-[11px] font-bold text-[#8399A8] mr-1 hidden sm:inline">Filter:</span>
             {[
               { id: 'all', label: 'All Records' },
               { id: 'pep', label: 'Rabies PEP' },
@@ -497,8 +497,8 @@ export function PatientVaccinationSearchBar({
                 onClick={() => setActiveFilter(f.id as any)}
                 className={`px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
                   activeFilter === f.id 
-                    ? 'bg-[#2E2A5E] text-white shadow-xs' 
-                    : 'bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#6B6560]'
+                    ? 'bg-[#183B56] text-white shadow-xs' 
+                    : 'bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#688091]'
                 }`}
               >
                 {f.label}
@@ -508,7 +508,7 @@ export function PatientVaccinationSearchBar({
 
           {/* Quick Search Tag Suggestions */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] font-extrabold uppercase text-[#8A847F] mr-0.5">Try:</span>
+            <span className="text-[10px] font-extrabold uppercase text-[#8399A8] mr-0.5">Try:</span>
             {quickSuggestions.map(s => (
               <button
                 key={s.label}
@@ -516,8 +516,8 @@ export function PatientVaccinationSearchBar({
                 onClick={() => handleSuggestionClick(s.query)}
                 className={`text-[11px] font-medium px-2 py-0.5 rounded-lg border transition-all cursor-pointer ${
                   searchQuery.toLowerCase() === s.query.toLowerCase()
-                    ? 'bg-[#E05D3F] text-white border-[#E05D3F]'
-                    : 'bg-white hover:bg-[#F6F4F1] text-[#6B6560] border-[#EAE7E1]'
+                    ? 'bg-[#0D9488] text-white border-[#0D9488]'
+                    : 'bg-white hover:bg-[#F0F9FF] text-[#688091] border-[#DCEAF0]'
                 }`}
               >
                 {s.label}
@@ -529,19 +529,19 @@ export function PatientVaccinationSearchBar({
 
       {/* Search Results Display Area */}
       {searchQuery || activeFilter !== 'all' ? (
-        <div className="bg-white p-5 sm:p-6 rounded-3xl border-2 border-[#EAE7E1] shadow-xs space-y-4 animate-fadeIn">
+        <div className="bg-white p-5 sm:p-6 rounded-3xl border-2 border-[#DCEAF0] shadow-xs space-y-4 animate-fadeIn">
           {/* Results Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EAE7E1]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DCEAF0]">
             <div>
               <div className="flex items-center gap-2">
-                <span className="bg-[#FEF3F2] text-[#E05D3F] text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-md border border-[#FECDCA]">
+                <span className="bg-[#FEF3F2] text-[#0D9488] text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-md border border-[#FECDCA]">
                   Search Results
                 </span>
-                <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#2E2A5E]">
+                <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#183B56]">
                   {searchQuery ? `Matches for "${searchQuery}"` : `Filtered: ${activeFilter.toUpperCase()}`}
                 </h3>
               </div>
-              <p className="text-xs text-[#6B6560] mt-0.5">
+              <p className="text-xs text-[#688091] mt-0.5">
                 Showing {filteredRecords.length} of {allRecords.length} recorded vaccinations in your health record.
               </p>
             </div>
@@ -551,7 +551,7 @@ export function PatientVaccinationSearchBar({
                 variant="outline"
                 size="sm"
                 onClick={handleClear}
-                className="text-xs font-bold rounded-xl py-1 px-3 border-[#EAE7E1] text-[#6B6560] hover:bg-[#F6F4F1] cursor-pointer"
+                className="text-xs font-bold rounded-xl py-1 px-3 border-[#DCEAF0] text-[#688091] hover:bg-[#F0F9FF] cursor-pointer"
               >
                 Clear Search
               </Button>
@@ -560,9 +560,9 @@ export function PatientVaccinationSearchBar({
                 <Button
                   size="sm"
                   onClick={onExportPdfClick}
-                  className="bg-[#2E2A5E] hover:bg-[#201c45] text-white text-xs font-extrabold rounded-xl py-1 px-3 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-[#183B56] hover:bg-[#122D44] text-white text-xs font-extrabold rounded-xl py-1 px-3 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  <FileText size={13} className="text-[#F2A93B]" />
+                  <FileText size={13} className="text-[#38BDF8]" />
                   <span>Export PDF</span>
                 </Button>
               )}
@@ -580,26 +580,26 @@ export function PatientVaccinationSearchBar({
                 return (
                   <div
                     key={record.id}
-                    className="p-4 sm:p-5 rounded-2xl border-2 border-[#EAE7E1] hover:border-[#2E2A5E] bg-[#FAFAF9] hover:bg-white transition-all shadow-2xs hover:shadow-sm space-y-3 flex flex-col justify-between"
+                    className="p-4 sm:p-5 rounded-2xl border-2 border-[#DCEAF0] hover:border-[#183B56] bg-[#FAFAF9] hover:bg-white transition-all shadow-2xs hover:shadow-sm space-y-3 flex flex-col justify-between"
                   >
                     {/* Top Row: Vaccine Name & Status */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#F6F4F1] text-[#2E2A5E] border border-[#EAE7E1]">
+                          <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#F0F9FF] text-[#183B56] border border-[#DCEAF0]">
                             {record.category}
                           </span>
                           {record.doseNumber && (
-                            <span className="text-[10px] font-bold text-[#E05D3F] bg-[#FEF3F2] px-2 py-0.5 rounded-md">
+                            <span className="text-[10px] font-bold text-[#0D9488] bg-[#FEF3F2] px-2 py-0.5 rounded-md">
                               Dose {record.doseNumber}
                             </span>
                           )}
                         </div>
-                        <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#2E2A5E] leading-tight">
+                        <h4 className="font-heading font-extrabold text-sm sm:text-base text-[#183B56] leading-tight">
                           {record.vaccineName}
                         </h4>
                         {record.brandName && (
-                          <p className="text-xs text-[#6B6560] font-medium">
+                          <p className="text-xs text-[#688091] font-medium">
                             {record.brandName}
                           </p>
                         )}
@@ -607,10 +607,10 @@ export function PatientVaccinationSearchBar({
 
                       {/* Status Badge */}
                       <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 shrink-0 ${
-                        isCompleted ? 'bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9]' :
+                        isCompleted ? 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]' :
                         isDueToday ? 'bg-[#FFFBEB] text-[#D97706] border border-[#FDE68A]' :
                         isOverdue ? 'bg-[#FEF2F2] text-[#B91C1C] border border-[#FCA5A5]' :
-                        'bg-[#F6F4F1] text-[#6B6560] border border-[#EAE7E1]'
+                        'bg-[#F0F9FF] text-[#688091] border border-[#DCEAF0]'
                       }`}>
                         {isCompleted ? <CheckCircle2 size={13} /> :
                          isOverdue ? <AlertTriangle size={13} /> :
@@ -620,43 +620,43 @@ export function PatientVaccinationSearchBar({
                     </div>
 
                     {/* Metadata Pill Grid (Date, Batch, Facility) */}
-                    <div className="bg-white p-3 rounded-xl border border-[#EAE7E1] space-y-1.5 text-xs text-[#6B6560]">
+                    <div className="bg-white p-3 rounded-xl border border-[#DCEAF0] space-y-1.5 text-xs text-[#688091]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold flex items-center gap-1 text-[#2E2A5E]">
-                          <Calendar size={13} className="text-[#E05D3F]" /> Date:
+                        <span className="font-bold flex items-center gap-1 text-[#183B56]">
+                          <Calendar size={13} className="text-[#0D9488]" /> Date:
                         </span>
-                        <span className="font-extrabold text-[#2E2A5E]">
+                        <span className="font-extrabold text-[#183B56]">
                           {record.formattedDate}
                         </span>
                       </div>
 
                       {record.batchNumber && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold flex items-center gap-1 text-[#8A847F]">
+                          <span className="font-bold flex items-center gap-1 text-[#8399A8]">
                             <Tag size={13} /> Batch / Lot:
                           </span>
-                          <span className="font-mono font-bold text-[#2E2A5E]">
+                          <span className="font-mono font-bold text-[#183B56]">
                             {record.batchNumber}
                           </span>
                         </div>
                       )}
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold flex items-center gap-1 text-[#8A847F]">
+                        <span className="font-bold flex items-center gap-1 text-[#8399A8]">
                           <MapPin size={13} /> Facility:
                         </span>
-                        <span className="font-medium text-right text-[#2E2A5E] truncate max-w-[180px]">
+                        <span className="font-medium text-right text-[#183B56] truncate max-w-[180px]">
                           {record.facilityName}
                         </span>
                       </div>
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#EAE7E1]">
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#DCEAF0]">
                       <button
                         type="button"
                         onClick={() => setSelectedRecord(record)}
-                        className="text-xs font-bold text-[#2E2A5E] hover:text-[#E05D3F] flex items-center gap-1 transition-colors cursor-pointer"
+                        className="text-xs font-bold text-[#183B56] hover:text-[#0D9488] flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Info size={13} />
                         <span>View Clinical Details</span>
@@ -672,7 +672,7 @@ export function PatientVaccinationSearchBar({
                         <button
                           type="button"
                           onClick={onExportPdfClick}
-                          className="text-[11px] font-extrabold text-[#1B7A3D] hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-[11px] font-extrabold text-[#047857] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <ShieldCheck size={13} />
                           <span>Verified Certificate</span>
@@ -685,15 +685,15 @@ export function PatientVaccinationSearchBar({
             </div>
           ) : (
             /* Empty State */
-            <div className="text-center py-10 px-4 bg-[#F6F4F1] rounded-2xl border border-dashed border-[#EAE7E1] space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-[#8A847F] mx-auto shadow-2xs">
+            <div className="text-center py-10 px-4 bg-[#F0F9FF] rounded-2xl border border-dashed border-[#DCEAF0] space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-[#8399A8] mx-auto shadow-2xs">
                 <Search size={22} />
               </div>
               <div className="space-y-1 max-w-md mx-auto">
-                <h4 className="font-heading font-extrabold text-base text-[#2E2A5E]">
+                <h4 className="font-heading font-extrabold text-base text-[#183B56]">
                   No vaccination records match &ldquo;{searchQuery}&rdquo;
                 </h4>
-                <p className="text-xs text-[#6B6560]">
+                <p className="text-xs text-[#688091]">
                   Try searching by vaccine name (e.g. <strong>Rabies</strong>, <strong>COVID-19</strong>, <strong>Tetanus</strong>, <strong>Polio</strong>) or by date (e.g. <strong>August 2026</strong>, <strong>2021</strong>, <strong>2008</strong>).
                 </p>
               </div>
@@ -711,7 +711,7 @@ export function PatientVaccinationSearchBar({
                     key={s.label}
                     type="button"
                     onClick={() => handleSuggestionClick(s.query)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-[#EAE7E1] text-[#2E2A5E] hover:border-[#2E2A5E] cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white border border-[#DCEAF0] text-[#183B56] hover:border-[#183B56] cursor-pointer"
                   >
                     Search {s.label}
                   </button>
@@ -738,67 +738,67 @@ export function PatientVaccinationSearchBar({
             {/* Header */}
             <div className="space-y-1 pr-6">
               <div className="flex items-center gap-2">
-                <span className="bg-[#FEF3F2] text-[#E05D3F] text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md border border-[#FECDCA]">
+                <span className="bg-[#FEF3F2] text-[#0D9488] text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md border border-[#FECDCA]">
                   {selectedRecord.category}
                 </span>
                 <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
-                  selectedRecord.status === 'completed' ? 'bg-[#EBF7EE] text-[#1B7A3D]' : 'bg-[#FFFBEB] text-[#D97706]'
+                  selectedRecord.status === 'completed' ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#FFFBEB] text-[#D97706]'
                 }`}>
                   {selectedRecord.statusText}
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#2E2A5E]">
+              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#183B56]">
                 {selectedRecord.vaccineName}
               </h3>
               {selectedRecord.brandName && (
-                <p className="text-xs text-[#6B6560]">
+                <p className="text-xs text-[#688091]">
                   Formulation: {selectedRecord.brandName}
                 </p>
               )}
             </div>
 
             {/* Clinical Specifications Table */}
-            <div className="bg-[#F6F4F1] p-4 sm:p-5 rounded-2xl space-y-3 text-xs sm:text-sm border border-[#EAE7E1]">
-              <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                <span className="text-[#6B6560] font-bold">Dose / Protocol:</span>
-                <span className="font-extrabold text-[#2E2A5E]">{selectedRecord.doseLabel}</span>
+            <div className="bg-[#F0F9FF] p-4 sm:p-5 rounded-2xl space-y-3 text-xs sm:text-sm border border-[#DCEAF0]">
+              <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                <span className="text-[#688091] font-bold">Dose / Protocol:</span>
+                <span className="font-extrabold text-[#183B56]">{selectedRecord.doseLabel}</span>
               </div>
 
-              <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                <span className="text-[#6B6560] font-bold">Administered / Due Date:</span>
-                <span className="font-extrabold text-[#2E2A5E]">{selectedRecord.formattedDate}</span>
+              <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                <span className="text-[#688091] font-bold">Administered / Due Date:</span>
+                <span className="font-extrabold text-[#183B56]">{selectedRecord.formattedDate}</span>
               </div>
 
               {selectedRecord.batchNumber && (
-                <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                  <span className="text-[#6B6560] font-bold">Batch / Lot Number:</span>
-                  <span className="font-mono font-extrabold text-[#2E2A5E]">{selectedRecord.batchNumber}</span>
+                <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                  <span className="text-[#688091] font-bold">Batch / Lot Number:</span>
+                  <span className="font-mono font-extrabold text-[#183B56]">{selectedRecord.batchNumber}</span>
                 </div>
               )}
 
               {selectedRecord.manufacturer && (
-                <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                  <span className="text-[#6B6560] font-bold">Manufacturer:</span>
-                  <span className="font-bold text-[#2E2A5E]">{selectedRecord.manufacturer}</span>
+                <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                  <span className="text-[#688091] font-bold">Manufacturer:</span>
+                  <span className="font-bold text-[#183B56]">{selectedRecord.manufacturer}</span>
                 </div>
               )}
 
-              <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                <span className="text-[#6B6560] font-bold">Facility:</span>
-                <span className="font-bold text-[#2E2A5E] text-right">{selectedRecord.facilityName}</span>
+              <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                <span className="text-[#688091] font-bold">Facility:</span>
+                <span className="font-bold text-[#183B56] text-right">{selectedRecord.facilityName}</span>
               </div>
 
               {selectedRecord.route && (
-                <div className="flex justify-between items-center border-b border-[#EAE7E1] pb-2">
-                  <span className="text-[#6B6560] font-bold">Administration Route:</span>
-                  <span className="font-bold text-[#2E2A5E]">{selectedRecord.route}</span>
+                <div className="flex justify-between items-center border-b border-[#DCEAF0] pb-2">
+                  <span className="text-[#688091] font-bold">Administration Route:</span>
+                  <span className="font-bold text-[#183B56]">{selectedRecord.route}</span>
                 </div>
               )}
 
               {selectedRecord.hash && (
-                <div className="border-b border-[#EAE7E1] pb-2 space-y-1">
-                  <span className="text-[#6B6560] font-bold block">Cryptographic Hash:</span>
-                  <span className="font-mono text-[10px] bg-white p-2 rounded-lg border border-[#EAE7E1] block break-all text-[#2E2A5E]">
+                <div className="border-b border-[#DCEAF0] pb-2 space-y-1">
+                  <span className="text-[#688091] font-bold block">Cryptographic Hash:</span>
+                  <span className="font-mono text-[10px] bg-white p-2 rounded-lg border border-[#DCEAF0] block break-all text-[#183B56]">
                     {selectedRecord.hash}
                   </span>
                 </div>
@@ -806,8 +806,8 @@ export function PatientVaccinationSearchBar({
 
               {selectedRecord.clinicalNotes && (
                 <div className="pt-1 space-y-1">
-                  <span className="text-[#6B6560] font-bold block">Clinical Note:</span>
-                  <p className="text-xs text-[#2E2A5E] leading-relaxed">
+                  <span className="text-[#688091] font-bold block">Clinical Note:</span>
+                  <p className="text-xs text-[#183B56] leading-relaxed">
                     {selectedRecord.clinicalNotes}
                   </p>
                 </div>
@@ -822,9 +822,9 @@ export function PatientVaccinationSearchBar({
                     setSelectedRecord(null);
                     onExportPdfClick();
                   }}
-                  className="flex-1 py-2.5 font-extrabold rounded-xl text-xs flex items-center justify-center gap-2 bg-[#2E2A5E] hover:bg-[#201c45] text-white cursor-pointer shadow-xs"
+                  className="flex-1 py-2.5 font-extrabold rounded-xl text-xs flex items-center justify-center gap-2 bg-[#183B56] hover:bg-[#122D44] text-white cursor-pointer shadow-xs"
                 >
-                  <FileText size={15} className="text-[#F2A93B]" />
+                  <FileText size={15} className="text-[#38BDF8]" />
                   <span>Download Medical PDF</span>
                 </Button>
               )}
@@ -840,7 +840,7 @@ export function PatientVaccinationSearchBar({
               <Button
                 variant="outline"
                 onClick={() => setSelectedRecord(null)}
-                className="px-4 py-2.5 font-bold rounded-xl text-xs border-[#EAE7E1] hover:bg-[#F6F4F1] cursor-pointer"
+                className="px-4 py-2.5 font-bold rounded-xl text-xs border-[#DCEAF0] hover:bg-[#F0F9FF] cursor-pointer"
               >
                 Close
               </Button>

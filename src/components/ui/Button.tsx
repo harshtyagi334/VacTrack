@@ -23,9 +23,9 @@ export function Button({
       className={cn(
         "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none",
         {
-          'bg-[var(--color-primary)] text-white hover:bg-[#c94f33] shadow-sm hover:shadow active:scale-[0.99]': variant === 'primary',
-          'bg-[var(--color-secondary)] text-white hover:bg-[#231f49] shadow-sm hover:shadow active:scale-[0.99]': variant === 'secondary',
-          'border border-[#D9D4CB] bg-white text-[var(--color-secondary)] hover:bg-[var(--color-soft-bg)] hover:border-[#C4BEB3] shadow-sm': variant === 'outline',
+          'bg-[var(--color-primary)] text-white hover:bg-[#0F766E] shadow-sm hover:shadow active:scale-[0.99]': variant === 'primary',
+          'bg-[var(--color-secondary)] text-white hover:bg-[#1E2D3A] shadow-sm hover:shadow active:scale-[0.99]': variant === 'secondary',
+          'border border-[#DCEAF0] bg-white text-[var(--color-secondary)] hover:bg-[var(--color-soft-bg)] hover:border-[#DCEAF0] shadow-sm': variant === 'outline',
           'text-[var(--color-secondary)] hover:bg-[var(--color-soft-bg)]': variant === 'ghost',
           'bg-[var(--color-status-error)] text-white hover:bg-[#991b1b] shadow-sm': variant === 'danger',
           'h-9 px-3.5 text-xs font-semibold': size === 'sm',

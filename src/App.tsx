@@ -9,6 +9,7 @@ import { Login, Signup, ForgotPassword } from './pages/AuthPages';
 import { PatientLayout } from './pages/PatientPages';
 import { ClinicLayout } from './pages/ClinicPages';
 import { PatientPublicVerifyPage } from './pages/PatientPublicVerifyPage';
+import { PatientNearbyHospitals } from './pages/PatientNearbyHospitals';
 import { useAppStore } from './store';
 
 function ProtectedRoute({ children, allowedRole }: { children: React.ReactNode, allowedRole: 'patient' | 'clinic_staff' }) {
@@ -27,6 +28,7 @@ export default function App() {
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
+          <Route path="/emergency-resources" element={<PatientNearbyHospitals />} />
           <Route path="/about" element={<About />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/features" element={<Features />} />

@@ -157,17 +157,17 @@ export function SchemeEligibilityWizard({
   };
 
   const innerContent = (
-    <div className={`bg-white rounded-3xl border-2 border-[#EAE7E1] p-6 sm:p-8 shadow-xs space-y-6 ${isOpen ? 'max-w-4xl w-full max-h-[90vh] overflow-y-auto' : ''}`}>
+    <div className={`bg-white rounded-3xl border-2 border-[#DCEAF0] p-6 sm:p-8 shadow-xs space-y-6 ${isOpen ? 'max-w-4xl w-full max-h-[90vh] overflow-y-auto' : ''}`}>
       {/* Header */}
-      <div className="border-b border-[#EAE7E1] pb-5 flex items-start justify-between gap-4">
+      <div className="border-b border-[#DCEAF0] pb-5 flex items-start justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F6F4F1] text-[#E05D3F] border border-[#EAE7E1] mb-2">
-            <Sparkles size={13} className="text-[#F2A93B]" /> Free Public Eligibility Checker
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F0F9FF] text-[#0D9488] border border-[#DCEAF0] mb-2">
+            <Sparkles size={13} className="text-[#38BDF8]" /> Free Public Eligibility Checker
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-[#2E2A5E]">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-heading font-extrabold text-[#183B56]">
             Find What Government Health Support You May Qualify For
           </h2>
-          <p className="text-xs sm:text-sm text-[#55504D] mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#496477] mt-1 max-w-2xl leading-relaxed">
             Answer 5 simple questions to instantly discover free hospitalization, surgery covers, free rabies/tetanus vaccines, or subsidized medications available to you.
           </p>
         </div>
@@ -175,7 +175,7 @@ export function SchemeEligibilityWizard({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#2E2A5E] font-bold flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-2xl bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#183B56] font-bold flex items-center justify-center shrink-0 cursor-pointer"
           >
             ✕
           </button>
@@ -186,7 +186,7 @@ export function SchemeEligibilityWizard({
       <form onSubmit={handleCalculate} className="space-y-6">
         {/* Question 1: Beneficiary */}
         <div className="space-y-2">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
             1. Who are you checking this healthcare support for?
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -206,11 +206,11 @@ export function SchemeEligibilityWizard({
                 }}
                 className={`p-3 rounded-2xl border text-xs font-bold flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer text-center ${
                   beneficiary === item.id 
-                    ? 'bg-[#2E2A5E] text-white border-[#2E2A5E] shadow-xs' 
-                    : 'bg-[#F6F4F1] text-[#55504D] border-[#EAE7E1] hover:bg-white hover:border-[#E05D3F]/50'
+                    ? 'bg-[#183B56] text-white border-[#183B56] shadow-xs' 
+                    : 'bg-[#F0F9FF] text-[#496477] border-[#DCEAF0] hover:bg-white hover:border-[#0D9488]/50'
                 }`}
               >
-                <item.icon size={18} className={beneficiary === item.id ? 'text-[#F2A93B]' : 'text-[#8A847F]'} />
+                <item.icon size={18} className={beneficiary === item.id ? 'text-[#38BDF8]' : 'text-[#8399A8]'} />
                 <span>{item.label}</span>
               </button>
             ))}
@@ -219,7 +219,7 @@ export function SchemeEligibilityWizard({
 
         {/* Question 2: Age Group */}
         <div className="space-y-2">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
             2. Age of the Person Seeking Care
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -235,12 +235,12 @@ export function SchemeEligibilityWizard({
                 onClick={() => setAgeGroup(item.id as any)}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   ageGroup === item.id 
-                    ? 'bg-[#E05D3F] text-white border-[#E05D3F] shadow-xs' 
-                    : 'bg-[#F6F4F1] text-[#55504D] border-[#EAE7E1] hover:bg-white hover:border-[#E05D3F]/50'
+                    ? 'bg-[#0D9488] text-white border-[#0D9488] shadow-xs' 
+                    : 'bg-[#F0F9FF] text-[#496477] border-[#DCEAF0] hover:bg-white hover:border-[#0D9488]/50'
                 }`}
               >
                 <div className="font-extrabold text-xs">{item.label}</div>
-                <div className={`text-[10px] mt-0.5 ${ageGroup === item.id ? 'text-white/90 font-medium' : 'text-[#8A847F]'}`}>
+                <div className={`text-[10px] mt-0.5 ${ageGroup === item.id ? 'text-white/90 font-medium' : 'text-[#8399A8]'}`}>
                   {item.sub}
                 </div>
               </button>
@@ -250,7 +250,7 @@ export function SchemeEligibilityWizard({
 
         {/* Question 3: Ration Card & Income Tier */}
         <div className="space-y-2">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
             3. Household Ration Card Status in Maharashtra
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -266,12 +266,12 @@ export function SchemeEligibilityWizard({
                 onClick={() => setRationCard(item.id as any)}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   rationCard === item.id 
-                    ? 'bg-[#2E2A5E] text-white border-[#2E2A5E] shadow-xs' 
-                    : 'bg-[#F6F4F1] text-[#55504D] border-[#EAE7E1] hover:bg-white hover:border-[#E05D3F]/50'
+                    ? 'bg-[#183B56] text-white border-[#183B56] shadow-xs' 
+                    : 'bg-[#F0F9FF] text-[#496477] border-[#DCEAF0] hover:bg-white hover:border-[#0D9488]/50'
                 }`}
               >
                 <div className="font-extrabold text-xs">{item.title}</div>
-                <div className={`text-[10px] mt-0.5 ${rationCard === item.id ? 'text-[#F2A93B]' : 'text-[#8A847F]'}`}>
+                <div className={`text-[10px] mt-0.5 ${rationCard === item.id ? 'text-[#38BDF8]' : 'text-[#8399A8]'}`}>
                   {item.note}
                 </div>
               </button>
@@ -281,7 +281,7 @@ export function SchemeEligibilityWizard({
 
         {/* Question 4: Primary Healthcare Need */}
         <div className="space-y-2">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
             4. What is your current healthcare requirement?
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -299,11 +299,11 @@ export function SchemeEligibilityWizard({
                 className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                   healthNeed === item.id 
                     ? 'bg-[#FEF7EC] text-[#92400E] border-[#FDE68A] shadow-xs ring-1 ring-[#D97706]' 
-                    : 'bg-[#F6F4F1] text-[#55504D] border-[#EAE7E1] hover:bg-white'
+                    : 'bg-[#F0F9FF] text-[#496477] border-[#DCEAF0] hover:bg-white'
                 }`}
               >
-                <div className="font-extrabold text-xs text-[#2E2A5E]">{item.title}</div>
-                <div className="text-[11px] text-[#6B6560] mt-0.5">{item.desc}</div>
+                <div className="font-extrabold text-xs text-[#183B56]">{item.title}</div>
+                <div className="text-[11px] text-[#688091] mt-0.5">{item.desc}</div>
               </button>
             ))}
           </div>
@@ -311,7 +311,7 @@ export function SchemeEligibilityWizard({
 
         {/* Question 5: State / Residence */}
         <div className="space-y-2">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
             5. Current State of Residence
           </label>
           <div className="grid grid-cols-2 gap-3 max-w-md">
@@ -325,8 +325,8 @@ export function SchemeEligibilityWizard({
                 onClick={() => setResidence(item.id as any)}
                 className={`p-3 rounded-2xl border text-xs font-bold text-center transition-all cursor-pointer ${
                   residence === item.id 
-                    ? 'bg-[#2E2A5E] text-white border-[#2E2A5E] shadow-xs' 
-                    : 'bg-[#F6F4F1] text-[#55504D] border-[#EAE7E1] hover:bg-white'
+                    ? 'bg-[#183B56] text-white border-[#183B56] shadow-xs' 
+                    : 'bg-[#F0F9FF] text-[#496477] border-[#DCEAF0] hover:bg-white'
                 }`}
               >
                 {item.label}
@@ -339,9 +339,9 @@ export function SchemeEligibilityWizard({
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
           <Button
             type="submit"
-            className="w-full sm:w-auto px-8 py-3 bg-[#E05D3F] hover:bg-[#c94f33] text-white text-xs font-extrabold rounded-2xl shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3 bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-extrabold rounded-2xl shadow-xs flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles size={15} className="text-[#F2A93B]" />
+            <Sparkles size={15} className="text-[#38BDF8]" />
             <span>Discover Matching Schemes Now</span>
             <ArrowRight size={15} />
           </Button>
@@ -350,7 +350,7 @@ export function SchemeEligibilityWizard({
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs font-bold text-[#8A847F] hover:text-[#2E2A5E] flex items-center gap-1.5 px-4 py-2 rounded-xl transition-colors cursor-pointer"
+              className="text-xs font-bold text-[#8399A8] hover:text-[#183B56] flex items-center gap-1.5 px-4 py-2 rounded-xl transition-colors cursor-pointer"
             >
               <RotateCcw size={13} />
               <span>Reset Filters</span>
@@ -361,20 +361,20 @@ export function SchemeEligibilityWizard({
 
       {/* RESULTS DISPLAY */}
       {hasCalculated && (
-        <div className="pt-6 border-t-2 border-[#EAE7E1] space-y-6 animate-in fade-in zoom-in-95 duration-200">
+        <div className="pt-6 border-t-2 border-[#DCEAF0] space-y-6 animate-in fade-in zoom-in-95 duration-200">
           {/* Result Banner */}
-          <div className="bg-gradient-to-r from-[#2E2A5E] to-[#1F1C42] text-white p-6 sm:p-7 rounded-3xl shadow-sm space-y-3 relative overflow-hidden">
-            <div className="absolute right-0 top-0 w-48 h-48 bg-[#E05D3F]/20 rounded-full blur-2xl pointer-events-none" />
+          <div className="bg-gradient-to-r from-[#183B56] to-[#1F1C42] text-white p-6 sm:p-7 rounded-3xl shadow-sm space-y-3 relative overflow-hidden">
+            <div className="absolute right-0 top-0 w-48 h-48 bg-[#0D9488]/20 rounded-full blur-2xl pointer-events-none" />
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
               <div>
-                <span className="bg-[#1B7A3D]/40 text-[#86EFAC] border border-[#86EFAC]/30 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                <span className="bg-[#047857]/40 text-[#86EFAC] border border-[#86EFAC]/30 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                   <CheckCircle2 size={12} /> Calculation Complete
                 </span>
                 <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-white mt-1.5">
                   You Have {matchedResults.length} Matched Government Health Schemes
                 </h3>
-                <p className="text-xs sm:text-sm text-[#D9D4CB] max-w-xl mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#DCEAF0] max-w-xl mt-1 leading-relaxed">
                   Based on your profile, you are eligible for up to <strong>₹5,00,000</strong> in free annual cashless treatment, zero-cost emergency vaccines, and major surgical covers.
                 </p>
               </div>
@@ -382,18 +382,18 @@ export function SchemeEligibilityWizard({
               <button
                 type="button"
                 onClick={onJumpToHospitalDirectory}
-                className="bg-[#E05D3F] hover:bg-[#c94f33] text-white text-xs font-extrabold px-5 py-3 rounded-2xl shrink-0 transition-colors shadow-xs cursor-pointer"
+                className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-extrabold px-5 py-3 rounded-2xl shrink-0 transition-colors shadow-xs cursor-pointer"
               >
                 View Empanelled Pune Hospitals →
               </button>
             </div>
 
             {/* Helpline quick tip */}
-            <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F2A93B]">
+            <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#38BDF8]">
               <span className="flex items-center gap-1 font-bold">
                 <Phone size={13} /> Official National Ayushman Helpline: 14555 (Toll-Free 24x7)
               </span>
-              <span className="text-[11px] text-[#D9D4CB]">
+              <span className="text-[11px] text-[#DCEAF0]">
                 Zero registration fees • No middlemen required
               </span>
             </div>
@@ -401,7 +401,7 @@ export function SchemeEligibilityWizard({
 
           {/* Matched Scheme Cards */}
           <div className="space-y-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#2E2A5E]">
+            <h4 className="text-xs font-extrabold uppercase tracking-widest text-[#183B56]">
               Recommended Schemes for Your Household
             </h4>
 
@@ -409,69 +409,69 @@ export function SchemeEligibilityWizard({
               {matchedResults.map(({ scheme, matchReason, matchStrength }) => (
                 <div
                   key={scheme.id}
-                  className="bg-white rounded-3xl border-2 border-[#EAE7E1] hover:border-[#E05D3F] p-6 shadow-xs flex flex-col justify-between space-y-4 transition-all"
+                  className="bg-white rounded-3xl border-2 border-[#DCEAF0] hover:border-[#0D9488] p-6 shadow-xs flex flex-col justify-between space-y-4 transition-all"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase ${
                         matchStrength === 'guaranteed'
-                          ? 'bg-[#EBF7EE] text-[#1B7A3D] border border-[#C8E6C9]'
+                          ? 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]'
                           : 'bg-[#FEF7EC] text-[#D97706] border border-[#FDE68A]'
                       }`}>
                         {matchStrength === 'guaranteed' ? '★ Guaranteed 100% Match' : '✓ Strong Profile Match'}
                       </span>
 
-                      <span className="text-[10px] font-extrabold text-[#8A847F] uppercase">
+                      <span className="text-[10px] font-extrabold text-[#8399A8] uppercase">
                         {scheme.categoryLabel}
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-lg font-heading font-extrabold text-[#2E2A5E]">
+                      <h4 className="text-lg font-heading font-extrabold text-[#183B56]">
                         {scheme.name}
                       </h4>
-                      <p className="text-xs text-[#8A847F] mt-0.5">
+                      <p className="text-xs text-[#8399A8] mt-0.5">
                         {scheme.fullName}
                       </p>
                     </div>
 
                     {/* Coverage Amount Callout */}
-                    <div className="bg-[#F6F4F1] p-3.5 rounded-2xl border border-[#EAE7E1] flex items-center justify-between">
+                    <div className="bg-[#F0F9FF] p-3.5 rounded-2xl border border-[#DCEAF0] flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] font-extrabold uppercase text-[#8A847F] block">
+                        <span className="text-[10px] font-extrabold uppercase text-[#8399A8] block">
                           Coverage Benefit
                         </span>
-                        <span className="text-xl font-black text-[#E05D3F]">
+                        <span className="text-xl font-black text-[#0D9488]">
                           {scheme.coverageAmount}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-[#2E2A5E] bg-white px-2.5 py-1 rounded-xl border border-[#EAE7E1]">
+                      <span className="text-xs font-bold text-[#183B56] bg-white px-2.5 py-1 rounded-xl border border-[#DCEAF0]">
                         {scheme.badge}
                       </span>
                     </div>
 
                     {/* Match Reason Box */}
                     <div className="p-3 bg-[#FEF3F2] rounded-xl border border-[#FECDCA] text-xs text-[#991B1B] leading-relaxed flex items-start gap-2">
-                      <CheckCircle2 size={15} className="text-[#E05D3F] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={15} className="text-[#0D9488] shrink-0 mt-0.5" />
                       <span><strong>Why you qualify:</strong> {matchReason}</span>
                     </div>
 
                     {/* Quick highlights */}
-                    <ul className="space-y-1 text-xs text-[#55504D]">
+                    <ul className="space-y-1 text-xs text-[#496477]">
                       {scheme.highlights.slice(0, 2).map((hl, i) => (
                         <li key={i} className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#E05D3F] shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] shrink-0" />
                           <span>{hl}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-3 border-t border-[#EAE7E1] flex items-center justify-between gap-3">
+                  <div className="pt-3 border-t border-[#DCEAF0] flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => onViewSchemeDetails && onViewSchemeDetails(scheme)}
-                      className="text-xs font-extrabold text-[#E05D3F] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-extrabold text-[#0D9488] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>Read How to Claim</span>
                       <ArrowRight size={13} />
@@ -481,7 +481,7 @@ export function SchemeEligibilityWizard({
                       href={scheme.officialWebsite}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-bold text-[#6B6560] hover:text-[#2E2A5E] flex items-center gap-1"
+                      className="text-xs font-bold text-[#688091] hover:text-[#183B56] flex items-center gap-1"
                     >
                       <span>Official Portal</span>
                       <ArrowRight size={12} className="-rotate-45" />

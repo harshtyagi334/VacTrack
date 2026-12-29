@@ -132,23 +132,23 @@ export function PatientNotificationCenter() {
       
       {/* Toast notification */}
       {successToast && (
-        <div className="fixed top-20 right-4 z-50 bg-[#2E2A5E] text-white px-5 py-3 rounded-2xl shadow-xl border border-white/20 text-sm font-bold flex items-center gap-2 animate-bounce">
+        <div className="fixed top-20 right-4 z-50 bg-[#183B56] text-white px-5 py-3 rounded-2xl shadow-xl border border-white/20 text-sm font-bold flex items-center gap-2 animate-bounce">
           <CheckCircle2 size={18} className="text-[#10B981]" />
           <span>{successToast}</span>
         </div>
       )}
 
       {/* Header Banner */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#EAE7E1] shadow-xs space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#DCEAF0] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F6F4F1] text-[#E05D3F] mb-2 border border-[#EAE7E1]">
-              <Bell size={13} className="text-[#E05D3F]" /> Smart Profile-Driven Immunization Reminders
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#F0F9FF] text-[#0D9488] mb-2 border border-[#DCEAF0]">
+              <Bell size={13} className="text-[#0D9488]" /> Smart Profile-Driven Immunization Reminders
             </div>
-            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E]">
+            <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56]">
               Vaccination Reminders & Alerts
             </h1>
-            <p className="text-[#6B6560] text-xs sm:text-sm mt-1">
+            <p className="text-[#688091] text-xs sm:text-sm mt-1">
               Personalized alerts dynamically generated from your age, animal exposure history, health record allergies, and routine booster intervals.
             </p>
           </div>
@@ -157,39 +157,39 @@ export function PatientNotificationCenter() {
             <Button 
               onClick={triggerScan} 
               variant="outline" 
-              className="flex items-center gap-2 rounded-xl text-xs font-extrabold border-[#EAE7E1] hover:bg-[#F6F4F1]"
+              className="flex items-center gap-2 rounded-xl text-xs font-extrabold border-[#DCEAF0] hover:bg-[#F0F9FF]"
               disabled={isScanning}
             >
-              <RefreshCw size={14} className={isScanning ? "animate-spin text-[#E05D3F]" : "text-[#2E2A5E]"} />
+              <RefreshCw size={14} className={isScanning ? "animate-spin text-[#0D9488]" : "text-[#183B56]"} />
               <span>{isScanning ? 'Evaluating Profile...' : 'Scan Profile Reminders'}</span>
             </Button>
           </div>
         </div>
 
         {/* Patient Profile Evaluation Factor Strip */}
-        <div className="pt-4 border-t border-[#EAE7E1] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="bg-[#F6F4F1] p-3 rounded-xl border border-[#EAE7E1]">
-            <span className="text-[#8A847F] text-[10px] font-bold uppercase tracking-wider block">Age & Demographic</span>
-            <span className="font-extrabold text-[#2E2A5E] text-xs block mt-0.5">22 Years (02 Apr 2004)</span>
-            <span className="text-[10px] text-[#1B7A3D] font-medium">Adult Schedule Active</span>
+        <div className="pt-4 border-t border-[#DCEAF0] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div className="bg-[#F0F9FF] p-3 rounded-xl border border-[#DCEAF0]">
+            <span className="text-[#8399A8] text-[10px] font-bold uppercase tracking-wider block">Age & Demographic</span>
+            <span className="font-extrabold text-[#183B56] text-xs block mt-0.5">22 Years (02 Apr 2004)</span>
+            <span className="text-[10px] text-[#047857] font-medium">Adult Schedule Active</span>
           </div>
 
-          <div className="bg-[#F6F4F1] p-3 rounded-xl border border-[#EAE7E1]">
-            <span className="text-[#8A847F] text-[10px] font-bold uppercase tracking-wider block">Active Exposure</span>
-            <span className="font-extrabold text-[#E05D3F] text-xs block mt-0.5">Category III Animal Bite</span>
-            <span className="text-[10px] text-[#6B6560] font-medium">17 Aug 2026 • Essen Protocol</span>
+          <div className="bg-[#F0F9FF] p-3 rounded-xl border border-[#DCEAF0]">
+            <span className="text-[#8399A8] text-[10px] font-bold uppercase tracking-wider block">Active Exposure</span>
+            <span className="font-extrabold text-[#0D9488] text-xs block mt-0.5">Category III Animal Bite</span>
+            <span className="text-[10px] text-[#688091] font-medium">17 Aug 2026 • Essen Protocol</span>
           </div>
 
-          <div className="bg-[#F6F4F1] p-3 rounded-xl border border-[#EAE7E1]">
-            <span className="text-[#8A847F] text-[10px] font-bold uppercase tracking-wider block">Allergy Caution</span>
+          <div className="bg-[#F0F9FF] p-3 rounded-xl border border-[#DCEAF0]">
+            <span className="text-[#8399A8] text-[10px] font-bold uppercase tracking-wider block">Allergy Caution</span>
             <span className="font-extrabold text-[#D97706] text-xs block mt-0.5">Penicillin Recorded</span>
-            <span className="text-[10px] text-[#6B6560] font-medium">Flagged on clinic slips</span>
+            <span className="text-[10px] text-[#688091] font-medium">Flagged on clinic slips</span>
           </div>
 
-          <div className="bg-[#F6F4F1] p-3 rounded-xl border border-[#EAE7E1]">
-            <span className="text-[#8A847F] text-[10px] font-bold uppercase tracking-wider block">Assigned Center</span>
-            <span className="font-extrabold text-[#2E2A5E] text-xs block mt-0.5">Shivajinagar Emergency</span>
-            <span className="text-[10px] text-[#1B7A3D] font-medium">24x7 Antivenom & PEP</span>
+          <div className="bg-[#F0F9FF] p-3 rounded-xl border border-[#DCEAF0]">
+            <span className="text-[#8399A8] text-[10px] font-bold uppercase tracking-wider block">Assigned Center</span>
+            <span className="font-extrabold text-[#183B56] text-xs block mt-0.5">Shivajinagar Emergency</span>
+            <span className="text-[10px] text-[#047857] font-medium">24x7 Antivenom & PEP</span>
           </div>
         </div>
       </div>
@@ -200,13 +200,13 @@ export function PatientNotificationCenter() {
           onClick={() => { setActiveTab('reminders'); setFilterUrgency('all'); }}
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             activeTab === 'reminders' && filterUrgency === 'all'
-              ? 'bg-white border-[#2E2A5E] shadow-sm'
-              : 'bg-white border-[#EAE7E1] hover:border-[#2E2A5E]'
+              ? 'bg-white border-[#183B56] shadow-sm'
+              : 'bg-white border-[#DCEAF0] hover:border-[#183B56]'
           }`}
         >
-          <span className="text-xs text-[#8A847F] font-bold uppercase tracking-wider block">Total Reminders</span>
-          <span className="text-2xl font-extrabold text-[#2E2A5E] mt-1 block">{reminders.length}</span>
-          <span className="text-[10px] text-[#6B6560] font-medium">Across active & routine</span>
+          <span className="text-xs text-[#8399A8] font-bold uppercase tracking-wider block">Total Reminders</span>
+          <span className="text-2xl font-extrabold text-[#183B56] mt-1 block">{reminders.length}</span>
+          <span className="text-[10px] text-[#688091] font-medium">Across active & routine</span>
         </button>
 
         <button
@@ -214,7 +214,7 @@ export function PatientNotificationCenter() {
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             activeTab === 'reminders' && filterUrgency === 'critical'
               ? 'bg-[#FEF2F2] border-[#B91C1C] shadow-sm'
-              : 'bg-white border-[#EAE7E1] hover:border-[#B91C1C]'
+              : 'bg-white border-[#DCEAF0] hover:border-[#B91C1C]'
           }`}
         >
           <span className="text-xs text-[#B91C1C] font-bold uppercase tracking-wider block">Critical / Due Today</span>
@@ -227,12 +227,12 @@ export function PatientNotificationCenter() {
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             activeTab === 'reminders' && filterUrgency === 'upcoming'
               ? 'bg-[#FFFBEB] border-[#D97706] shadow-sm'
-              : 'bg-white border-[#EAE7E1] hover:border-[#D97706]'
+              : 'bg-white border-[#DCEAF0] hover:border-[#D97706]'
           }`}
         >
           <span className="text-xs text-[#B45309] font-bold uppercase tracking-wider block">Upcoming Doses</span>
           <span className="text-2xl font-extrabold text-[#B45309] mt-1 block">{upcomingCount}</span>
-          <span className="text-[10px] text-[#6B6560] font-medium">Next 14 days schedule</span>
+          <span className="text-[10px] text-[#688091] font-medium">Next 14 days schedule</span>
         </button>
 
         <button
@@ -240,24 +240,24 @@ export function PatientNotificationCenter() {
           className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
             activeTab === 'logs'
               ? 'bg-[#F0FDF4] border-[#15803D] shadow-sm'
-              : 'bg-white border-[#EAE7E1] hover:border-[#15803D]'
+              : 'bg-white border-[#DCEAF0] hover:border-[#15803D]'
           }`}
         >
           <span className="text-xs text-[#15803D] font-bold uppercase tracking-wider block">Dispatched Logs</span>
           <span className="text-2xl font-extrabold text-[#15803D] mt-1 block">{(dispatchedLogs || []).length}</span>
-          <span className="text-[10px] text-[#6B6560] font-medium">SMS, WhatsApp & Email</span>
+          <span className="text-[10px] text-[#688091] font-medium">SMS, WhatsApp & Email</span>
         </button>
       </div>
 
       {/* Primary Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE7E1] pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCEAF0] pb-2">
         <div className="flex items-center gap-1.5 overflow-x-auto">
           <button
             onClick={() => setActiveTab('reminders')}
             className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'reminders'
-                ? 'bg-[#E05D3F] text-white shadow-xs'
-                : 'bg-white text-[#6B6560] hover:bg-[#F6F4F1] border border-[#EAE7E1]'
+                ? 'bg-[#0D9488] text-white shadow-xs'
+                : 'bg-white text-[#688091] hover:bg-[#F0F9FF] border border-[#DCEAF0]'
             }`}
           >
             <Clock size={15} />
@@ -268,8 +268,8 @@ export function PatientNotificationCenter() {
             onClick={() => setActiveTab('logs')}
             className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'logs'
-                ? 'bg-[#E05D3F] text-white shadow-xs'
-                : 'bg-white text-[#6B6560] hover:bg-[#F6F4F1] border border-[#EAE7E1]'
+                ? 'bg-[#0D9488] text-white shadow-xs'
+                : 'bg-white text-[#688091] hover:bg-[#F0F9FF] border border-[#DCEAF0]'
             }`}
           >
             <Smartphone size={15} />
@@ -280,8 +280,8 @@ export function PatientNotificationCenter() {
             onClick={() => setActiveTab('preferences')}
             className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'preferences'
-                ? 'bg-[#E05D3F] text-white shadow-xs'
-                : 'bg-white text-[#6B6560] hover:bg-[#F6F4F1] border border-[#EAE7E1]'
+                ? 'bg-[#0D9488] text-white shadow-xs'
+                : 'bg-white text-[#688091] hover:bg-[#F0F9FF] border border-[#DCEAF0]'
             }`}
           >
             <Sliders size={15} />
@@ -291,15 +291,15 @@ export function PatientNotificationCenter() {
 
         {activeTab === 'reminders' && (
           <div className="flex items-center gap-1 text-xs">
-            <span className="text-[#8A847F] text-[11px] font-bold mr-1">Filter:</span>
+            <span className="text-[#8399A8] text-[11px] font-bold mr-1">Filter:</span>
             {(['all', 'critical', 'upcoming', 'boosters'] as const).map(flt => (
               <button
                 key={flt}
                 onClick={() => setFilterUrgency(flt)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize transition-all cursor-pointer ${
                   filterUrgency === flt
-                    ? 'bg-[#2E2A5E] text-white'
-                    : 'bg-white text-[#6B6560] border border-[#EAE7E1] hover:bg-[#F6F4F1]'
+                    ? 'bg-[#183B56] text-white'
+                    : 'bg-white text-[#688091] border border-[#DCEAF0] hover:bg-[#F0F9FF]'
                 }`}
               >
                 {flt}
@@ -322,37 +322,37 @@ export function PatientNotificationCenter() {
                 className={`bg-white rounded-2xl border-2 p-5 sm:p-6 transition-all shadow-2xs relative ${
                   isOverdue ? 'border-[#FCA5A5] bg-[#FEF2F2]/30' :
                   isDueToday ? 'border-[#FCD34D] bg-[#FFFBEB]/30' :
-                  'border-[#EAE7E1] hover:border-[#2E2A5E]'
+                  'border-[#DCEAF0] hover:border-[#183B56]'
                 }`}
               >
                 {/* Top Badge & Time Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     {getUrgencyBadge(rem.urgency, rem.status)}
-                    <span className="text-xs font-bold text-[#8A847F] bg-[#F6F4F1] px-2.5 py-0.5 rounded-md border border-[#EAE7E1]">
+                    <span className="text-xs font-bold text-[#8399A8] bg-[#F0F9FF] px-2.5 py-0.5 rounded-md border border-[#DCEAF0]">
                       {rem.badgeText || rem.vaccineName}
                     </span>
                   </div>
 
-                  <div className="text-xs font-extrabold text-[#2E2A5E] flex items-center gap-1.5">
-                    <Calendar size={13} className="text-[#E05D3F]" />
+                  <div className="text-xs font-extrabold text-[#183B56] flex items-center gap-1.5">
+                    <Calendar size={13} className="text-[#0D9488]" />
                     <span>Scheduled: {rem.dueDateFormatted}</span>
                   </div>
                 </div>
 
                 {/* Title & Message */}
-                <h3 className="text-lg font-bold text-[#2E2A5E] font-heading">
+                <h3 className="text-lg font-bold text-[#183B56] font-heading">
                   {rem.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#6B6560] mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#688091] mt-1 leading-relaxed">
                   {rem.message}
                 </p>
 
                 {/* Explicit Profile Data Basis Callout */}
-                <div className="mt-3 bg-[#F6F4F1] p-3 rounded-xl border border-[#EAE7E1] flex items-start gap-2.5 text-xs">
-                  <User size={15} className="text-[#E05D3F] shrink-0 mt-0.5" />
+                <div className="mt-3 bg-[#F0F9FF] p-3 rounded-xl border border-[#DCEAF0] flex items-start gap-2.5 text-xs">
+                  <User size={15} className="text-[#0D9488] shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-extrabold text-[#2E2A5E] block text-[11px] uppercase tracking-wider">
+                    <span className="font-extrabold text-[#183B56] block text-[11px] uppercase tracking-wider">
                       Triggered By Patient Profile Data:
                     </span>
                     <p className="text-[#4B5563] text-xs font-medium mt-0.5">
@@ -362,22 +362,22 @@ export function PatientNotificationCenter() {
                 </div>
 
                 {/* Facility & Location Info */}
-                <div className="mt-3 pt-3 border-t border-[#EAE7E1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2 text-[#6B6560]">
-                    <MapPin size={14} className="text-[#E05D3F] shrink-0" />
-                    <span className="font-bold text-[#2E2A5E]">{rem.recommendedFacilityName}</span>
-                    <span className="hidden sm:inline text-[#8A847F]">• {rem.recommendedFacilityPhone}</span>
+                <div className="mt-3 pt-3 border-t border-[#DCEAF0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2 text-[#688091]">
+                    <MapPin size={14} className="text-[#0D9488] shrink-0" />
+                    <span className="font-bold text-[#183B56]">{rem.recommendedFacilityName}</span>
+                    <span className="hidden sm:inline text-[#8399A8]">• {rem.recommendedFacilityPhone}</span>
                   </div>
 
                   {rem.appointmentId && (
-                    <span className="text-[#1B7A3D] font-extrabold flex items-center gap-1 bg-[#F0FDF4] px-2 py-0.5 rounded border border-[#BBF7D0]">
+                    <span className="text-[#047857] font-extrabold flex items-center gap-1 bg-[#F0FDF4] px-2 py-0.5 rounded border border-[#BBF7D0]">
                       <CheckCircle2 size={12} /> Appointment Confirmed
                     </span>
                   )}
                 </div>
 
                 {/* Interactive Actions & Simulation Triggers */}
-                <div className="mt-4 pt-3 border-t border-[#EAE7E1] flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-4 pt-3 border-t border-[#DCEAF0] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {rem.suggestedAction === 'visit_er' ? (
                       <Link to="/patient/emergency">
@@ -387,14 +387,14 @@ export function PatientNotificationCenter() {
                       </Link>
                     ) : rem.suggestedAction === 'book_appointment' ? (
                       <Link to="/patient/appointments">
-                        <Button size="sm" className="bg-[#E05D3F] hover:bg-[#c94f33] text-white text-xs font-extrabold rounded-xl px-4 py-2 shadow-xs">
+                        <Button size="sm" className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-extrabold rounded-xl px-4 py-2 shadow-xs">
                           Book Clinic Slot →
                         </Button>
                       </Link>
                     ) : (
                       <Link to="/patient/qr">
-                        <Button size="sm" variant="outline" className="text-xs font-extrabold rounded-xl border-[#2E2A5E] text-[#2E2A5E] hover:bg-[#F6F4F1]">
-                          View Verified QR Record
+                        <Button size="sm" variant="outline" className="text-xs font-extrabold rounded-xl border-[#183B56] text-[#183B56] hover:bg-[#F0F9FF]">
+                          View My Health Card
                         </Button>
                       </Link>
                     )}
@@ -406,7 +406,7 @@ export function PatientNotificationCenter() {
                         setSuccessToast('Reminder snoozed for 2 days.');
                         setTimeout(() => setSuccessToast(null), 3000);
                       }}
-                      className="px-2.5 py-1.5 rounded-xl border border-[#EAE7E1] hover:bg-[#F6F4F1] text-[11px] font-bold text-[#6B6560] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-xl border border-[#DCEAF0] hover:bg-[#F0F9FF] text-[11px] font-bold text-[#688091] cursor-pointer"
                       title="Snooze reminder for 2 days"
                     >
                       Snooze 2d
@@ -414,7 +414,7 @@ export function PatientNotificationCenter() {
 
                     <button
                       onClick={() => dismissReminder(rem.id)}
-                      className="px-2.5 py-1.5 rounded-xl border border-[#EAE7E1] hover:bg-[#F6F4F1] text-[11px] font-bold text-[#8A847F] cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-xl border border-[#DCEAF0] hover:bg-[#F0F9FF] text-[11px] font-bold text-[#8399A8] cursor-pointer"
                       title="Dismiss this reminder"
                     >
                       Dismiss
@@ -423,7 +423,7 @@ export function PatientNotificationCenter() {
 
                   {/* Channel Test Dispatch Buttons */}
                   <div className="flex items-center gap-1.5 text-[11px]">
-                    <span className="text-[#8A847F] font-bold hidden sm:inline">Simulate Alert:</span>
+                    <span className="text-[#8399A8] font-bold hidden sm:inline">Simulate Alert:</span>
                     <button
                       onClick={() => handleTestDispatch(rem, 'whatsapp')}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#25D366]/10 text-[#075E54] hover:bg-[#25D366]/20 font-extrabold border border-[#25D366]/30 transition-colors cursor-pointer"
@@ -434,7 +434,7 @@ export function PatientNotificationCenter() {
 
                     <button
                       onClick={() => handleTestDispatch(rem, 'sms')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#2E2A5E]/5 text-[#2E2A5E] hover:bg-[#2E2A5E]/15 font-extrabold border border-[#2E2A5E]/20 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#183B56]/5 text-[#183B56] hover:bg-[#183B56]/15 font-extrabold border border-[#183B56]/20 transition-colors cursor-pointer"
                       title="Simulate Mobile SMS Dispatch"
                     >
                       <Smartphone size={12} /> SMS
@@ -454,10 +454,10 @@ export function PatientNotificationCenter() {
           })}
 
           {filteredReminders.length === 0 && (
-            <div className="bg-white p-8 rounded-3xl border-2 border-[#EAE7E1] text-center space-y-3">
-              <CheckCircle2 size={36} className="text-[#1B7A3D] mx-auto" />
-              <h3 className="text-lg font-bold text-[#2E2A5E]">No Reminders In This Category</h3>
-              <p className="text-xs text-[#6B6560] max-w-md mx-auto">
+            <div className="bg-white p-8 rounded-3xl border-2 border-[#DCEAF0] text-center space-y-3">
+              <CheckCircle2 size={36} className="text-[#047857] mx-auto" />
+              <h3 className="text-lg font-bold text-[#183B56]">No Reminders In This Category</h3>
+              <p className="text-xs text-[#688091] max-w-md mx-auto">
                 All profile-evaluated vaccination requirements for this filter are currently up to date.
               </p>
               <Button onClick={() => setFilterUrgency('all')} variant="outline" size="sm" className="rounded-xl text-xs font-bold mt-2">
@@ -471,17 +471,17 @@ export function PatientNotificationCenter() {
       {/* TAB 2: DISPATCHED MESSAGES LOG */}
       {activeTab === 'logs' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#EAE7E1]">
+          <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#DCEAF0]">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#8A847F]">Filter Log Channel:</span>
+              <span className="text-xs font-bold text-[#8399A8]">Filter Log Channel:</span>
               {(['all', 'whatsapp', 'sms', 'email'] as const).map(ch => (
                 <button
                   key={ch}
                   onClick={() => setLogChannelFilter(ch)}
                   className={`px-3 py-1 rounded-lg text-xs font-bold capitalize transition-all cursor-pointer ${
                     logChannelFilter === ch 
-                      ? 'bg-[#2E2A5E] text-white' 
-                      : 'bg-[#F6F4F1] text-[#6B6560] hover:bg-[#EAE7E1]'
+                      ? 'bg-[#183B56] text-white' 
+                      : 'bg-[#F0F9FF] text-[#688091] hover:bg-[#DCEAF0]'
                   }`}
                 >
                   {ch}
@@ -501,7 +501,7 @@ export function PatientNotificationCenter() {
             {filteredLogs.map((log) => {
               if (log.channel === 'whatsapp') {
                 return (
-                  <div key={log.id} className="bg-white rounded-2xl border-2 border-[#EAE7E1] overflow-hidden shadow-2xs">
+                  <div key={log.id} className="bg-white rounded-2xl border-2 border-[#DCEAF0] overflow-hidden shadow-2xs">
                     {/* WhatsApp Header Bar */}
                     <div className="bg-[#075E54] text-white px-4 py-2.5 flex items-center justify-between text-xs font-bold">
                       <div className="flex items-center gap-2">
@@ -525,7 +525,7 @@ export function PatientNotificationCenter() {
                         <div className="text-[#374151] whitespace-pre-line leading-relaxed font-sans">
                           {log.body}
                         </div>
-                        <div className="text-[10px] text-[#8A847F] text-right font-medium">
+                        <div className="text-[10px] text-[#8399A8] text-right font-medium">
                           Delivered • End-to-end encrypted
                         </div>
                       </div>
@@ -549,61 +549,61 @@ export function PatientNotificationCenter() {
 
               if (log.channel === 'sms') {
                 return (
-                  <div key={log.id} className="bg-white rounded-2xl border-2 border-[#EAE7E1] p-4 sm:p-5 shadow-2xs space-y-2">
-                    <div className="flex items-center justify-between text-xs border-b border-[#EAE7E1] pb-2">
+                  <div key={log.id} className="bg-white rounded-2xl border-2 border-[#DCEAF0] p-4 sm:p-5 shadow-2xs space-y-2">
+                    <div className="flex items-center justify-between text-xs border-b border-[#DCEAF0] pb-2">
                       <div className="flex items-center gap-2">
-                        <Smartphone size={15} className="text-[#2E2A5E]" />
-                        <span className="font-extrabold text-[#2E2A5E]">{log.sender}</span>
-                        <span className="bg-[#F6F4F1] text-[#6B6560] text-[10px] px-2 py-0.5 rounded font-mono">
+                        <Smartphone size={15} className="text-[#183B56]" />
+                        <span className="font-extrabold text-[#183B56]">{log.sender}</span>
+                        <span className="bg-[#F0F9FF] text-[#688091] text-[10px] px-2 py-0.5 rounded font-mono">
                           SMS to {log.recipient}
                         </span>
                       </div>
-                      <span className="text-[10px] text-[#8A847F]">
+                      <span className="text-[10px] text-[#8399A8]">
                         {log.sentAt ? format(parseISO(log.sentAt), 'dd MMM, hh:mm a') : 'Recent'}
                       </span>
                     </div>
 
-                    <div className="bg-[#F6F4F1] p-3.5 rounded-xl border border-[#EAE7E1] text-xs font-mono text-[#374151] leading-relaxed">
+                    <div className="bg-[#F0F9FF] p-3.5 rounded-xl border border-[#DCEAF0] text-xs font-mono text-[#374151] leading-relaxed">
                       {log.body}
                     </div>
                     <div className="flex justify-end">
-                      <span className="text-[10px] text-[#1B7A3D] font-bold">✓ Delivered via National SMS Gateway</span>
+                      <span className="text-[10px] text-[#047857] font-bold">✓ Delivered via National SMS Gateway</span>
                     </div>
                   </div>
                 );
               }
 
               return (
-                <div key={log.id} className="bg-white rounded-2xl border-2 border-[#EAE7E1] p-4 sm:p-5 shadow-2xs space-y-2">
-                  <div className="flex items-center justify-between text-xs border-b border-[#EAE7E1] pb-2">
+                <div key={log.id} className="bg-white rounded-2xl border-2 border-[#DCEAF0] p-4 sm:p-5 shadow-2xs space-y-2">
+                  <div className="flex items-center justify-between text-xs border-b border-[#DCEAF0] pb-2">
                     <div className="flex items-center gap-2">
                       <Mail size={15} className="text-blue-600" />
-                      <span className="font-extrabold text-[#2E2A5E]">{log.sender}</span>
+                      <span className="font-extrabold text-[#183B56]">{log.sender}</span>
                       <span className="bg-blue-50 text-blue-700 text-[10px] px-2 py-0.5 rounded font-mono">
                         Email to {log.recipient}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#8A847F]">
+                    <span className="text-[10px] text-[#8399A8]">
                       {log.sentAt ? format(parseISO(log.sentAt), 'dd MMM, hh:mm a') : 'Recent'}
                     </span>
                   </div>
 
-                  <div className="text-sm font-bold text-[#2E2A5E]">{log.title}</div>
+                  <div className="text-sm font-bold text-[#183B56]">{log.title}</div>
                   <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-[#374151] whitespace-pre-line leading-relaxed">
                     {log.body}
                   </div>
                   <div className="flex justify-end">
-                    <span className="text-[10px] text-[#1B7A3D] font-bold">✓ Signed with VacTrack DKIM / TLS</span>
+                    <span className="text-[10px] text-[#047857] font-bold">✓ Signed with VacTrack DKIM / TLS</span>
                   </div>
                 </div>
               );
             })}
 
             {filteredLogs.length === 0 && (
-              <div className="bg-white p-8 rounded-3xl border-2 border-[#EAE7E1] text-center space-y-3">
-                <Smartphone size={32} className="text-[#8A847F] mx-auto" />
-                <h3 className="text-lg font-bold text-[#2E2A5E]">No Dispatched Messages Logged Yet</h3>
-                <p className="text-xs text-[#6B6560]">
+              <div className="bg-white p-8 rounded-3xl border-2 border-[#DCEAF0] text-center space-y-3">
+                <Smartphone size={32} className="text-[#8399A8] mx-auto" />
+                <h3 className="text-lg font-bold text-[#183B56]">No Dispatched Messages Logged Yet</h3>
+                <p className="text-xs text-[#688091]">
                   Click "Test WhatsApp", "Test SMS", or "Test Email" on any reminder card to simulate incoming alerts.
                 </p>
               </div>
@@ -614,93 +614,93 @@ export function PatientNotificationCenter() {
 
       {/* TAB 3: NOTIFICATION PREFERENCES */}
       {activeTab === 'preferences' && (
-        <div className="bg-white rounded-3xl border-2 border-[#EAE7E1] p-6 sm:p-8 space-y-6">
+        <div className="bg-white rounded-3xl border-2 border-[#DCEAF0] p-6 sm:p-8 space-y-6">
           <div>
-            <h2 className="text-xl font-bold font-heading text-[#2E2A5E]">
+            <h2 className="text-xl font-bold font-heading text-[#183B56]">
               Patient Delivery & Frequency Preferences
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B6560] mt-1">
+            <p className="text-xs sm:text-sm text-[#688091] mt-1">
               Choose which communication channels VacTrack uses to notify you of critical post-exposure doses and routine health boosters.
             </p>
           </div>
 
           {/* Channels Toggle Grid */}
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl border border-[#EAE7E1] bg-[#F6F4F1] flex items-start justify-between">
+            <div className="p-4 rounded-2xl border border-[#DCEAF0] bg-[#F0F9FF] flex items-start justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <MessageSquare size={16} className="text-[#25D366]" />
-                  <span className="font-extrabold text-sm text-[#2E2A5E]">WhatsApp Notifications</span>
+                  <span className="font-extrabold text-sm text-[#183B56]">WhatsApp Notifications</span>
                 </div>
-                <p className="text-xs text-[#6B6560]">Receive interactive reminders with 1-click slot confirmation.</p>
-                <span className="text-[10px] font-mono text-[#8A847F] block">Phone: +91 {patient.phone || '9876543210'}</span>
+                <p className="text-xs text-[#688091]">Receive interactive reminders with 1-click slot confirmation.</p>
+                <span className="text-[10px] font-mono text-[#8399A8] block">Phone: +91 {patient.phone || '07387513560'}</span>
               </div>
               <input
                 type="checkbox"
                 checked={notificationPreferences.whatsappEnabled}
                 onChange={(e) => updateNotificationPreferences({ whatsappEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#E05D3F] rounded cursor-pointer mt-1"
+                className="w-5 h-5 accent-[#0D9488] rounded cursor-pointer mt-1"
               />
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#EAE7E1] bg-[#F6F4F1] flex items-start justify-between">
+            <div className="p-4 rounded-2xl border border-[#DCEAF0] bg-[#F0F9FF] flex items-start justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Smartphone size={16} className="text-[#2E2A5E]" />
-                  <span className="font-extrabold text-sm text-[#2E2A5E]">SMS Text Messages</span>
+                  <Smartphone size={16} className="text-[#183B56]" />
+                  <span className="font-extrabold text-sm text-[#183B56]">SMS Text Messages</span>
                 </div>
-                <p className="text-xs text-[#6B6560]">Direct cellular SMS sent via national telecom health gateway.</p>
-                <span className="text-[10px] font-mono text-[#8A847F] block">Sender: VM-VACTRK</span>
+                <p className="text-xs text-[#688091]">Direct cellular SMS sent via national telecom health gateway.</p>
+                <span className="text-[10px] font-mono text-[#8399A8] block">Sender: VM-VACTRK</span>
               </div>
               <input
                 type="checkbox"
                 checked={notificationPreferences.smsEnabled}
                 onChange={(e) => updateNotificationPreferences({ smsEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#E05D3F] rounded cursor-pointer mt-1"
+                className="w-5 h-5 accent-[#0D9488] rounded cursor-pointer mt-1"
               />
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#EAE7E1] bg-[#F6F4F1] flex items-start justify-between">
+            <div className="p-4 rounded-2xl border border-[#DCEAF0] bg-[#F0F9FF] flex items-start justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Mail size={16} className="text-blue-600" />
-                  <span className="font-extrabold text-sm text-[#2E2A5E]">Email Summaries</span>
+                  <span className="font-extrabold text-sm text-[#183B56]">Email Summaries</span>
                 </div>
-                <p className="text-xs text-[#6B6560]">Calendar invites and comprehensive clinic instructions.</p>
-                <span className="text-[10px] font-mono text-[#8A847F] block">Email: {patient.email || 'raj.patel@vactrack.example'}</span>
+                <p className="text-xs text-[#688091]">Calendar invites and comprehensive clinic instructions.</p>
+                <span className="text-[10px] font-mono text-[#8399A8] block">Email: {patient.email || 'patient.demo@example.com'}</span>
               </div>
               <input
                 type="checkbox"
                 checked={notificationPreferences.emailEnabled}
                 onChange={(e) => updateNotificationPreferences({ emailEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#E05D3F] rounded cursor-pointer mt-1"
+                className="w-5 h-5 accent-[#0D9488] rounded cursor-pointer mt-1"
               />
             </div>
 
-            <div className="p-4 rounded-2xl border border-[#EAE7E1] bg-[#F6F4F1] flex items-start justify-between">
+            <div className="p-4 rounded-2xl border border-[#DCEAF0] bg-[#F0F9FF] flex items-start justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Bell size={16} className="text-[#E05D3F]" />
-                  <span className="font-extrabold text-sm text-[#2E2A5E]">In-App Alerts & Badges</span>
+                  <Bell size={16} className="text-[#0D9488]" />
+                  <span className="font-extrabold text-sm text-[#183B56]">In-App Alerts & Badges</span>
                 </div>
-                <p className="text-xs text-[#6B6560]">Top navbar counter and prominent dashboard notices.</p>
-                <span className="text-[10px] font-mono text-[#8A847F] block">Real-time sync</span>
+                <p className="text-xs text-[#688091]">Top navbar counter and prominent dashboard notices.</p>
+                <span className="text-[10px] font-mono text-[#8399A8] block">Real-time sync</span>
               </div>
               <input
                 type="checkbox"
                 checked={notificationPreferences.inAppEnabled}
                 onChange={(e) => updateNotificationPreferences({ inAppEnabled: e.target.checked })}
-                className="w-5 h-5 accent-[#E05D3F] rounded cursor-pointer mt-1"
+                className="w-5 h-5 accent-[#0D9488] rounded cursor-pointer mt-1"
               />
             </div>
           </div>
 
           {/* Advance Timing Intervals */}
-          <div className="pt-4 border-t border-[#EAE7E1] space-y-3">
-            <h3 className="text-sm font-bold text-[#2E2A5E] uppercase tracking-wider">
+          <div className="pt-4 border-t border-[#DCEAF0] space-y-3">
+            <h3 className="text-sm font-bold text-[#183B56] uppercase tracking-wider">
               Advance Reminder Schedule
             </h3>
-            <p className="text-xs text-[#6B6560]">Select how many days prior to scheduled doses you wish to receive notifications:</p>
+            <p className="text-xs text-[#688091]">Select how many days prior to scheduled doses you wish to receive notifications:</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
@@ -723,12 +723,12 @@ export function PatientNotificationCenter() {
                     }}
                     className={`p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between ${
                       isSelected 
-                        ? 'bg-[#2E2A5E] text-white border-[#2E2A5E]' 
-                        : 'bg-white text-[#6B6560] border-[#EAE7E1] hover:bg-[#F6F4F1]'
+                        ? 'bg-[#183B56] text-white border-[#183B56]' 
+                        : 'bg-white text-[#688091] border-[#DCEAF0] hover:bg-[#F0F9FF]'
                     }`}
                   >
                     <span>{label}</span>
-                    <Check size={14} className={isSelected ? 'text-[#F2A93B]' : 'opacity-0'} />
+                    <Check size={14} className={isSelected ? 'text-[#38BDF8]' : 'opacity-0'} />
                   </button>
                 );
               })}
@@ -736,48 +736,48 @@ export function PatientNotificationCenter() {
           </div>
 
           {/* Clinical Profile Evaluation Settings */}
-          <div className="pt-4 border-t border-[#EAE7E1] space-y-3">
-            <h3 className="text-sm font-bold text-[#2E2A5E] uppercase tracking-wider">
+          <div className="pt-4 border-t border-[#DCEAF0] space-y-3">
+            <h3 className="text-sm font-bold text-[#183B56] uppercase tracking-wider">
               Profile-Driven Clinical Rules
             </h3>
 
             <div className="space-y-3">
-              <label className="flex items-center justify-between p-3.5 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] cursor-pointer">
                 <div>
-                  <span className="text-xs font-extrabold text-[#2E2A5E] block">Allergy Caution Integration</span>
-                  <span className="text-[11px] text-[#6B6560]">Automatically flags Penicillin and drug sensitivities on reminder slips</span>
+                  <span className="text-xs font-extrabold text-[#183B56] block">Allergy Caution Integration</span>
+                  <span className="text-[11px] text-[#688091]">Automatically flags Penicillin and drug sensitivities on reminder slips</span>
                 </div>
                 <input
                   type="checkbox"
                   checked={notificationPreferences.allergyWarningsEnabled}
                   onChange={(e) => updateNotificationPreferences({ allergyWarningsEnabled: e.target.checked })}
-                  className="w-4 h-4 accent-[#E05D3F]"
+                  className="w-4 h-4 accent-[#0D9488]"
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3.5 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] cursor-pointer">
                 <div>
-                  <span className="text-xs font-extrabold text-[#2E2A5E] block">Age & Health Record Booster Recommendations</span>
-                  <span className="text-[11px] text-[#6B6560]">Recommends annual influenza and COVID-19 boosters based on DOB</span>
+                  <span className="text-xs font-extrabold text-[#183B56] block">Age & Health Record Booster Recommendations</span>
+                  <span className="text-[11px] text-[#688091]">Recommends annual influenza and COVID-19 boosters based on DOB</span>
                 </div>
                 <input
                   type="checkbox"
                   checked={notificationPreferences.ageBoosterAlertsEnabled}
                   onChange={(e) => updateNotificationPreferences({ ageBoosterAlertsEnabled: e.target.checked })}
-                  className="w-4 h-4 accent-[#E05D3F]"
+                  className="w-4 h-4 accent-[#0D9488]"
                 />
               </label>
 
-              <label className="flex items-center justify-between p-3.5 bg-[#F6F4F1] rounded-2xl border border-[#EAE7E1] cursor-pointer">
+              <label className="flex items-center justify-between p-3.5 bg-[#F0F9FF] rounded-2xl border border-[#DCEAF0] cursor-pointer">
                 <div>
-                  <span className="text-xs font-extrabold text-[#2E2A5E] block">High-Priority PEP Protocol Override</span>
-                  <span className="text-[11px] text-[#6B6560]">Allows Category III rabies overdue alerts to bypass quiet hours</span>
+                  <span className="text-xs font-extrabold text-[#183B56] block">High-Priority PEP Protocol Override</span>
+                  <span className="text-[11px] text-[#688091]">Allows Category III rabies overdue alerts to bypass quiet hours</span>
                 </div>
                 <input
                   type="checkbox"
                   checked={notificationPreferences.emergencyHighPriority}
                   onChange={(e) => updateNotificationPreferences({ emergencyHighPriority: e.target.checked })}
-                  className="w-4 h-4 accent-[#E05D3F]"
+                  className="w-4 h-4 accent-[#0D9488]"
                 />
               </label>
             </div>

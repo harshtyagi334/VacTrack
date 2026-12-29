@@ -21,6 +21,7 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const login = useAppStore(state => state.login);
+  const loginDemo = useAppStore(state => state.loginDemo);
   const navigate = useNavigate();
 
   const handleLogin = (e: React.FormEvent) => {
@@ -28,7 +29,7 @@ export function Login() {
     setError('');
 
     // Quick demo bypasses
-    if (emailOrPhone.toLowerCase() === 'patient' || emailOrPhone === '9876543210') {
+    if (emailOrPhone.toLowerCase() === 'patient' || emailOrPhone === '07387513560') {
       login(DEMO_PATIENT_EMAIL, DEMO_PASSWORD);
       navigate('/patient/dashboard');
       return;
@@ -53,52 +54,53 @@ export function Login() {
 
   const fillDemoCredentials = (targetRole: 'patient' | 'hospital') => {
     setRole(targetRole);
+    setError('');
     if (targetRole === 'patient') {
-      setEmailOrPhone(DEMO_PATIENT_EMAIL);
-      setPassword(DEMO_PASSWORD);
+      loginDemo('patient');
+      navigate('/patient/dashboard');
     } else {
-      setEmailOrPhone(DEMO_HOSPITAL_EMAIL);
-      setPassword(DEMO_PASSWORD);
+      loginDemo('clinic_staff');
+      navigate('/clinic/dashboard');
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F6F4F1] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full bg-white p-6 sm:p-8 rounded-3xl shadow-sm border-2 border-[#EAE7E1] space-y-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#F0F9FF] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full bg-white p-6 sm:p-8 rounded-3xl shadow-sm border-2 border-[#DCEAF0] space-y-6">
         
         {/* Logo & Header */}
         <div className="text-center flex flex-col items-center">
           <Logo theme="light" showText={false} className="mb-3 transform scale-110" />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#F6F4F1] text-[#E05D3F] border border-[#EAE7E1] mb-2">
-            <ShieldCheck size={13} className="text-[#1B7A3D]" /> Verified Network Portal
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#F0F9FF] text-[#0D9488] border border-[#DCEAF0] mb-2">
+            <ShieldCheck size={13} className="text-[#047857]" /> Verified Network Portal
           </div>
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E]">{t.loginTitle}</h2>
-          <p className="text-[#6B6560] text-xs mt-1">{t.loginSubtitle}</p>
+          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56]">{t.loginTitle}</h2>
+          <p className="text-[#688091] text-xs mt-1">{t.loginSubtitle}</p>
         </div>
 
         {/* Role Switcher */}
-        <div className="flex p-1.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-2xl">
+        <div className="flex p-1.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-2xl">
           <button
             type="button"
             onClick={() => setRole('patient')}
             className={`flex-1 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               role === 'patient' 
-                ? 'bg-white shadow-xs text-[#2E2A5E] border border-[#EAE7E1]' 
-                : 'text-[#6B6560] hover:text-[#2E2A5E]'
+                ? 'bg-white shadow-xs text-[#183B56] border border-[#DCEAF0]' 
+                : 'text-[#688091] hover:text-[#183B56]'
             }`}
           >
-            <User size={15} className={role === 'patient' ? 'text-[#E05D3F]' : ''} /> {t.loginAsPatient}
+            <User size={15} className={role === 'patient' ? 'text-[#0D9488]' : ''} /> {t.loginAsPatient}
           </button>
           <button
             type="button"
             onClick={() => setRole('hospital')}
             className={`flex-1 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               role === 'hospital' 
-                ? 'bg-white shadow-xs text-[#2E2A5E] border border-[#EAE7E1]' 
-                : 'text-[#6B6560] hover:text-[#2E2A5E]'
+                ? 'bg-white shadow-xs text-[#183B56] border border-[#DCEAF0]' 
+                : 'text-[#688091] hover:text-[#183B56]'
             }`}
           >
-            <Building2 size={15} className={role === 'hospital' ? 'text-[#2E2A5E]' : ''} /> {t.loginAsHospital}
+            <Building2 size={15} className={role === 'hospital' ? 'text-[#183B56]' : ''} /> {t.loginAsHospital}
           </button>
         </div>
 
@@ -112,32 +114,32 @@ export function Login() {
         {/* Form */}
         <form className="space-y-4" onSubmit={handleLogin}>
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1.5">
+            <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1.5">
               {role === 'patient' ? 'Registered Email or Mobile' : 'Hospital Email or ID'}
             </label>
             <input 
               required 
               type="text" 
-              className="w-full p-3 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20] transition-colors" 
+              className="w-full p-3 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56] transition-colors" 
               value={emailOrPhone} 
               onChange={e => setEmailOrPhone(e.target.value)} 
-              placeholder={role === 'patient' ? 'e.g. 9876543210 or email' : 'e.g. hospital.demo@example.com'}
+              placeholder={role === 'patient' ? 'e.g. 07387513560 or email' : 'e.g. hospital.demo@example.com'}
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E]">
+              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56]">
                 Password
               </label>
-              <Link to="/forgot-password" className="text-[11px] font-bold text-[#E05D3F] hover:underline">
+              <Link to="/forgot-password" className="text-[11px] font-bold text-[#0D9488] hover:underline">
                 Forgot Password?
               </Link>
             </div>
             <input 
               required 
               type="password" 
-              className="w-full p-3 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20] transition-colors" 
+              className="w-full p-3 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56] transition-colors" 
               value={password} 
               onChange={e => setPassword(e.target.value)} 
               placeholder="••••••••"
@@ -150,30 +152,30 @@ export function Login() {
         </form>
 
         {/* Sign Up Redirect */}
-        <div className="text-center text-xs text-[#55504D] pt-2 border-t border-[#EAE7E1]">
+        <div className="text-center text-xs text-[#496477] pt-2 border-t border-[#DCEAF0]">
           <span>Don&apos;t have a verified account yet? </span>
-          <Link to="/signup" className="font-extrabold text-[#E05D3F] hover:underline">
+          <Link to="/signup" className="font-extrabold text-[#0D9488] hover:underline">
             Sign Up Here
           </Link>
         </div>
 
         {/* Demo Quick Access */}
-        <div className="pt-3 border-t border-[#EAE7E1] text-center space-y-2">
-          <span className="text-[10px] text-[#8A847F] font-extrabold uppercase tracking-widest block">
+        <div className="pt-3 border-t border-[#DCEAF0] text-center space-y-2">
+          <span className="text-[10px] text-[#8399A8] font-extrabold uppercase tracking-widest block">
             Instant Demo Quick-Access
           </span>
           <div className="flex gap-2">
             <button 
               type="button"
               onClick={() => fillDemoCredentials('patient')} 
-              className="flex-1 py-2 bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#2E2A5E] text-xs font-bold rounded-xl border border-[#EAE7E1] transition-colors cursor-pointer"
+              className="flex-1 py-2 bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#183B56] text-xs font-bold rounded-xl border border-[#DCEAF0] transition-colors cursor-pointer"
             >
               👤 Patient Demo
             </button>
             <button 
               type="button"
               onClick={() => fillDemoCredentials('hospital')} 
-              className="flex-1 py-2 bg-[#F6F4F1] hover:bg-[#EAE7E1] text-[#2E2A5E] text-xs font-bold rounded-xl border border-[#EAE7E1] transition-colors cursor-pointer"
+              className="flex-1 py-2 bg-[#F0F9FF] hover:bg-[#DCEAF0] text-[#183B56] text-xs font-bold rounded-xl border border-[#DCEAF0] transition-colors cursor-pointer"
             >
               🏥 Hospital Demo
             </button>
@@ -310,39 +312,39 @@ export function Signup() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F6F4F1] py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl w-full bg-white p-6 sm:p-10 rounded-3xl shadow-sm border-2 border-[#EAE7E1] space-y-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#F0F9FF] py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-2xl w-full bg-white p-6 sm:p-10 rounded-3xl shadow-sm border-2 border-[#DCEAF0] space-y-6">
         
         {/* Header */}
         <div className="text-center flex flex-col items-center">
           <Logo theme="light" showText={false} className="mb-3 transform scale-110" />
-          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#2E2A5E]">{t.signupTitle}</h2>
-          <p className="text-[#6B6560] text-xs mt-1">{t.signupSubtitle}</p>
+          <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#183B56]">{t.signupTitle}</h2>
+          <p className="text-[#688091] text-xs mt-1">{t.signupSubtitle}</p>
         </div>
 
         {/* Role Selector Tabs */}
-        <div className="flex p-1.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-2xl">
+        <div className="flex p-1.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-2xl">
           <button
             type="button"
             onClick={() => setRole('patient')}
             className={`flex-1 py-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               role === 'patient' 
-                ? 'bg-white shadow-xs text-[#2E2A5E] border border-[#EAE7E1]' 
-                : 'text-[#6B6560] hover:text-[#2E2A5E]'
+                ? 'bg-white shadow-xs text-[#183B56] border border-[#DCEAF0]' 
+                : 'text-[#688091] hover:text-[#183B56]'
             }`}
           >
-            <User size={16} className={role === 'patient' ? 'text-[#E05D3F]' : ''} /> {t.patientRole}
+            <User size={16} className={role === 'patient' ? 'text-[#0D9488]' : ''} /> {t.patientRole}
           </button>
           <button
             type="button"
             onClick={() => setRole('hospital')}
             className={`flex-1 py-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               role === 'hospital' 
-                ? 'bg-white shadow-xs text-[#2E2A5E] border border-[#EAE7E1]' 
-                : 'text-[#6B6560] hover:text-[#2E2A5E]'
+                ? 'bg-white shadow-xs text-[#183B56] border border-[#DCEAF0]' 
+                : 'text-[#688091] hover:text-[#183B56]'
             }`}
           >
-            <Building2 size={16} className={role === 'hospital' ? 'text-[#2E2A5E]' : ''} /> {t.hospitalRole}
+            <Building2 size={16} className={role === 'hospital' ? 'text-[#183B56]' : ''} /> {t.hospitalRole}
           </button>
         </div>
 
@@ -361,8 +363,8 @@ export function Signup() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Full Name <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Full Name <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -370,13 +372,13 @@ export function Signup() {
                     value={patientForm.name} 
                     onChange={e => setPatientForm({...patientForm, name: e.target.value})} 
                     placeholder="e.g. Aarav Sharma" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Email Address <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Email Address <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -384,48 +386,48 @@ export function Signup() {
                     value={patientForm.email} 
                     onChange={e => setPatientForm({...patientForm, email: e.target.value})} 
                     placeholder="aarav@example.com" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Phone Number <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Phone Number <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
                     type="tel" 
                     value={patientForm.phone} 
                     onChange={e => setPatientForm({...patientForm, phone: e.target.value})} 
-                    placeholder="9876543210" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    placeholder="07387513560" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Date of Birth <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Date of Birth <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
                     type="date" 
                     value={patientForm.dob} 
                     onChange={e => setPatientForm({...patientForm, dob: e.target.value})} 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Blood Group <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Blood Group <span className="text-[#0D9488]">*</span>
                   </label>
                   <select 
                     required 
                     value={patientForm.bloodGroup} 
                     onChange={e => setPatientForm({...patientForm, bloodGroup: e.target.value})} 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]"
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]"
                   >
                     {BLOOD_GROUPS.map(bg => (
                       <option key={bg} value={bg}>{bg}</option>
@@ -436,8 +438,8 @@ export function Signup() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    City <span className="text-[#E05D3F]">* (Mandatory)</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    City <span className="text-[#0D9488]">* (Mandatory)</span>
                   </label>
                   <input 
                     required 
@@ -445,13 +447,13 @@ export function Signup() {
                     value={patientForm.city} 
                     onChange={e => setPatientForm({...patientForm, city: e.target.value})} 
                     placeholder="e.g. Pune" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border-2 border-[#E05D3F]/40 rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border-2 border-[#0D9488]/40 rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    State <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    State <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -459,13 +461,13 @@ export function Signup() {
                     value={patientForm.state} 
                     onChange={e => setPatientForm({...patientForm, state: e.target.value})} 
                     placeholder="Maharashtra" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    PIN Code <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    PIN Code <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -473,15 +475,15 @@ export function Signup() {
                     value={patientForm.pinCode} 
                     onChange={e => setPatientForm({...patientForm, pinCode: e.target.value})} 
                     placeholder="411005" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Password <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Password <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -489,13 +491,13 @@ export function Signup() {
                     value={patientForm.password} 
                     onChange={e => setPatientForm({...patientForm, password: e.target.value})} 
                     placeholder="••••••••" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Confirm Password <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Confirm Password <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -503,7 +505,7 @@ export function Signup() {
                     value={patientForm.confirmPassword} 
                     onChange={e => setPatientForm({...patientForm, confirmPassword: e.target.value})} 
                     placeholder="••••••••" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
@@ -515,8 +517,8 @@ export function Signup() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Hospital Name <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Hospital Name <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -524,13 +526,13 @@ export function Signup() {
                     value={hospitalForm.hospitalName} 
                     onChange={e => setHospitalForm({...hospitalForm, hospitalName: e.target.value})} 
                     placeholder="e.g. Shivajinagar Emergency Centre" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Hospital ID <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Hospital ID <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -538,15 +540,15 @@ export function Signup() {
                     value={hospitalForm.hospitalId} 
                     onChange={e => setHospitalForm({...hospitalForm, hospitalId: e.target.value})} 
                     placeholder="HOSP-DEMO-001" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Reg. / License No. <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Reg. / License No. <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -554,13 +556,13 @@ export function Signup() {
                     value={hospitalForm.licenseNumber} 
                     onChange={e => setHospitalForm({...hospitalForm, licenseNumber: e.target.value})} 
                     placeholder="MH-MC-88201" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Hospital Phone <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Hospital Phone <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -568,13 +570,13 @@ export function Signup() {
                     value={hospitalForm.hospitalPhone} 
                     onChange={e => setHospitalForm({...hospitalForm, hospitalPhone: e.target.value})} 
                     placeholder="+91 90000 10001" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Hospital Email <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Hospital Email <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -582,14 +584,14 @@ export function Signup() {
                     value={hospitalForm.hospitalEmail} 
                     onChange={e => setHospitalForm({...hospitalForm, hospitalEmail: e.target.value})} 
                     placeholder="admin@hospital.org" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                  Hospital Address <span className="text-[#E05D3F]">*</span>
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                  Hospital Address <span className="text-[#0D9488]">*</span>
                 </label>
                 <input 
                   required 
@@ -597,14 +599,14 @@ export function Signup() {
                   value={hospitalForm.hospitalAddress} 
                   onChange={e => setHospitalForm({...hospitalForm, hospitalAddress: e.target.value})} 
                   placeholder="Street / Area Address" 
-                  className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                  className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    City <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    City <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -612,13 +614,13 @@ export function Signup() {
                     value={hospitalForm.city} 
                     onChange={e => setHospitalForm({...hospitalForm, city: e.target.value})} 
                     placeholder="e.g. Pune" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    State <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    State <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -626,13 +628,13 @@ export function Signup() {
                     value={hospitalForm.state} 
                     onChange={e => setHospitalForm({...hospitalForm, state: e.target.value})} 
                     placeholder="Maharashtra" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    PIN Code <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    PIN Code <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -640,20 +642,20 @@ export function Signup() {
                     value={hospitalForm.pinCode} 
                     onChange={e => setHospitalForm({...hospitalForm, pinCode: e.target.value})} 
                     placeholder="411005" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                  Hospital Type <span className="text-[#E05D3F]">*</span>
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                  Hospital Type <span className="text-[#0D9488]">*</span>
                 </label>
                 <select 
                   required 
                   value={hospitalForm.hospitalType} 
                   onChange={e => setHospitalForm({...hospitalForm, hospitalType: e.target.value})} 
-                  className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]"
+                  className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]"
                 >
                   {HOSPITAL_TYPES.map(type => (
                     <option key={type} value={type}>{type}</option>
@@ -661,23 +663,23 @@ export function Signup() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#F6F4F1] rounded-xl border border-[#EAE7E1]">
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#2E2A5E]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-[#F0F9FF] rounded-xl border border-[#DCEAF0]">
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#183B56]">
                   <input 
                     type="checkbox" 
                     checked={hospitalForm.hasEmergencyDept} 
                     onChange={e => setHospitalForm({...hospitalForm, hasEmergencyDept: e.target.checked})} 
-                    className="w-4 h-4 accent-[#E05D3F] rounded" 
+                    className="w-4 h-4 accent-[#0D9488] rounded" 
                   />
                   Emergency Department Available
                 </label>
 
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#2E2A5E]">
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#183B56]">
                   <input 
                     type="checkbox" 
                     checked={hospitalForm.is24x7} 
                     onChange={e => setHospitalForm({...hospitalForm, is24x7: e.target.checked})} 
-                    className="w-4 h-4 accent-[#E05D3F] rounded" 
+                    className="w-4 h-4 accent-[#0D9488] rounded" 
                   />
                   24/7 Emergency Service Active
                 </label>
@@ -685,8 +687,8 @@ export function Signup() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Password <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Password <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -694,13 +696,13 @@ export function Signup() {
                     value={hospitalForm.password} 
                     onChange={e => setHospitalForm({...hospitalForm, password: e.target.value})} 
                     placeholder="••••••••" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2E2A5E] mb-1">
-                    Confirm Password <span className="text-[#E05D3F]">*</span>
+                  <label className="block text-xs font-extrabold uppercase tracking-wider text-[#183B56] mb-1">
+                    Confirm Password <span className="text-[#0D9488]">*</span>
                   </label>
                   <input 
                     required 
@@ -708,7 +710,7 @@ export function Signup() {
                     value={hospitalForm.confirmPassword} 
                     onChange={e => setHospitalForm({...hospitalForm, confirmPassword: e.target.value})} 
                     placeholder="••••••••" 
-                    className="w-full p-2.5 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] focus:bg-white text-[#231F20]" 
+                    className="w-full p-2.5 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] focus:bg-white text-[#183B56]" 
                   />
                 </div>
               </div>
@@ -720,9 +722,9 @@ export function Signup() {
           </Button>
         </form>
 
-        <div className="text-center text-xs text-[#55504D] pt-2 border-t border-[#EAE7E1]">
+        <div className="text-center text-xs text-[#496477] pt-2 border-t border-[#DCEAF0]">
           <span>Already have a verified account? </span>
-          <Link to="/login" className="font-extrabold text-[#E05D3F] hover:underline">
+          <Link to="/login" className="font-extrabold text-[#0D9488] hover:underline">
             Log in here
           </Link>
         </div>
@@ -740,16 +742,16 @@ export function ForgotPassword() {
   const [inputVal, setInputVal] = useState('');
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F6F4F1] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full bg-white p-6 sm:p-8 rounded-3xl shadow-sm border-2 border-[#EAE7E1] text-center flex flex-col items-center space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#F0F9FF] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full bg-white p-6 sm:p-8 rounded-3xl shadow-sm border-2 border-[#DCEAF0] text-center flex flex-col items-center space-y-4">
         <Logo theme="light" showText={false} className="transform scale-110" />
-        <h2 className="text-2xl font-heading font-extrabold text-[#2E2A5E]">Reset Password</h2>
-        <p className="text-[#6B6560] text-xs leading-relaxed">
+        <h2 className="text-2xl font-heading font-extrabold text-[#183B56]">Reset Password</h2>
+        <p className="text-[#688091] text-xs leading-relaxed">
           Enter your registered mobile or email to receive an instant verification link.
         </p>
 
         {submitted ? (
-          <div className="p-4 bg-[#EBF7EE] text-[#1B7A3D] rounded-xl border border-[#C8E6C9] text-xs font-semibold w-full flex items-center gap-2">
+          <div className="p-4 bg-[#ECFDF5] text-[#047857] rounded-xl border border-[#A7F3D0] text-xs font-semibold w-full flex items-center gap-2">
             <CheckCircle size={16} className="shrink-0" />
             <span>Reset link sent to <strong>{inputVal}</strong>. Please check your messages.</span>
           </div>
@@ -766,7 +768,7 @@ export function ForgotPassword() {
               type="text" 
               value={inputVal}
               onChange={e => setInputVal(e.target.value)}
-              className="w-full p-3 bg-[#F6F4F1] border border-[#EAE7E1] rounded-xl text-xs font-semibold outline-none focus:border-[#E05D3F] text-[#231F20]" 
+              className="w-full p-3 bg-[#F0F9FF] border border-[#DCEAF0] rounded-xl text-xs font-semibold outline-none focus:border-[#0D9488] text-[#183B56]" 
               placeholder="Registered Email or 10-digit Phone" 
             />
             <Button type="submit" className="w-full py-3 rounded-xl font-bold text-xs">
@@ -775,7 +777,7 @@ export function ForgotPassword() {
           </form>
         )}
 
-        <Link to="/login" className="text-xs font-extrabold text-[#E05D3F] hover:underline pt-2">
+        <Link to="/login" className="text-xs font-extrabold text-[#0D9488] hover:underline pt-2">
           ← Back to Login
         </Link>
       </div>

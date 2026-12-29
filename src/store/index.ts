@@ -48,6 +48,7 @@ interface AppState {
   
   // Auth Actions
   login: (emailOrPhone: string, passwordHash: string) => { success: boolean; error?: string; account?: Account };
+  loginDemo: (role: 'patient' | 'clinic_staff') => void;
   signup: (data: Omit<Account, 'id'>, patientData?: Partial<Patient>, hospitalData?: Partial<Clinic>) => { success: boolean; error?: string };
   logout: () => void;
   setRole: (role: UserRole, clinicId?: string, patientId?: string) => void;
@@ -1267,6 +1268,40 @@ export const useAppStore = create<AppState>()(
           return { success: true, account };
         }
         return { success: false, error: 'Invalid credentials' };
+      },
+
+      loginDemo: (role) => {
+        const { accounts } = get();
+        const isPatient = role === 'patient';
+        const demoEmail = isPatient ? DEMO_PATIENT_EMAIL : DEMO_HOSPITAL_EMAIL;
+        const demoAccount: Account = Object.values(accounts).find(
+          account => account.email.toLowerCase() === demoEmail.toLowerCase() && account.role === role
+        ) || (isPatient ? {
+          id: 'acc_demo_patient',
+          email: DEMO_PATIENT_EMAIL,
+          phone: '07387513560',
+          name: 'Demo Patient',
+          passwordHash: DEMO_PASSWORD,
+          role: 'patient',
+          patientId: DEMO_PATIENT_ID,
+          city: 'Pune'
+        } : {
+          id: 'acc_demo_clinic',
+          email: DEMO_HOSPITAL_EMAIL,
+          phone: '9000010001',
+          name: 'Shivajinagar Emergency Medical Centre',
+          passwordHash: DEMO_PASSWORD,
+          role: 'clinic_staff',
+          clinicId: 'hosp_1'
+        });
+
+        set(state => ({
+          accounts: { ...state.accounts, [demoAccount.id]: demoAccount },
+          currentUser: demoAccount,
+          role: demoAccount.role,
+          currentPatientId: demoAccount.patientId || null,
+          currentClinicId: demoAccount.clinicId || null
+        }));
       },
 
       signup: (data, patientData, hospitalData) => {
